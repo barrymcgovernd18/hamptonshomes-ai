@@ -23,7 +23,16 @@ export default async function HomePage() {
 
   // Hero: the newest stories with real property photographs take turns.
   // If there are fewer than three, the newest other stories fill in as type.
-  const withPhoto = latest.filter(hasPhoto).slice(0, 4)
+  // Each photograph appears once, even when two stories share it.
+  const seenPhotos = new Set<string>()
+  const withPhoto = latest
+    .filter((a) => {
+      const photo = displayPhoto(a.image_url)
+      if (!photo || seenPhotos.has(photo)) return false
+      seenPhotos.add(photo)
+      return true
+    })
+    .slice(0, 4)
   const heroStories =
     withPhoto.length >= 3
       ? withPhoto
