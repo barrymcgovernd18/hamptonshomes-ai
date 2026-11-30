@@ -138,76 +138,76 @@ export default function SagHarborWaterfront2026Page() {
           <div className="flex items-center gap-3 mb-6">
             <Link
               href="/markets/hamptons"
-              className="text-gold text-xs tracking-[0.2em] uppercase hover:text-gold-light transition-colors"
+              className="text-tide text-xs tracking-[0.2em] uppercase  transition-colors"
             >
               The Hamptons
             </Link>
-            <span className="text-cream/20">|</span>
-            <span className="text-cream/40 text-xs tracking-wide uppercase">Market Analysis</span>
+            <span className="text-snow/45">|</span>
+            <span className="text-snow/40 text-xs tracking-wide uppercase">Market Analysis</span>
           </div>
 
-          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-cream leading-tight mb-6">
+          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-snow leading-tight mb-6">
             Sag Harbor Waterfront in 2026: What $5M–$15M Actually Buys
           </h1>
 
-          <p className="text-cream/60 text-lg leading-relaxed mb-8 border-l-2 border-gold/30 pl-6">
+          <p className="text-snow/60 text-lg leading-relaxed mb-8 border-l-2 border-snow/40 pl-6">
             A comps-backed hamlet brief for buyers and agents: recent Sag Harbor closes in the
             $5M–$15M band, how bay/harbor product differs from inland village, and what actually
             traded into early 2026.
           </p>
 
-          <div className="flex items-center gap-4 mb-12 pb-8 border-b border-white/5">
+          <div className="flex items-center gap-4 mb-12 pb-8 border-b border-rule">
             <div>
-              <p className="text-cream/70 text-sm">
+              <p className="text-snow/70 text-sm">
                 Expert:{' '}
                 <Link
                   href="/about/barry-mcgovern"
-                  className="text-gold hover:text-gold-light transition-colors"
+                  className="link text-snow"
                 >
                   Barry McGovern
                 </Link>
                 , Hedgerow Exclusive Properties
               </p>
-              <p className="text-cream/30 text-xs mt-1">Updated Sep 6, 2026 · ~6 min read</p>
+              <p className="text-snow/45 text-xs mt-1">Updated Sep 6, 2026 · ~6 min read</p>
             </div>
           </div>
 
-          <div className="article-content text-cream/85 text-lg leading-relaxed space-y-6">
+          <div className="article-content text-snow/85 text-lg leading-relaxed space-y-6">
             <p>
               Sag Harbor sits in a different pricing conversation than oceanfront Southampton or
               Further Lane. In the middle luxury band — roughly $5M to $15M — buyers are choosing
               among true harbor/bay adjacency, historic village addresses, and larger inland lots
               that still carry a Sag Harbor tax bill. The Coastal comps database (Supabase{' '}
-              <code className="text-gold/80 text-sm">comparable_sales</code>) is the source of
+              <code className="text-tide text-sm">comparable_sales</code>) is the source of
               truth for the numbers below.
             </p>
 
-            <h2 className="font-serif text-2xl text-cream mt-10 mb-4">Key facts</h2>
-            <div className="overflow-x-auto border border-white/5">
+            <h2 className="font-serif text-2xl text-snow mt-10 mb-4">Key facts</h2>
+            <div className="overflow-x-auto border border-rule">
               <table className="w-full text-sm">
                 <tbody>
                   {keyFacts.map((row) => (
-                    <tr key={row.label} className="border-b border-white/5">
-                      <th className="text-left text-cream/40 font-normal tracking-wide uppercase text-xs px-4 py-3 w-2/5">
+                    <tr key={row.label} className="border-b border-rule">
+                      <th className="text-left text-snow/40 font-normal tracking-wide uppercase text-xs px-4 py-3 w-2/5">
                         {row.label}
                       </th>
-                      <td className="text-cream/80 px-4 py-3">{row.value}</td>
+                      <td className="text-snow/80 px-4 py-3">{row.value}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
-            <h2 className="font-serif text-2xl text-cream mt-10 mb-4">Recent trades that set the band</h2>
+            <h2 className="font-serif text-2xl text-snow mt-10 mb-4">Recent trades that set the band</h2>
             <p>
               These closes are drawn from Sag Harbor–tagged comps between $5M and $15M. Waterfront
               and harbor-corridor names dominate the top of the band; the lower half is more often
               village or near-village product.
             </p>
-            <div className="overflow-x-auto border border-white/5">
+            <div className="overflow-x-auto border border-rule">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-white/10 text-cream/40 text-xs uppercase tracking-wide">
+                  <tr className="border-b border-rule text-snow/40 text-xs uppercase tracking-wide">
                     <th className="text-left px-4 py-3">Sold</th>
                     <th className="text-left px-4 py-3">Address</th>
                     <th className="text-left px-4 py-3">Price</th>
@@ -216,42 +216,42 @@ export default function SagHarborWaterfront2026Page() {
                 </thead>
                 <tbody>
                   {recentTrades.map((t) => (
-                    <tr key={`${t.date}-${t.address}`} className="border-b border-white/5">
-                      <td className="px-4 py-3 text-cream/50 whitespace-nowrap">{t.date}</td>
-                      <td className="px-4 py-3 text-cream/85">{t.address}</td>
-                      <td className="px-4 py-3 text-gold whitespace-nowrap">{t.price}</td>
-                      <td className="px-4 py-3 text-cream/45">{t.note}</td>
+                    <tr key={`${t.date}-${t.address}`} className="border-b border-rule">
+                      <td className="px-4 py-3 text-snow/50 whitespace-nowrap">{t.date}</td>
+                      <td className="px-4 py-3 text-snow/85">{t.address}</td>
+                      <td className="px-4 py-3 text-tide whitespace-nowrap">{t.price}</td>
+                      <td className="px-4 py-3 text-snow/45">{t.note}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
-            <h2 className="font-serif text-2xl text-cream mt-10 mb-4">Q&amp;A</h2>
+            <h2 className="font-serif text-2xl text-snow mt-10 mb-4">Q&amp;A</h2>
             <div className="space-y-6">
               {faqLd.mainEntity.map((item) => (
-                <div key={item.name} className="border border-white/5 p-5">
-                  <h3 className="font-serif text-xl text-cream mb-2">{item.name}</h3>
-                  <p className="text-cream/65 text-base leading-relaxed">
+                <div key={item.name} className="border border-rule p-5">
+                  <h3 className="font-serif text-xl text-snow mb-2">{item.name}</h3>
+                  <p className="text-snow/65 text-base leading-relaxed">
                     {item.acceptedAnswer.text}
                   </p>
                 </div>
               ))}
             </div>
 
-            <h2 className="font-serif text-2xl text-cream mt-10 mb-4">Bottom line</h2>
+            <h2 className="font-serif text-2xl text-snow mt-10 mb-4">Bottom line</h2>
             <p>
               In Sag Harbor’s $5M–$15M lane, dollar amount alone is a weak comparator. Pair price
               with frontage type, street, lot, and condition — then sanity-check against the latest
               same-micro-market closes. For a property-specific read, talk to{' '}
-              <Link href="/about/barry-mcgovern" className="text-gold hover:text-gold-light">
+              <Link href="/about/barry-mcgovern" className="text-tide ">
                 Barry McGovern
               </Link>
               .
             </p>
           </div>
 
-          <p className="text-cream/30 text-xs mt-12 border-t border-white/5 pt-6">
+          <p className="text-snow/45 text-xs mt-12 border-t border-rule pt-6">
             Disclaimer: Editorial market commentary from Hamptons Coastal. Not brokerage advice, not
             an appraisal, and not a solicitation. Comps from the Hamptons Coastal comparable_sales
             dataset (Sep 2026). Verify with primary records before underwriting.

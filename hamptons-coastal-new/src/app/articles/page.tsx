@@ -1,5 +1,6 @@
 import { getArticles, MARKETS, CATEGORIES } from '@/lib/supabase'
-import { ArticleCard } from '@/components/ArticleCard'
+import { ArticleCard, ArticleFeature } from '@/components/ArticleCard'
+import PageHeader from '@/components/PageHeader'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 
@@ -10,81 +11,83 @@ export const metadata: Metadata = {
   description: 'Luxury real estate news and analysis across the Hamptons, Palm Beach, Miami, and Aspen.',
 }
 
+function href(market?: string, category?: string) {
+  const query = new URLSearchParams()
+  if (market) query.set('market', market)
+  if (category) query.set('category', category)
+  const qs = query.toString()
+  return qs ? `/articles?${qs}` : '/articles'
+}
+
+function Filter({ label, to, active }: { label: string; to: string; active: boolean }) {
+  return (
+    <Link
+      href={to}
+      aria-current={active ? 'true' : undefined}
+      className={`label border px-5 py-3.5 transition-colors ${
+        active ? 'border-snow bg-snow text-night' : 'border-snow/25 text-snow/75 hover:border-snow hover:text-snow'
+      }`}
+    >
+      {label}
+    </Link>
+  )
+}
+
 export default async function ArticlesPage({
   searchParams,
 }: {
   searchParams: { market?: string; category?: string }
 }) {
-  const articles = await getArticles({
-    market: searchParams.market,
-    category: searchParams.category,
-    limit: 24,
-  })
+  const market = MARKETS.find((m) => m.slug === searchParams.market)?.slug
+  const category = CATEGORIES.find((c) => c.slug === searchParams.category)?.slug
+
+  const articles = await getArticles({ market, category, limit: 60 })
+  const [first, ...others] = articles
 
   return (
-    <div className="px-6 py-12">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-12">
-          <h1 className="font-serif text-3xl md:text-4xl text-cream mb-4">Articles</h1>
-          <p className="text-cream/40 text-lg">
-            Luxury real estate news and market intelligence.
-          </p>
-        </div>
-
-        {/* Filters */}
-        <div className="flex flex-wrap gap-6 mb-12 pb-6 border-b border-white/5">
-          <div className="flex items-center gap-3">
-            <span className="text-cream/30 text-xs tracking-[0.2em] uppercase">Market</span>
-            <Link
-              href="/articles"
-              className={`text-sm ${!searchParams.market ? 'text-gold' : 'text-cream/50 hover:text-cream'} transition-colors`}
-            >
-              All
-            </Link>
-            {MARKETS.map((market) => (
-              <Link
-                key={market.id}
-                href={`/articles?market=${market.slug}${searchParams.category ? `&category=${searchParams.category}` : ''}`}
-                className={`text-sm ${searchParams.market === market.slug ? 'text-gold' : 'text-cream/50 hover:text-cream'} transition-colors`}
-              >
-                {market.name}
-              </Link>
+    <>
+      <PageHeader title="Articles" intro="Luxury real estate news and market intelligence.">
+        <div className="mt-12 space-y-5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="label w-24 text-tide">Market</span>
+            <Filter label="All" to={href(undefined, category)} active={!market} />
+            {MARKETS.map((m) => (
+              <Filter key={m.id} label={m.name} to={href(m.slug, category)} active={market === m.slug} />
             ))}
           </div>
-          <div className="flex items-center gap-3">
-            <span className="text-cream/30 text-xs tracking-[0.2em] uppercase">Category</span>
-            <Link
-              href={`/articles${searchParams.market ? `?market=${searchParams.market}` : ''}`}
-              className={`text-sm ${!searchParams.category ? 'text-gold' : 'text-cream/50 hover:text-cream'} transition-colors`}
-            >
-              All
-            </Link>
-            {CATEGORIES.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/articles?${searchParams.market ? `market=${searchParams.market}&` : ''}category=${cat.slug}`}
-                className={`text-sm ${searchParams.category === cat.slug ? 'text-gold' : 'text-cream/50 hover:text-cream'} transition-colors`}
-              >
-                {cat.name}
-              </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="label w-24 text-tide">Category</span>
+            <Filter label="All" to={href(market, undefined)} active={!category} />
+            {CATEGORIES.map((c) => (
+              <Filter key={c.id} label={c.name} to={href(market, c.slug)} active={category === c.slug} />
             ))}
           </div>
         </div>
+      </PageHeader>
 
-        {/* Articles Grid */}
-        {articles.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-            {articles.map((article) => (
-              <ArticleCard key={article.id} article={article} />
-            ))}
-          </div>
+      <div className="mx-auto max-w-page px-6 py-16 lg:px-12 lg:py-24">
+        {first ? (
+          <>
+            <div className="max-w-4xl">
+              <ArticleFeature article={first} />
+            </div>
+            {others.length > 0 && (
+              <div className="mt-20 grid grid-cols-1 gap-x-12 gap-y-16 border-t border-rule pt-16 md:grid-cols-2 lg:grid-cols-3">
+                {others.map((article) => (
+                  <ArticleCard key={article.id} article={article} />
+                ))}
+              </div>
+            )}
+          </>
         ) : (
-          <div className="text-center py-20">
-            <p className="text-cream/30 text-lg">No articles found.</p>
-          </div>
+          <p className="text-xl text-snow/70">
+            No articles match these filters.{' '}
+            <Link href="/articles" className="link text-snow">
+              Show all articles
+            </Link>
+          </p>
         )}
       </div>
-    </div>
+    </>
   )
 }

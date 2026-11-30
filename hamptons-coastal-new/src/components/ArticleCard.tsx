@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Article, slugify } from '@/lib/supabase'
+import { displayPhoto } from '@/lib/photos'
 
-function formatDate(dateString: string) {
+export function formatDate(dateString: string) {
   return new Date(dateString).toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',
@@ -10,118 +11,162 @@ function formatDate(dateString: string) {
   })
 }
 
-export function ArticleCardLarge({ article }: { article: Article }) {
-  const slug = slugify(article.title)
-  
+export function articleHref(article: Article) {
+  return `/articles/${slugify(article.title)}?id=${article.id}`
+}
+
+const SHADE =
+  'linear-gradient(to top, rgba(28,29,31,0.97) 0%, rgba(28,29,31,0.78) 30%, rgba(28,29,31,0.22) 62%, rgba(28,29,31,0.6) 100%)'
+
+/**
+ * Opens the home and market pages. With a real photograph it fills the
+ * screen; without one the story is set in large type on black.
+ */
+export function HeroStory({ article, kicker }: { article: Article; kicker?: string }) {
+  const photo = displayPhoto(article.image_url)
+  const Title = kicker ? 'h2' : 'h1'
+
   return (
-    <Link href={`/articles/${slug}?id=${article.id}`} className="group block">
-      <div className="relative aspect-[16/9] overflow-hidden bg-dark-700">
-        {article.image_url && (
-          <Image
-            src={article.image_url}
-            alt={article.title}
-            fill
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, 70vw"
+    <section
+      className={`relative flex items-end overflow-hidden ${photo ? 'min-h-[40rem] bg-night' : 'bg-ink-deep pt-[4.75rem]'}`}
+      style={photo ? { height: '100svh' } : undefined}
+    >
+      {photo && (
+        <>
+          <Image src={photo} alt="" fill priority className="hero-photo object-cover" sizes="100vw" />
+          <div className="absolute inset-0" style={{ background: SHADE }} />
+          <div
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(to right, rgba(28,29,31,0.72) 0%, rgba(28,29,31,0.3) 55%, rgba(28,29,31,0) 85%)' }}
           />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-8">
-          <div className="flex items-center gap-3 mb-3">
-            <span className="text-gold text-xs tracking-[0.2em] uppercase">
-              {article.category_name}
-            </span>
-            <span className="text-cream/30">|</span>
-            <span className="text-cream/40 text-xs tracking-wide uppercase">
-              {article.location}
-            </span>
-          </div>
-          <h2 className="font-serif text-2xl md:text-3xl text-cream leading-tight group-hover:text-gold transition-colors duration-200">
-            {article.title}
-          </h2>
-          <p className="text-cream/50 text-sm mt-3 line-clamp-2 max-w-2xl">
-            {article.excerpt}
+        </>
+      )}
+
+      <div className={`relative mx-auto w-full max-w-page px-6 pb-14 lg:px-12 lg:pb-24 ${photo ? '' : 'pt-20 lg:pt-32'}`}>
+        {kicker && <h1 className="display-1 mb-10 lg:mb-14">{kicker}</h1>}
+        <Link href={articleHref(article)} className="group block max-w-5xl">
+          <p className="label flex flex-wrap items-center gap-x-4 gap-y-2 text-tide">
+            <span className="h-px w-12 bg-tide" aria-hidden="true" />
+            {article.category_name}
+            {!kicker && <span className="text-snow/55">{article.location}</span>}
           </p>
-          <div className="flex items-center gap-3 mt-4 text-cream/30 text-xs">
-            <span>{formatDate(article.published_at)}</span>
-            <span>·</span>
-            <span>{article.reading_time} min read</span>
-          </div>
-        </div>
+          <Title className={`mt-7 ${kicker ? 'title-1' : 'display-1'}`}>{article.title}</Title>
+          <p className="lede mt-7 line-clamp-3 max-w-2xl text-snow/70">{article.excerpt}</p>
+          <p className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4">
+            <span className="cta text-snow">Read the story</span>
+            <span className="meta">
+              {formatDate(article.published_at)}, {article.reading_time} minute read
+            </span>
+          </p>
+        </Link>
       </div>
+    </section>
+  )
+}
+
+function Kicker({ article }: { article: Article }) {
+  return (
+    <p className="label flex flex-wrap gap-x-4 gap-y-2 text-snow/50">
+      <span className="text-tide">{article.category_name}</span>
+      <span>{article.location}</span>
+    </p>
+  )
+}
+
+/** Large story. Carries a wide photograph when the article has a real one. */
+export function ArticleFeature({ article }: { article: Article }) {
+  const photo = displayPhoto(article.image_url)
+
+  return (
+    <Link href={articleHref(article)} className="group block">
+      {photo && (
+        <div className="relative mb-8 aspect-[3/2] overflow-hidden bg-panel">
+          <Image src={photo} alt="" fill className="photo" sizes="(max-width: 1024px) 100vw, 58vw" />
+        </div>
+      )}
+      <Kicker article={article} />
+      <h3 className={`mt-5 ${photo ? 'title-1' : 'display-2'}`}>{article.title}</h3>
+      <p className="lede mt-5 line-clamp-3 max-w-2xl text-snow/65">{article.excerpt}</p>
+      <p className="mt-7 flex flex-wrap items-center gap-x-10 gap-y-3">
+        <span className="cta text-snow">Read the story</span>
+        <span className="meta">{formatDate(article.published_at)}</span>
+      </p>
     </Link>
   )
 }
 
-export function ArticleCard({ article }: { article: Article }) {
-  const slug = slugify(article.title)
+/** Headline in a ruled list, with a small photograph when there is a real one. */
+export function ArticleRow({ article }: { article: Article }) {
+  const photo = displayPhoto(article.image_url)
 
   return (
-    <Link href={`/articles/${slug}?id=${article.id}`} className="group block">
-      <div className="relative aspect-[3/2] overflow-hidden bg-dark-700 mb-4">
-        {article.image_url && (
-          <Image
-            src={article.image_url}
-            alt={article.title}
-            fill
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, 33vw"
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-dark-900/60 to-transparent" />
+    <Link href={articleHref(article)} className="group flex items-start gap-6 border-t border-rule py-8">
+      <div className="min-w-0 flex-1">
+        <Kicker article={article} />
+        <h3 className="title-2 mt-4 decoration-snow/40 decoration-1 underline-offset-[6px] group-hover:underline">
+          {article.title}
+        </h3>
+        <p className="meta mt-4">{formatDate(article.published_at)}</p>
       </div>
-      <div className="flex items-center gap-3 mb-2">
-        <span className="text-gold text-xs tracking-[0.15em] uppercase">
-          {article.category_name}
-        </span>
-        <span className="text-cream/20">|</span>
-        <span className="text-cream/30 text-xs tracking-wide uppercase">
-          {article.location}
-        </span>
-      </div>
-      <h3 className="font-serif text-lg text-cream leading-snug group-hover:text-gold transition-colors duration-200">
+      {photo && (
+        <div className="relative h-28 w-28 shrink-0 overflow-hidden bg-panel sm:h-36 sm:w-44">
+          <Image src={photo} alt="" fill className="photo" sizes="176px" />
+        </div>
+      )}
+    </Link>
+  )
+}
+
+/** Grid card. Photograph above the headline, or a ruled type-only card. */
+export function ArticleCard({ article }: { article: Article }) {
+  const photo = displayPhoto(article.image_url)
+
+  return (
+    <Link href={articleHref(article)} className={`group flex h-full flex-col ${photo ? '' : 'border-t border-snow/40 pt-7'}`}>
+      {photo && (
+        <div className="relative mb-7 aspect-[3/2] overflow-hidden bg-panel">
+          <Image src={photo} alt="" fill className="photo" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+        </div>
+      )}
+      <Kicker article={article} />
+      <h3 className="title-2 mt-4 decoration-snow/40 decoration-1 underline-offset-[6px] group-hover:underline">
         {article.title}
       </h3>
-      <p className="text-cream/40 text-sm mt-2 line-clamp-2">
+      <p className={`mt-4 text-[1.0625rem] leading-relaxed text-snow/60 ${photo ? 'line-clamp-2' : 'line-clamp-4'}`}>
         {article.excerpt}
       </p>
-      <div className="flex items-center gap-3 mt-3 text-cream/25 text-xs">
-        <span>{formatDate(article.published_at)}</span>
-        <span>·</span>
-        <span>{article.reading_time} min read</span>
-      </div>
+      <p className="meta mt-auto pt-6">{formatDate(article.published_at)}</p>
     </Link>
   )
 }
 
-export function ArticleCardCompact({ article }: { article: Article }) {
-  const slug = slugify(article.title)
-
+/** Tall panel for one market: a real photograph if the market has one, plain if not. */
+export function MarketPanel({
+  name,
+  slug,
+  headline,
+  photo,
+}: {
+  name: string
+  slug: string
+  headline?: string
+  photo?: string | null
+}) {
   return (
-    <Link href={`/articles/${slug}?id=${article.id}`} className="group flex gap-4 py-4 border-b border-white/5">
-      <div className="relative w-24 h-24 flex-shrink-0 overflow-hidden bg-dark-700">
-        {article.image_url && (
-          <Image
-            src={article.image_url}
-            alt={article.title}
-            fill
-            className="object-cover"
-            sizes="96px"
-          />
-        )}
-      </div>
-      <div className="flex-1 min-w-0">
-        <span className="text-gold text-[10px] tracking-[0.15em] uppercase">
-          {article.category_name}
-        </span>
-        <h4 className="font-serif text-sm text-cream leading-snug mt-1 group-hover:text-gold transition-colors line-clamp-2">
-          {article.title}
-        </h4>
-        <div className="flex items-center gap-2 mt-2 text-cream/25 text-[10px]">
-          <span>{article.location}</span>
-          <span>·</span>
-          <span>{article.reading_time} min</span>
-        </div>
+    <Link
+      href={`/markets/${slug}`}
+      className="group relative flex aspect-[3/4] w-[80vw] shrink-0 snap-start flex-col justify-end overflow-hidden border border-rule bg-ink-deep p-7 sm:w-[46vw] lg:aspect-[2/3] lg:w-auto lg:p-9"
+    >
+      {photo && (
+        <>
+          <Image src={photo} alt="" fill className="photo" sizes="(max-width: 1024px) 80vw, 25vw" />
+          <div className="absolute inset-0" style={{ background: SHADE }} />
+        </>
+      )}
+      <div className="relative">
+        <h3 className="title-1">{name}</h3>
+        {headline && <p className="mt-5 line-clamp-3 text-[1.0625rem] leading-snug text-snow/65">{headline}</p>}
+        <p className="cta mt-8 text-snow">View market</p>
       </div>
     </Link>
   )
