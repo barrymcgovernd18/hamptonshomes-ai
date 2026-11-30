@@ -444,7 +444,6 @@ const HEDGEROW_CURRENT: Record<string, { price: number; inContract?: boolean }> 
   "47 herne place": { price: 2599000 },
   "10 winterberry lane": { price: 2490000 },
   "298 & 300 east montauk highway": { price: 2150000 },
-  "17 maidstone park road": { price: 1965000 },
   "106 laurel drive": { price: 1495000 },
 };
 
