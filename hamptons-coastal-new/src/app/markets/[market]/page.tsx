@@ -1,5 +1,10 @@
 import { getArticles, MARKETS } from '@/lib/supabase'
-import { ArticleCardLarge, ArticleCard } from '@/components/ArticleCard'
+import { HeroStory, ArticleCard } from '@/components/ArticleCard'
+import PageHeader from '@/components/PageHeader'
+import SectionHeading from '@/components/SectionHeading'
+import FigureLedger from '@/components/FigureLedger'
+import Ticker from '@/components/Ticker'
+import { articleHref } from '@/components/ArticleCard'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
@@ -14,9 +19,9 @@ export async function generateMetadata({
 }: {
   params: { market: string }
 }): Promise<Metadata> {
-  const market = MARKETS.find(m => m.slug === params.market)
+  const market = MARKETS.find((m) => m.slug === params.market)
   if (!market) return { title: 'Market Not Found' }
-  
+
   return {
     title: `${market.name} Real Estate News`,
     description: `Luxury real estate news, market analysis, and notable transactions in ${market.name}.`,
@@ -28,47 +33,39 @@ export default async function MarketPage({
 }: {
   params: { market: string }
 }) {
-  const market = MARKETS.find(m => m.slug === params.market)
+  const market = MARKETS.find((m) => m.slug === params.market)
   if (!market) notFound()
 
-  const articles = await getArticles({ market: market.slug, limit: 13 })
-  const hero = articles[0]
+  const articles = await getArticles({ market: market.slug, limit: 31 })
+  const lead = articles[0]
   const rest = articles.slice(1)
 
+  if (!lead) {
+    return (
+      <div className="pt-[4.75rem]">
+        <PageHeader title={market.name} intro={`No articles yet for ${market.name}.`} />
+      </div>
+    )
+  }
+
   return (
-    <div className="px-6 py-12">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-12">
-          <span className="text-gold text-xs tracking-[0.3em] uppercase">Market</span>
-          <h1 className="font-serif text-3xl md:text-4xl text-cream mt-2">{market.name}</h1>
-          <p className="text-cream/40 text-lg mt-3">
-            Luxury real estate news and market intelligence.
-          </p>
-        </div>
+    <>
+      <HeroStory article={lead} kicker={market.name} />
 
-        {/* Hero Article */}
-        {hero && (
-          <div className="mb-16">
-            <ArticleCardLarge article={hero} />
-          </div>
-        )}
+      <Ticker items={rest.slice(0, 10).map((a) => ({ href: articleHref(a), title: a.title, location: a.category_name }))} />
 
-        {/* Grid */}
-        {rest.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+      <FigureLedger articles={rest} limit={4} />
+
+      {rest.length > 0 && (
+        <div className="mx-auto max-w-page px-6 py-20 lg:px-12 lg:py-28">
+          <SectionHeading title={`More from ${market.name}`} />
+          <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
             {rest.map((article) => (
               <ArticleCard key={article.id} article={article} />
             ))}
           </div>
-        )}
-
-        {articles.length === 0 && (
-          <div className="text-center py-20">
-            <p className="text-cream/30 text-lg">No articles yet for {market.name}.</p>
-          </div>
-        )}
-      </div>
-    </div>
+        </div>
+      )}
+    </>
   )
 }

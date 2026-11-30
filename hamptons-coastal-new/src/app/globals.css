@@ -5,51 +5,179 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background: #1C1D1F;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
-  
+
   body {
-    @apply bg-dark-900 text-cream font-sans;
+    @apply bg-night font-serif text-snow;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
+    @apply font-serif font-normal;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #F3F1EC;
+    outline-offset: 3px;
+  }
+
+  .on-stone a:focus-visible,
+  .on-stone button:focus-visible {
+    outline-color: #1C1D1F;
+  }
+
+  ::selection {
+    background: #F3F1EC;
+    color: #1C1D1F;
   }
 }
 
 @layer components {
+  /* Fluid type scale: every size grows smoothly from phone to wide desktop. */
+  .display-1 {
+    font-size: clamp(2.625rem, 6.4vw, 6rem);
+    @apply leading-[1.03] tracking-[-0.02em];
+  }
+  .display-2 {
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    @apply leading-[1.04] tracking-[-0.02em];
+  }
+  .title-1 {
+    font-size: clamp(1.875rem, 3.3vw, 3rem);
+    @apply leading-[1.1] tracking-[-0.015em];
+  }
+  .title-2 {
+    font-size: clamp(1.5rem, 2vw, 1.875rem);
+    @apply leading-[1.2] tracking-[-0.01em];
+  }
+  .lede {
+    font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+    @apply leading-relaxed;
+  }
+
+  /* Small tracked capitals: navigation, section and category labels. */
+  .label {
+    @apply text-[0.75rem] uppercase leading-none tracking-[0.2em];
+  }
+
+  /* Quiet italic line for dates and bylines. */
+  .meta {
+    @apply text-[0.9375rem] italic text-snow/55;
+  }
+
+  .link {
+    @apply underline decoration-snow/40 underline-offset-4 transition-colors hover:decoration-snow;
+  }
+
+  /* Text link with a hairline that extends on hover. */
+  .cta {
+    @apply inline-flex items-center gap-4 text-[0.75rem] uppercase tracking-[0.2em];
+  }
+  .cta::after {
+    content: '';
+    @apply block h-px w-10 bg-current transition-all duration-500;
+  }
+  .cta:hover::after,
+  .group:hover .cta::after {
+    @apply w-16;
+  }
+
+  .button,
+  .button-light {
+    @apply inline-block bg-snow px-9 py-[1.125rem] text-[0.75rem] uppercase tracking-[0.2em] text-night transition-colors hover:bg-tide;
+  }
+
+  /* Photograph that eases in slightly when its card is hovered. */
+  .photo {
+    @apply object-cover transition-transform duration-[1200ms] ease-out;
+  }
+  .group:hover .photo {
+    transform: scale(1.04);
+  }
+
   .article-content p {
-    @apply mb-6 leading-relaxed text-cream/90;
+    @apply mb-8 text-[1.1875rem] leading-[1.9] text-snow/85 sm:text-[1.3125rem];
   }
-  
+
+  .article-content > div:first-child > p:first-child::first-letter {
+    @apply float-left pr-4 text-[5.25rem] leading-[0.8] text-snow;
+    padding-top: 0.55rem;
+  }
+
   .article-content h2 {
-    @apply text-2xl font-serif text-cream mt-10 mb-4;
+    @apply mb-4 mt-12 text-[1.75rem] leading-snug text-snow;
   }
 
-  .gold-gradient {
-    background: linear-gradient(135deg, #c4a265 0%, #d4b87a 50%, #c4a265 100%);
+  .snap-row {
+    scrollbar-width: none;
   }
-
-  .hover-gold {
-    @apply transition-colors duration-200 hover:text-gold;
+  .snap-row::-webkit-scrollbar {
+    display: none;
   }
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+/* Hero: the active photograph drifts slowly; its text rises into place. */
+.slide-photo {
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 1.6s ease, transform 10s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.slide-photo[data-active='true'] {
+  opacity: 1;
+  transform: scale(1);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.progress-fill {
+  transform-origin: left;
+  animation: fill linear both;
 }
 
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
+/* Headline ticker */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker 70s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 3px;
+/* Rows that invert when hovered */
+.ledger-row {
+  transition: background-color 0.35s ease, color 0.35s ease, padding 0.35s ease;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #c4a265;
+/* The lead photograph settles slowly into place when the page opens. */
+@keyframes settle {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.hero-photo {
+  animation: settle 14s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-photo { animation: none; }
+  .slide-photo { transition: opacity 0.2s linear; transform: none; }
+  .rise { animation: none; }
+  .ticker-track { animation: none; }
+  .photo, .cta::after { transition: none; }
+  .group:hover .photo { transform: none; }
 }

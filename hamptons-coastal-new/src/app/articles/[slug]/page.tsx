@@ -1,161 +1,255 @@
-import { getArticleById, getArticles, slugify, locationToSlug } from '@/lib/supabase'
-import { ArticleCard } from '@/components/ArticleCard'
-import Image from 'next/image'
-import Link from 'next/link'
-import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  fetchArticleBySlug,
+  fetchAllArticles,
+  generateSlug,
+  formatDate,
+} from "@/lib/api";
+import { ArticlePaywall, FreeArticleCounter } from "@/components/ArticlePaywall";
+import ReadingProgress from "@/components/ReadingProgress";
+import SectionHeading from "@/components/SectionHeading";
+import { displayPhoto } from "@/lib/photos";
 
-export const revalidate = 300
-
-function formatDate(dateString: string) {
-  return new Date(dateString).toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  })
+interface ArticlePageProps {
+  params: { slug: string };
+  searchParams?: { id?: string };
 }
 
-function formatContent(content: string) {
-  // Split by double newlines for paragraphs
-  const paragraphs = content.split(/\n\n+/).filter(p => p.trim())
-  return paragraphs.map((p, i) => {
-    const trimmed = p.trim()
-    // Skip photo credits at the end
-    if (trimmed.startsWith('Photo:') || trimmed.startsWith('Photo by')) {
-      return `<p class="text-cream/30 text-sm mt-8 italic">${trimmed}</p>`
-    }
-    return `<p>${trimmed}</p>`
-  }).join('')
+export const dynamicParams = true;
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const articles = await fetchAllArticles();
+  return articles.map((article) => ({
+    slug: article.slug || generateSlug(article.title),
+  }));
+}
+
+// Card links look like /articles/<title-slug>?id=<article id>. Older shared
+// links use /articles/<slug>-<short id> or /articles/<article id>. All work.
+async function findArticle(slug: string, id?: string) {
+  if (id) {
+    const byId = await fetchArticleBySlug(id);
+    if (byId) return byId;
+  }
+  return fetchArticleBySlug(slug);
 }
 
 export async function generateMetadata({
+  params,
   searchParams,
-}: {
-  params: { slug: string }
-  searchParams: { id?: string }
-}): Promise<Metadata> {
-  if (!searchParams.id) return { title: 'Article' }
-  const article = await getArticleById(searchParams.id)
-  if (!article) return { title: 'Article Not Found' }
+}: ArticlePageProps): Promise<Metadata> {
+  const article = await findArticle(params.slug, searchParams?.id);
+
+  if (!article) {
+    return { title: "Article Not Found" };
+  }
+
+  const url = `https://hamptonscoastal.com/articles/${article.slug}`;
 
   return {
     title: article.title,
     description: article.excerpt,
+    keywords: [article.category.name, article.location, "Hamptons real estate", "luxury homes", article.author],
+    authors: [{ name: article.author }],
     openGraph: {
+      type: "article",
       title: article.title,
       description: article.excerpt,
-      type: 'article',
-      publishedTime: article.published_at,
+      url,
+      siteName: "Hamptons Coastal",
+      images: [{ url: article.imageUrl, width: 1200, height: 630, alt: article.title }],
+      publishedTime: article.publishedAt,
       authors: [article.author],
-      images: article.image_url ? [{
-        url: article.image_url,
-        width: 1200,
-        height: 630,
-      }] : [],
+      section: article.category.name,
+      tags: [article.category.name, article.location, "Hamptons"],
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: article.title,
       description: article.excerpt,
-      images: article.image_url ? [article.image_url] : [],
+      images: [article.imageUrl],
     },
-  }
+    alternates: { canonical: url },
+  };
 }
 
-export default async function ArticlePage({
-  searchParams,
-}: {
-  params: { slug: string }
-  searchParams: { id?: string }
-}) {
-  if (!searchParams.id) notFound()
-  
-  const article = await getArticleById(searchParams.id)
-  if (!article) notFound()
+export default async function ArticlePage({ params, searchParams }: ArticlePageProps) {
+  const article = await findArticle(params.slug, searchParams?.id);
 
-  const related = await getArticles({
-    market: locationToSlug(article.location),
-    limit: 4,
-  })
-  const relatedFiltered = related.filter(a => a.id !== article.id).slice(0, 3)
+  if (!article) {
+    notFound();
+  }
+
+  const isPreview =
+    article.approvalStatus !== "approved" &&
+    article.approvalStatus !== null &&
+    article.approvalStatus !== undefined;
+
+  const allArticles = await fetchAllArticles();
+  const relatedArticles = allArticles
+    .filter((a) => a.category.slug === article.category.slug && a.id !== article.id)
+    .slice(0, 3);
+
+  const heroPhoto = displayPhoto(article.imageUrl);
+  // A trailing "Photo: ..." credit only makes sense when its photograph is shown.
+  const isCredit = (p: string) => /^photo(:| by| courtesy)/i.test(p.trim());
+  const allParagraphs = article.content.split(/\n\n+/).filter((p) => p.trim());
+  const paragraphs = allParagraphs.filter((p) => !isCredit(p));
+  const credits = heroPhoto ? allParagraphs.filter(isCredit) : [];
+  const categoryHref = `/articles?category=${encodeURIComponent(article.category.slug)}`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    image: article.imageUrl,
+    datePublished: article.publishedAt,
+    dateModified: article.publishedAt,
+    author: { "@type": "Person", name: article.author },
+    publisher: {
+      "@type": "Organization",
+      name: "Hamptons Coastal",
+      logo: { "@type": "ImageObject", url: "https://hamptonscoastal.com/logo.png" },
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `https://hamptonscoastal.com/articles/${article.slug}` },
+    articleSection: article.category.name,
+    keywords: [article.category.name, article.location, "Hamptons real estate"],
+  };
 
   return (
     <>
-      {/* Hero Image */}
-      {article.image_url && (
-        <div className="relative w-full aspect-[21/9] max-h-[500px] overflow-hidden">
-          <Image
-            src={article.image_url}
-            alt={article.title}
-            fill
-            className="object-cover"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/30 to-transparent" />
-        </div>
-      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <article className="px-6 py-12">
-        <div className="max-w-3xl mx-auto">
-          {/* Meta */}
-          <div className="flex items-center gap-3 mb-6">
-            <Link
-              href={`/markets/${locationToSlug(article.location)}`}
-              className="text-gold text-xs tracking-[0.2em] uppercase hover:text-gold-light transition-colors"
-            >
-              {article.location}
-            </Link>
-            <span className="text-cream/20">|</span>
-            <span className="text-cream/40 text-xs tracking-wide uppercase">
-              {article.category_name}
-            </span>
+      <ReadingProgress />
+
+      <article>
+        {isPreview && (
+          <div className="border-b border-amber-300 bg-amber-50">
+            <p className="mx-auto max-w-prose px-6 py-3 text-sm text-amber-900">
+              Preview. This article is not yet published in the main feed. This link is for review only.
+            </p>
           </div>
+        )}
 
-          {/* Title */}
-          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-cream leading-tight mb-6">
+        <header className="mx-auto max-w-6xl px-6 pb-12 pt-16 text-center lg:pb-20 lg:pt-28">
+          <p className="label flex flex-wrap justify-center gap-x-3 gap-y-1 text-snow/55">
+            <Link href={categoryHref} className="text-snow underline-offset-4 hover:underline">
+              {article.category.name}
+            </Link>
+            <span>{article.location}</span>
+          </p>
+
+          <h1 className="display-2 mx-auto mt-9 max-w-5xl text-snow">
             {article.title}
           </h1>
 
-          {/* Excerpt */}
-          <p className="text-cream/60 text-lg leading-relaxed mb-8 border-l-2 border-gold/30 pl-6">
-            {article.excerpt}
+          {article.excerpt && (
+            <p className="lede mx-auto mt-9 max-w-2xl italic text-snow/65">
+              {article.excerpt}
+            </p>
+          )}
+
+          <p className="meta mt-9">
+            By {article.author}, <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>,{" "}
+            {article.readingTime} minute read
           </p>
+        </header>
 
-          {/* Author & Date */}
-          <div className="flex items-center gap-4 mb-12 pb-8 border-b border-white/5">
-            <div>
-              <p className="text-cream/70 text-sm">{article.author}</p>
-              <p className="text-cream/30 text-xs mt-1">
-                {formatDate(article.published_at)} · {article.reading_time} min read
-              </p>
-            </div>
-          </div>
-
-          {/* Content */}
-          <div
-            className="article-content text-cream/85 text-lg leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: formatContent(article.content) }}
-          />
+        <div className="mx-auto max-w-prose px-6">
+          <FreeArticleCounter />
         </div>
-      </article>
 
-      {/* Related Articles */}
-      {relatedFiltered.length > 0 && (
-        <section className="px-6 py-16 bg-dark-800 border-t border-white/5">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="font-serif text-2xl text-cream mb-10">
-              More from {article.location}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
-              {relatedFiltered.map((a) => (
-                <ArticleCard key={a.id} article={a} />
+        <ArticlePaywall slug={params.slug}>
+          {heroPhoto && (
+            <div className="mx-auto mb-14 max-w-page px-6 lg:mb-20 lg:px-12">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-panel sm:aspect-[16/9]">
+                <Image src={heroPhoto} alt={article.title} fill className="object-cover" priority sizes="(max-width: 1312px) 100vw, 1312px" />
+              </div>
+            </div>
+          )}
+
+          <div className="mx-auto max-w-prose px-6 pb-20">
+            <div className="article-content">
+              {paragraphs.map((paragraph, index) => (
+                <div key={index}>
+                  <p>{paragraph}</p>
+                  {index === 1 && article.pullQuote && (
+                    <blockquote className="my-14 border-y border-rule py-10 text-center text-[1.75rem] italic leading-snug text-snow sm:text-[2.125rem]">
+                      &ldquo;{article.pullQuote}&rdquo;
+                    </blockquote>
+                  )}
+                </div>
               ))}
             </div>
+
+            {credits.map((credit, index) => (
+              <p key={index} className="meta mt-2">{credit.trim()}</p>
+            ))}
+
+            {article.photos && article.photos.length > 0 && (
+              <div className="mt-14 space-y-10">
+                <h2 className="border-t border-rule pt-8 text-[1.75rem] text-snow">Photos</h2>
+                {article.photos.map((photo, index) => (
+                  <figure key={index}>
+                    <div className="relative aspect-[3/2] w-full overflow-hidden bg-panel">
+                      <Image
+                        src={photo.url}
+                        alt={photo.caption || `${article.title}, photo ${index + 1}`}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 656px"
+                      />
+                    </div>
+                    {photo.caption && <figcaption className="meta mt-3">{photo.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-16 border border-rule bg-ink-deep p-9 text-snow sm:p-12">
+              <h2 className="text-[1.875rem] leading-tight tracking-tight">Read more in the app</h2>
+              <p className="mt-4 max-w-md leading-relaxed text-snow/70">
+                Every article, plus property valuations, market reports and parcel maps for all four markets.
+              </p>
+              <Link href="/download" className="button-light mt-8">
+                Get the app
+              </Link>
+            </div>
           </div>
-        </section>
-      )}
+        </ArticlePaywall>
+
+        {relatedArticles.length > 0 && (
+          <section className="on-stone bg-stone text-night">
+            <div className="mx-auto max-w-page px-6 py-16 lg:px-12 lg:py-28">
+              <SectionHeading title={`More in ${article.category.name}`} href={categoryHref} linkLabel="See all" onStone />
+              <ul>
+                {relatedArticles.map((related) => (
+                  <li key={related.id} className="border-b border-night/20">
+                    <Link
+                      href={`/articles/${related.slug || generateSlug(related.title)}`}
+                      className="ledger-row group grid items-baseline gap-x-12 gap-y-3 py-9 hover:bg-night hover:px-6 hover:text-stone lg:grid-cols-12 lg:hover:px-10"
+                    >
+                      <span className="label opacity-60 lg:col-span-3">
+                        {related.location}
+                        <span className="mt-3 block normal-case tracking-normal italic text-[0.9375rem]">{formatDate(related.publishedAt)}</span>
+                      </span>
+                      <span className="lg:col-span-9">
+                        <span className="title-1 block max-w-4xl">{related.title}</span>
+                        <span className="cta mt-6">Read the story</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+      </article>
     </>
-  )
+  );
 }

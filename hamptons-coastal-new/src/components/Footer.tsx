@@ -1,82 +1,65 @@
 import Link from 'next/link'
 import { MARKETS } from '@/lib/supabase'
 
-export default function Footer() {
+const item = 'text-[1.0625rem] text-snow/70 transition-colors hover:text-snow'
+
+export default function Footer({ showListings = false }: { showListings?: boolean }) {
   return (
-    <footer className="bg-dark-800 border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          {/* Brand */}
-          <div className="md:col-span-1">
-            <div className="flex flex-col mb-4">
-              <span className="text-cream font-serif text-lg tracking-[0.3em] uppercase">
-                Hamptons
-              </span>
-              <span className="text-gold text-[9px] tracking-[0.5em] uppercase -mt-1">
-                Coastal
-              </span>
-            </div>
-            <p className="text-cream/40 text-sm leading-relaxed">
-              Luxury real estate intelligence across America&apos;s most exclusive markets.
-            </p>
-          </div>
+    <footer className="border-t border-rule bg-night text-snow">
+      <div className="mx-auto max-w-page px-6 lg:px-12">
+        <div className="border-b border-rule py-16 text-center lg:py-20">
+          <p className="text-xl uppercase tracking-[0.34em] sm:text-3xl">Hamptons Coastal</p>
+          <p className="mx-auto mt-6 max-w-md text-lg italic leading-relaxed text-snow/65">
+            Luxury real estate news and market intelligence for the Hamptons, Palm Beach, Miami and Aspen.
+          </p>
+        </div>
 
-          {/* Markets */}
-          <div>
-            <h4 className="text-cream/60 text-xs tracking-[0.3em] uppercase mb-4">Markets</h4>
-            <div className="space-y-3">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-14 md:grid-cols-4">
+          <div className="min-w-0">
+            <h2 className="label text-tide">Markets</h2>
+            <ul className="mt-6 space-y-3.5">
               {MARKETS.map((market) => (
-                <Link
-                  key={market.id}
-                  href={`/markets/${market.slug}`}
-                  className="block text-sm text-cream/40 hover-gold"
-                >
-                  {market.name}
-                </Link>
+                <li key={market.id}>
+                  <Link href={`/markets/${market.slug}`} className={item}>{market.name}</Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Company */}
-          <div>
-            <h4 className="text-cream/60 text-xs tracking-[0.3em] uppercase mb-4">Company</h4>
-            <div className="space-y-3">
-              <Link href="/about" className="block text-sm text-cream/40 hover-gold">About</Link>
-              <Link href="/support" className="block text-sm text-cream/40 hover-gold">Support</Link>
-              <Link href="/download" className="block text-sm text-cream/40 hover-gold">Get the App</Link>
-            </div>
+          <div className="min-w-0">
+            <h2 className="label text-tide">Read</h2>
+            <ul className="mt-6 space-y-3.5">
+              <li><Link href="/articles" className={item}>All articles</Link></li>
+              {showListings && <li><Link href="/listings" className={item}>Listings</Link></li>}
+              <li><Link href="/about" className={item}>About</Link></li>
+            </ul>
           </div>
 
-          {/* Legal */}
-          <div>
-            <h4 className="text-cream/60 text-xs tracking-[0.3em] uppercase mb-4">Legal</h4>
-            <div className="space-y-3">
-              <Link href="/privacy" className="block text-sm text-cream/40 hover-gold">Privacy Policy</Link>
-              <Link href="/terms" className="block text-sm text-cream/40 hover-gold">Terms of Use</Link>
-            </div>
-            <div className="mt-6">
-              <a href="mailto:info@hamptonscoastal.com" className="text-sm text-gold hover:text-gold-light transition-colors">
-                info@hamptonscoastal.com
-              </a>
-            </div>
+          <div className="min-w-0">
+            <h2 className="label text-tide">The app</h2>
+            <ul className="mt-6 space-y-3.5">
+              <li><Link href="/download" className={item}>Get the app</Link></li>
+              <li><Link href="/support" className={item}>Support</Link></li>
+            </ul>
+          </div>
+
+          <div className="min-w-0">
+            <h2 className="label text-tide">Contact</h2>
+            <ul className="mt-6 space-y-3.5">
+              <li><a href="mailto:info@hamptonscoastal.com" className={`${item} break-all`}>info@hamptonscoastal.com</a></li>
+              <li><a href="https://instagram.com/hamptons.coastal" target="_blank" rel="noopener noreferrer" className={item}>Instagram</a></li>
+              <li><a href="https://twitter.com/hamptonscoastal" target="_blank" rel="noopener noreferrer" className={item}>X</a></li>
+              <li><a href="https://linkedin.com/in/hamptons-coastal-52179a3b1" target="_blank" rel="noopener noreferrer" className={item}>LinkedIn</a></li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-cream/30 text-xs">
-            &copy; {new Date().getFullYear()} Hamptons Coastal LLC. All rights reserved.
+        <div className="flex flex-col gap-4 border-t border-rule py-7 text-sm text-snow/50 sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {new Date().getFullYear()} Hamptons Coastal LLC. All rights reserved.</p>
+          <p className="flex gap-7">
+            <Link href="/privacy" className="hover:text-snow">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-snow">Terms of Use</Link>
           </p>
-          <div className="flex gap-6">
-            <a href="https://instagram.com/hamptons.coastal" target="_blank" rel="noopener noreferrer" className="text-cream/30 hover:text-gold transition-colors text-xs">
-              Instagram
-            </a>
-            <a href="https://twitter.com/hamptonscoastal" target="_blank" rel="noopener noreferrer" className="text-cream/30 hover:text-gold transition-colors text-xs">
-              X
-            </a>
-            <a href="https://linkedin.com/in/hamptons-coastal-52179a3b1" target="_blank" rel="noopener noreferrer" className="text-cream/30 hover:text-gold transition-colors text-xs">
-              LinkedIn
-            </a>
-          </div>
         </div>
       </div>
     </footer>
