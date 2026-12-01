@@ -190,3 +190,10 @@
   .photo, .cta::after { transition: none; }
   .group:hover .photo { transform: none; }
 }
+
+/* Article figures: a bar brightens when its row is pointed at. */
+@media (hover: hover) {
+  .figure-row:hover .figure-bar {
+    background-color: #f3f1ec;
+  }
+}

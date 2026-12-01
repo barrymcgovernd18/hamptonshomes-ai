@@ -12,6 +12,8 @@ import { ArticlePaywall, FreeArticleCounter } from "@/components/ArticlePaywall"
 import ReadingProgress from "@/components/ReadingProgress";
 import SectionHeading from "@/components/SectionHeading";
 import { displayPhoto } from "@/lib/photos";
+import { figuresFor } from "@/lib/articleFigures";
+import ArticleFigure from "@/components/ArticleFigure";
 
 interface ArticlePageProps {
   params: { slug: string };
@@ -100,6 +102,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
   const allParagraphs = article.content.split(/\n\n+/).filter((p) => p.trim());
   const paragraphs = allParagraphs.filter((p) => !isCredit(p));
   const credits = heroPhoto ? allParagraphs.filter(isCredit) : [];
+  const figures = figuresFor(article.id);
   const categoryHref = `/articles?category=${encodeURIComponent(article.category.slug)}`;
 
   const jsonLd = {
@@ -183,6 +186,11 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
                       &ldquo;{article.pullQuote}&rdquo;
                     </blockquote>
                   )}
+                  {figures
+                    .filter((figure) => Math.min(figure.afterParagraph, paragraphs.length - 1) === index)
+                    .map((figure) => (
+                      <ArticleFigure key={figure.title} figure={figure} />
+                    ))}
                 </div>
               ))}
             </div>
