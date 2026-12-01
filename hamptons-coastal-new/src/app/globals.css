@@ -108,6 +108,24 @@
     padding-top: 0.55rem;
   }
 
+  /* A list directly after its lead-in sits close to it. */
+  .article-content p:has(+ ul) {
+    @apply mb-4;
+  }
+
+  .article-content ul {
+    @apply mb-8 space-y-2 pl-1;
+  }
+
+  .article-content li {
+    @apply relative pl-6 text-[1.1875rem] leading-[1.7] text-snow/85 sm:text-[1.3125rem];
+  }
+
+  .article-content li::before {
+    content: "";
+    @apply absolute left-0 top-[0.72em] h-[5px] w-[5px] rounded-full bg-tide;
+  }
+
   .article-content h2 {
     @apply mb-4 mt-12 text-[1.75rem] leading-snug text-snow;
   }
