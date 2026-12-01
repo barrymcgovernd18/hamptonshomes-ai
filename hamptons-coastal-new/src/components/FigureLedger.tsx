@@ -19,27 +19,31 @@ export default function FigureLedger({ articles, limit = 5 }: { articles: Articl
 
   return (
     <section className="on-stone bg-stone text-night">
-      <div className="mx-auto max-w-page px-6 py-16 lg:px-12 lg:py-32">
+      <div className="mx-auto max-w-page px-6 py-12 lg:px-12 lg:py-24">
         <SectionHeading title="By the numbers" note="The figure behind each story." onStone />
         <ul>
-          {figures.map(({ article, figure }) => (
-            <li key={article.id} className="border-b border-night/20">
+          {figures.map(({ article, figure }, i) => (
+            <li key={article.id} className={`border-b border-night/20 ${i >= 3 ? 'hidden md:block' : ''}`}>
               <Link
                 href={articleHref(article)}
-                className="ledger-row group grid items-baseline gap-x-12 gap-y-4 py-9 hover:bg-night hover:px-6 hover:text-stone lg:grid-cols-12 lg:py-11 lg:hover:px-10"
+                className="ledger-row group grid grid-cols-[6.5rem_1fr] items-baseline gap-x-5 py-5 md:grid-cols-12 md:gap-x-12 md:py-8"
               >
-                <span className="leading-[0.9] tracking-[-0.04em] lg:col-span-5" style={{ fontSize: 'clamp(3.5rem, 8.4vw, 8rem)' }}>
+                <span
+                  className="leading-none tracking-[-0.03em] md:col-span-4"
+                  style={{ fontSize: 'clamp(1.625rem, 5vw, 4.75rem)' }}
+                >
                   {figure}
                 </span>
-                <span className="lg:col-span-7">
-                  <span className="label flex flex-wrap gap-x-4 gap-y-2 opacity-60">
+                <span className="md:col-span-8">
+                  <span className="label hidden gap-x-4 opacity-60 md:flex">
                     <span>{article.category_name}</span>
                     <span>{article.location}</span>
                   </span>
-                  <span className="title-1 mt-4 block max-w-3xl">{article.title}</span>
-                  <span className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-3">
-                    <span className="cta">Read the story</span>
-                    <span className="text-[0.9375rem] italic opacity-60">{formatDate(article.published_at)}</span>
+                  <span className="line-clamp-2 text-[1.0625rem] leading-snug md:mt-3 md:max-w-3xl md:text-[1.625rem]">
+                    {article.title}
+                  </span>
+                  <span className="mt-1.5 block text-sm italic opacity-60 md:mt-3 md:text-[0.9375rem]">
+                    {article.location}, {formatDate(article.published_at)}
                   </span>
                 </span>
               </Link>

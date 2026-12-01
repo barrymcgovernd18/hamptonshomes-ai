@@ -43,7 +43,7 @@
     @apply leading-[1.03] tracking-[-0.02em];
   }
   .display-2 {
-    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    font-size: clamp(2rem, 5vw, 4.5rem);
     @apply leading-[1.04] tracking-[-0.02em];
   }
   .title-1 {
@@ -158,9 +158,18 @@
   animation-play-state: paused;
 }
 
-/* Rows that invert when hovered */
+/* Rows that invert when pointed at. Mouse only: on touch screens a tapped
+   row would otherwise stay inverted. */
 .ledger-row {
   transition: background-color 0.35s ease, color 0.35s ease, padding 0.35s ease;
+}
+@media (hover: hover) {
+  .ledger-row:hover {
+    background-color: #1C1D1F;
+    color: #E6E1D6;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
 }
 
 /* The lead photograph settles slowly into place when the page opens. */

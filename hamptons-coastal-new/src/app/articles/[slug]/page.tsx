@@ -232,15 +232,14 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
                   <li key={related.id} className="border-b border-night/20">
                     <Link
                       href={`/articles/${related.slug || generateSlug(related.title)}`}
-                      className="ledger-row group grid items-baseline gap-x-12 gap-y-3 py-9 hover:bg-night hover:px-6 hover:text-stone lg:grid-cols-12 lg:hover:px-10"
+                      className="ledger-row group grid items-baseline gap-x-12 gap-y-2 py-6 lg:grid-cols-12 lg:py-9"
                     >
                       <span className="label opacity-60 lg:col-span-3">
                         {related.location}
                         <span className="mt-3 block normal-case tracking-normal italic text-[0.9375rem]">{formatDate(related.publishedAt)}</span>
                       </span>
                       <span className="lg:col-span-9">
-                        <span className="title-1 block max-w-4xl">{related.title}</span>
-                        <span className="cta mt-6">Read the story</span>
+                        <span className="block max-w-4xl text-[1.1875rem] leading-snug md:text-[1.75rem]">{related.title}</span>
                       </span>
                     </Link>
                   </li>
