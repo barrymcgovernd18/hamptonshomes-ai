@@ -16,6 +16,7 @@ import JsonLd from "@/components/JsonLd";
 import { ClosingInvitation } from "@/components/Editorial";
 import LeadForm from "@/components/LeadForm";
 import BarChart from "@/components/BarChart";
+import MarketChart from "@/components/MarketChart";
 import { OCEANFRONT_BY_VILLAGE, OCEANFRONT_BY_YEAR, formatMillions } from "@/lib/oceanfront";
 import { REPORT_NEIGHBORS, REPORT_SOURCE_LINE } from "@/lib/report-meta";
 import { OG_POSTS } from "@/lib/og-images";
@@ -159,11 +160,21 @@ function renderTable(rows: string[], key: number) {
 function renderChart(name: string, key: number, charts?: Record<string, BlogChart>) {
   const spec = charts?.[name];
   if (spec) {
+    if (
+      spec.variant === "review" ||
+      spec.kind === "stacked" ||
+      spec.kind === "grouped-columns" ||
+      spec.kind === "grouped-bars" ||
+      spec.kind === "dual-trend"
+    ) {
+      return <MarketChart key={key} className="my-14 lg:-mx-28" spec={spec} />;
+    }
+    const kind = spec.kind === "trend" || spec.kind === "bars" ? spec.kind : "columns";
     return (
       <BarChart
         key={key}
         className="my-14 lg:-mx-28"
-        kind={spec.kind ?? "columns"}
+        kind={kind}
         title={spec.title}
         caption={spec.caption}
         rows={spec.rows}
@@ -222,9 +233,50 @@ function renderFigure(src: string, caption: string, key: number) {
   );
 }
 
+function splitYearStat(item: string): { lead: string; rest: string } | null {
+  const match = /^\*\*(.+?)\.\*\*\s*([\s\S]*)$/.exec(item);
+  if (!match) return null;
+  return { lead: `${match[1]}.`, rest: match[2] };
+}
+
+function renderStatList(items: string[], key: number) {
+  return (
+    <ul key={key} className="divide-y divide-line">
+      {items.map((item) => {
+        const stat = splitYearStat(item);
+        if (!stat) {
+          return (
+            <li
+              key={item}
+              className="py-4 text-[16px] leading-[1.75] text-ink-muted first:pt-0 last:pb-0 md:text-[17px]"
+              dangerouslySetInnerHTML={{ __html: formatInline(item) }}
+            />
+          );
+        }
+        return (
+          <li key={item} className="py-5 first:pt-0 last:pb-0">
+            <p
+              className="font-serif text-[1.65rem] font-light leading-tight text-ink sm:text-[1.95rem]"
+              dangerouslySetInnerHTML={{ __html: formatInline(stat.lead) }}
+            />
+            {stat.rest ? (
+              <p className="mt-2 max-w-[40rem] text-[15px] leading-[1.7] text-ink-muted" dangerouslySetInnerHTML={{ __html: formatInline(stat.rest) }} />
+            ) : null}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function renderContent(
   content: string,
-  { dropCap: allowDropCap = true, charts, afterTakeaways }: { dropCap?: boolean; charts?: Record<string, BlogChart>; afterTakeaways?: React.ReactNode } = {}
+  {
+    dropCap: allowDropCap = true,
+    charts,
+    afterTakeaways,
+    statList = false,
+  }: { dropCap?: boolean; charts?: Record<string, BlogChart>; afterTakeaways?: React.ReactNode; statList?: boolean } = {}
 ) {
   const lines = linkifySaleMentions(content).trim().split("\n");
   const elements: React.ReactNode[] = [];
@@ -234,13 +286,16 @@ function renderContent(
   while (i < lines.length) {
     const line = lines[i].trimEnd();
 
-    if (/^## Key Takeaways\s*$/i.test(line)) {
+    const boxed = /^## (Key Takeaways|The year in numbers)\s*$/i.exec(line.trim());
+    if (boxed) {
+      const yearBox = /year in numbers/i.test(boxed[1]);
+      const boxId = yearBox ? "year-in-numbers" : "key-takeaways";
       let j = i + 1;
       while (j < lines.length && !lines[j].startsWith("## ")) j++;
       elements.push(
-        <aside key={i} aria-labelledby="key-takeaways" className="key-takeaways mb-4 border-y border-ink/80 bg-paper-soft px-6 py-9 sm:px-9 lg:-mx-12 lg:px-12">
-          <h2 id="key-takeaways" className="eyebrow text-ocean">Key takeaways</h2>
-          <div className="mt-6">{renderContent(lines.slice(i + 1, j).join("\n"), { dropCap: false, charts })}</div>
+        <aside key={i} aria-labelledby={boxId} className="key-takeaways mb-4 border-y border-ink/80 bg-paper-soft px-6 py-9 sm:px-9 lg:-mx-12 lg:px-12">
+          <h2 id={boxId} className="eyebrow text-ocean">{yearBox ? "The year in numbers" : "Key takeaways"}</h2>
+          <div className="mt-6">{renderContent(lines.slice(i + 1, j).join("\n"), { dropCap: false, charts, statList: yearBox })}</div>
         </aside>
       );
       if (afterTakeaways) elements.push(<div key={`${i}-cta`}>{afterTakeaways}</div>);
@@ -304,6 +359,11 @@ function renderContent(
         items.push(ordered ? next.replace(/^\d+\.\s/, "") : next.slice(2));
         j++;
       }
+      if (statList && !ordered) {
+        elements.push(renderStatList(items, i));
+        i = j;
+        continue;
+      }
       const ListTag = ordered ? "ol" : "ul";
       elements.push(
         <ListTag key={i} className={`mb-8 ml-5 space-y-3 ${ordered ? "list-decimal marker:font-serif marker:text-ocean" : "list-disc marker:text-ocean"}`}>
@@ -323,8 +383,9 @@ function renderContent(
     } else if (line.trim() === "") {
       // skip
     } else {
-      const dropCap = !dropCapUsed && /^[A-Za-z]/.test(line);
-      if (dropCap) dropCapUsed = true;
+      const opening = !dropCapUsed;
+      const dropCap = opening && /^[A-Za-z]/.test(line);
+      if (opening) dropCapUsed = true;
       elements.push(
         <p key={i} className={`mb-6 text-[16px] leading-[1.9] text-ink-muted md:text-[17px]${dropCap ? " drop-cap" : ""}`} dangerouslySetInnerHTML={{
           __html: formatInline(line)
@@ -358,6 +419,7 @@ const LUXURY_SCOPE_SLUGS = new Set([
   "shelter-island-luxury-market-2026-10",
   "shelter-island-waterfront-luxury-market-2026-10",
   "sagaponack-luxury-market-overview-2026-10",
+  "hamptons-luxury-market-year-in-review-2026",
 ]);
 
 export default async function BlogPostPage({ params }: Props) {

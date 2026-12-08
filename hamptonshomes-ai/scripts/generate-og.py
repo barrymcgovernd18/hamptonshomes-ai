@@ -160,6 +160,7 @@ posts = parse("src/lib/blog.ts", ["slug", "title", "category", "image"], "export
 posts += parse("src/lib/village-reports.ts", ["slug", "title", "category", "image"], "export const villageReportPosts")
 posts += parse("src/lib/harbor-reports.ts", ["slug", "title", "category", "image"], "export const harborReportPosts")
 posts += parse("src/lib/east-end-report.ts", ["slug", "title", "category", "image"], "export const eastEndReportPosts")
+posts += parse("src/lib/year-in-review-2026.ts", ["slug", "title", "category", "image"], "export const yearInReviewPosts")
 post_slugs = []
 for p in posts:
     title = p["title"] if len(p["title"]) <= 70 else seo_titles.get(p["slug"], p["title"])
