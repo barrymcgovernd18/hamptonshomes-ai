@@ -3,6 +3,13 @@ import { eastEndReportPosts, marketReports2026Posts } from "./market-reports-202
 import { harborReportPosts } from "./harbor-reports";
 import { villageReportPosts } from "./village-reports";
 import { amagansettMontaukReportPosts } from "./amagansett-montauk-reports";
+import { yearInReviewPosts } from "./year-in-review-2026";
+
+export type BlogChartSegment = {
+  label: string;
+  value: number;
+  display: string;
+};
 
 export type BlogChartRow = {
   label: string;
@@ -14,14 +21,32 @@ export type BlogChartRow = {
   prefix?: string;
   /** Horizontal bar charts link the label when set. */
   href?: string;
+  /** Fewer than 10 sales. The chart marks the label and does not change the figure. */
+  thin?: boolean;
+  /** Recorded deed, not an MLS listing. */
+  deed?: boolean;
+  segments?: BlogChartSegment[];
+};
+
+export type BlogChartSeries = {
+  name: string;
+  rows: BlogChartRow[];
 };
 
 export type BlogChart = {
   title: string;
   caption?: string;
+  /** Secondary line under the chart title. */
+  subtitle?: string;
   rows: BlogChartRow[];
-  /** Trend is a price line. Columns are short category charts. Bars are a shared horizontal scale. */
-  kind?: "trend" | "columns" | "bars";
+  /**
+   * Trend is a price line. Columns are short category charts. Bars are a shared horizontal scale.
+   * Stacked, grouped, and dual-trend are the year-in-review charts.
+   */
+  kind?: "trend" | "columns" | "bars" | "stacked" | "grouped-columns" | "grouped-bars" | "dual-trend";
+  series?: BlogChartSeries[];
+  /** Multi-series year-in-review charts. Other posts keep the standard bar chart. */
+  variant?: "review";
 };
 
 export interface BlogPost {
@@ -50,6 +75,7 @@ export interface BlogPost {
 
 /** Search titles (under ~62 characters, brand included). The on-page H1 keeps the full title. */
 export const SEO_TITLES: Record<string, string> = {
+  "hamptons-luxury-market-year-in-review-2026": "Hamptons Luxury Year in Review 2026 | Barry McGovern",
   "hamptons-luxury-market-report-2026-ytd": "2026 Hamptons Luxury Market Report | Barry McGovern",
   "hamptons-market-report-2026-ytd": "2026 Hamptons Market Report | Barry McGovern",
   "hamptons-luxury-market-report-2021-2026": "Hamptons Luxury Market, 2021 to 2026 | Barry McGovern",
@@ -177,6 +203,7 @@ export function relatedBlogPosts(post: BlogPost, limit = 2): BlogPost[] {
 }
 
 export const blogPosts: BlogPost[] = [
+  ...yearInReviewPosts,
   ...eastEndReportPosts,
   ...marketReports2026Posts,
   ...villageReportPosts,

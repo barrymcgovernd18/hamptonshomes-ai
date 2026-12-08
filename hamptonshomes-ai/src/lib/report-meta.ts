@@ -61,6 +61,22 @@ const oceanfront: ReportNeighbor = {
   href: "/blog/hamptons-oceanfront-market-2021-2026",
   label: "Oceanfront, 2021 to 2026",
 };
+const yearInReview: ReportNeighbor = {
+  href: "/blog/hamptons-luxury-market-year-in-review-2026",
+  label: "2026 year in review",
+};
+const eastEnd: ReportNeighbor = {
+  href: "/blog/east-end-luxury-market-overview-2026-10",
+  label: "East End",
+};
+const southHighway: ReportNeighbor = {
+  href: "/blog/hamptons-luxury-market-report-2026-ytd",
+  label: "South of the highway",
+};
+const allMarkets: ReportNeighbor = {
+  href: "/blog/hamptons-market-report-2026-ytd",
+  label: "All markets",
+};
 
 /** EastEndLI is the Hamptons listing service these reports are built from. */
 const WITH_OFF_MARKET =
@@ -96,11 +112,25 @@ export const REPORT_SOURCE_LINE: Record<string, string> = {
   "montauk-luxury-market-overview-2026-10": "Sales in this report come from EastEndLI.",
   "hamptons-oceanfront-market-2021-2026":
     "Sales in this study come from EastEndLI comparable sales, recorded deeds, and Hedgerow's oceanfront records, read against lots that reach the beach.",
+  "hamptons-luxury-market-year-in-review-2026": WITH_DEEDS,
 };
 
 /** Immediate neighbours, including East Hampton, Wainscott, and Sagaponack in both directions. */
 export const REPORT_NEIGHBORS: Record<string, ReportNeighbor[]> = {
+  "hamptons-luxury-market-year-in-review-2026": [
+    eastEnd,
+    southHighway,
+    allMarkets,
+    southampton,
+    eastHampton,
+    bridgehampton,
+    sagaponack,
+    sagHarbor,
+    northHaven,
+    oceanfront,
+  ],
   "east-end-luxury-market-overview-2026-10": [
+    yearInReview,
     southampton,
     waterMill,
     bridgehampton,

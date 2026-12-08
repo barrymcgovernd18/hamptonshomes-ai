@@ -32,6 +32,7 @@ function formatDate(date: string, withDay = false) {
 
 /** Short names for the in-page report index. Unlisted reports fall back to a trimmed title. */
 const REPORT_INDEX_LABELS: Record<string, string> = {
+  "hamptons-luxury-market-year-in-review-2026": "2026 year in review",
   "east-end-luxury-market-overview-2026-10": "East End",
   "hamptons-luxury-market-report-2026-ytd": "2026 luxury, south of the highway",
   "hamptons-market-report-2026-ytd": "2026, all markets",
@@ -67,6 +68,7 @@ const INDEX_GROUPS: { label: string; slugs: string[] }[] = [
   {
     label: "East End overview",
     slugs: [
+      "hamptons-luxury-market-year-in-review-2026",
       "east-end-luxury-market-overview-2026-10",
       "hamptons-luxury-market-report-2026-ytd",
       "hamptons-market-report-2026-ytd",

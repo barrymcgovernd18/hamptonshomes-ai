@@ -1,0 +1,511 @@
+{
+ "cutoff": "2026-12-04",
+ "note": "Redraw data for the Hamptons $5M+ year-end 2026 report. Row shape follows gen.py chart rows.",
+ "charts": {
+  "volume-by-year": {
+   "title": "$5M+ dollar volume",
+   "subtitle": "Jan 1 to Dec 4 of each year",
+   "kind": "columns",
+   "unit": "$B",
+   "rows": [
+    {
+     "label": "2021",
+     "value": 3.183,
+     "display": "$3.18B",
+     "detail": "307 sales",
+     "highlight": false
+    },
+    {
+     "label": "2022",
+     "value": 2.4262,
+     "display": "$2.43B",
+     "detail": "228 sales",
+     "highlight": false
+    },
+    {
+     "label": "2023",
+     "value": 1.925,
+     "display": "$1.92B",
+     "detail": "155 sales",
+     "highlight": false
+    },
+    {
+     "label": "2024",
+     "value": 2.2677,
+     "display": "$2.27B",
+     "detail": "208 sales",
+     "highlight": false
+    },
+    {
+     "label": "2025",
+     "value": 2.9852,
+     "display": "$2.99B",
+     "detail": "252 sales",
+     "highlight": false
+    },
+    {
+     "label": "2026",
+     "value": 2.9592,
+     "display": "$2.96B",
+     "detail": "276 sales",
+     "highlight": true
+    }
+   ]
+  },
+  "median-average": {
+   "title": "Median and average $5M+ sale",
+   "subtitle": "Jan 1 to Dec 4 of each year",
+   "kind": "trend",
+   "unit": "$M",
+   "series": [
+    {
+     "name": "Median",
+     "rows": [
+      {
+       "label": "2021",
+       "value": 7.75,
+       "display": "$7.75M"
+      },
+      {
+       "label": "2022",
+       "value": 7.6,
+       "display": "$7.6M"
+      },
+      {
+       "label": "2023",
+       "value": 7.95,
+       "display": "$7.95M"
+      },
+      {
+       "label": "2024",
+       "value": 8.269,
+       "display": "$8.27M"
+      },
+      {
+       "label": "2025",
+       "value": 7.785,
+       "display": "$7.79M"
+      },
+      {
+       "label": "2026",
+       "value": 8.057,
+       "display": "$8.06M"
+      }
+     ]
+    },
+    {
+     "name": "Average",
+     "rows": [
+      {
+       "label": "2021",
+       "value": 10.368,
+       "display": "$10.37M"
+      },
+      {
+       "label": "2022",
+       "value": 10.641,
+       "display": "$10.64M"
+      },
+      {
+       "label": "2023",
+       "value": 12.419,
+       "display": "$12.42M"
+      },
+      {
+       "label": "2024",
+       "value": 10.902,
+       "display": "$10.90M"
+      },
+      {
+       "label": "2025",
+       "value": 11.846,
+       "display": "$11.85M"
+      },
+      {
+       "label": "2026",
+       "value": 10.722,
+       "display": "$10.72M"
+      }
+     ]
+    }
+   ]
+  },
+  "price-tiers": {
+   "title": "Sales by price tier",
+   "subtitle": "Jan 1 to Dec 4 of each year",
+   "kind": "stacked-columns",
+   "rows": [
+    {
+     "label": "2021",
+     "tiers": {
+      "$5M to $10M": 209,
+      "$10M to $20M": 77,
+      "$20M and above": 21
+     },
+     "total": 307
+    },
+    {
+     "label": "2022",
+     "tiers": {
+      "$5M to $10M": 155,
+      "$10M to $20M": 55,
+      "$20M and above": 18
+     },
+     "total": 228
+    },
+    {
+     "label": "2023",
+     "tiers": {
+      "$5M to $10M": 100,
+      "$10M to $20M": 34,
+      "$20M and above": 21
+     },
+     "total": 155
+    },
+    {
+     "label": "2024",
+     "tiers": {
+      "$5M to $10M": 130,
+      "$10M to $20M": 59,
+      "$20M and above": 19
+     },
+     "total": 208
+    },
+    {
+     "label": "2025",
+     "tiers": {
+      "$5M to $10M": 159,
+      "$10M to $20M": 63,
+      "$20M and above": 30
+     },
+     "total": 252
+    },
+    {
+     "label": "2026",
+     "tiers": {
+      "$5M to $10M": 180,
+      "$10M to $20M": 69,
+      "$20M and above": 27
+     },
+     "total": 276
+    }
+   ]
+  },
+  "quarterly": {
+   "title": "Quarterly $5M+ volume, 2025 vs 2026",
+   "subtitle": "Q4 is Oct 1 to Dec 4 in both years",
+   "kind": "grouped-columns",
+   "unit": "$M",
+   "series": [
+    {
+     "name": "2025",
+     "rows": [
+      {
+       "label": "Q1",
+       "value": 583.45,
+       "display": "$583M",
+       "detail": "53 sales"
+      },
+      {
+       "label": "Q2",
+       "value": 846.31,
+       "display": "$846M",
+       "detail": "76 sales"
+      },
+      {
+       "label": "Q3",
+       "value": 838.39,
+       "display": "$838M",
+       "detail": "66 sales"
+      },
+      {
+       "label": "Q4*",
+       "value": 717.05,
+       "display": "$717M",
+       "detail": "57 sales"
+      }
+     ]
+    },
+    {
+     "name": "2026",
+     "rows": [
+      {
+       "label": "Q1",
+       "value": 876.13,
+       "display": "$876M",
+       "detail": "64 sales"
+      },
+      {
+       "label": "Q2",
+       "value": 882.1,
+       "display": "$882M",
+       "detail": "83 sales"
+      },
+      {
+       "label": "Q3",
+       "value": 521.21,
+       "display": "$521M",
+       "detail": "63 sales"
+      },
+      {
+       "label": "Q4*",
+       "value": 679.72,
+       "display": "$680M",
+       "detail": "66 sales"
+      }
+     ]
+    }
+   ]
+  },
+  "volume-by-market": {
+   "title": "Volume by market, 2026 vs 2025",
+   "subtitle": "Jan 1 to Dec 4",
+   "kind": "grouped-bars",
+   "unit": "$M",
+   "series": [
+    {
+     "name": "2026",
+     "rows": [
+      {
+       "label": "Southampton",
+       "value": 679.42,
+       "display": "$679M",
+       "detail": "54 sales",
+       "thin": false
+      },
+      {
+       "label": "East Hampton",
+       "value": 520.6,
+       "display": "$521M",
+       "detail": "49 sales",
+       "thin": false
+      },
+      {
+       "label": "Water Mill",
+       "value": 347.38,
+       "display": "$347M",
+       "detail": "36 sales",
+       "thin": false
+      },
+      {
+       "label": "Bridgehampton",
+       "value": 345.26,
+       "display": "$345M",
+       "detail": "35 sales",
+       "thin": false
+      },
+      {
+       "label": "Sagaponack",
+       "value": 268.12,
+       "display": "$268M",
+       "detail": "17 sales",
+       "thin": false
+      },
+      {
+       "label": "Sag Harbor and Noyac",
+       "value": 239.26,
+       "display": "$239M",
+       "detail": "36 sales",
+       "thin": false
+      },
+      {
+       "label": "Amagansett",
+       "value": 133.37,
+       "display": "$133M",
+       "detail": "13 sales",
+       "thin": false
+      },
+      {
+       "label": "Wainscott",
+       "value": 130.24,
+       "display": "$130M",
+       "detail": "9 sales",
+       "thin": true
+      },
+      {
+       "label": "North Haven",
+       "value": 123.39,
+       "display": "$123M",
+       "detail": "11 sales",
+       "thin": false
+      },
+      {
+       "label": "Montauk",
+       "value": 104.93,
+       "display": "$105M",
+       "detail": "8 sales",
+       "thin": true
+      },
+      {
+       "label": "Shelter Island",
+       "value": 67.19,
+       "display": "$67M",
+       "detail": "8 sales",
+       "thin": true
+      }
+     ]
+    },
+    {
+     "name": "2025",
+     "rows": [
+      {
+       "label": "Southampton",
+       "value": 592.71,
+       "display": "$593M",
+       "detail": "54 sales",
+       "thin": false
+      },
+      {
+       "label": "East Hampton",
+       "value": 743.51,
+       "display": "$744M",
+       "detail": "43 sales",
+       "thin": false
+      },
+      {
+       "label": "Water Mill",
+       "value": 332.5,
+       "display": "$332M",
+       "detail": "34 sales",
+       "thin": false
+      },
+      {
+       "label": "Bridgehampton",
+       "value": 470.25,
+       "display": "$470M",
+       "detail": "34 sales",
+       "thin": false
+      },
+      {
+       "label": "Sagaponack",
+       "value": 173.57,
+       "display": "$174M",
+       "detail": "16 sales",
+       "thin": false
+      },
+      {
+       "label": "Sag Harbor and Noyac",
+       "value": 186.69,
+       "display": "$187M",
+       "detail": "22 sales",
+       "thin": false
+      },
+      {
+       "label": "Amagansett",
+       "value": 203.92,
+       "display": "$204M",
+       "detail": "22 sales",
+       "thin": false
+      },
+      {
+       "label": "Wainscott",
+       "value": 100.64,
+       "display": "$101M",
+       "detail": "8 sales",
+       "thin": true
+      },
+      {
+       "label": "North Haven",
+       "value": 38.06,
+       "display": "$38M",
+       "detail": "5 sales",
+       "thin": true
+      },
+      {
+       "label": "Montauk",
+       "value": 123.8,
+       "display": "$124M",
+       "detail": "12 sales",
+       "thin": false
+      },
+      {
+       "label": "Shelter Island",
+       "value": 19.55,
+       "display": "$20M",
+       "detail": "2 sales",
+       "thin": true
+      }
+     ]
+    }
+   ]
+  },
+  "top-10": {
+   "title": "Ten largest sales of 2026",
+   "subtitle": "Through Dec 4",
+   "kind": "bars",
+   "unit": "$M",
+   "rows": [
+    {
+     "label": "43 East Dune Lane",
+     "value": 72.0,
+     "display": "$72.0M",
+     "detail": "East Hampton S, 2026-03-06",
+     "deed_only": false
+    },
+    {
+     "label": "115 Beach Lane",
+     "value": 59.0,
+     "display": "$59.0M",
+     "detail": "Wainscott, 2026-03-17",
+     "deed_only": false
+    },
+    {
+     "label": "9 West Dune Lane",
+     "value": 45.0,
+     "display": "$45.0M",
+     "detail": "East Hampton S, 2026-05-13",
+     "deed_only": true
+    },
+    {
+     "label": "55 Dunes Lane",
+     "value": 43.5,
+     "display": "$43.5M",
+     "detail": "Amagansett, 2026-02-04",
+     "deed_only": false
+    },
+    {
+     "label": "137 Murray Lane",
+     "value": 41.65,
+     "display": "$41.65M",
+     "detail": "Southampton S, 2026-10-09",
+     "deed_only": false
+    },
+    {
+     "label": "160 Wyandanch Lane",
+     "value": 38.5,
+     "display": "$38.5M",
+     "detail": "Southampton S, 2026-12-01",
+     "deed_only": false
+    },
+    {
+     "label": "42 Hither Lane and 55 Middle Lane",
+     "value": 30.0,
+     "display": "$30.0M",
+     "detail": "East Hampton S, 2026-01-14",
+     "deed_only": false
+    },
+    {
+     "label": "112-114 and 126 Old Montauk Highway",
+     "value": 30.0,
+     "display": "$30.0M",
+     "detail": "Montauk, 2026-04-01",
+     "deed_only": false
+    },
+    {
+     "label": "Undisclosed address, Southampton",
+     "value": 29.5,
+     "display": "$29.5M",
+     "detail": "Southampton S, 2026-01-15",
+     "deed_only": false
+    },
+    {
+     "label": "346 Meadow Lane",
+     "value": 28.0,
+     "display": "$28.0M",
+     "detail": "Southampton S, 2026-01-13",
+     "deed_only": false
+    }
+   ]
+  }
+ }
+}
