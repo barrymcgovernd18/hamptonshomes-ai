@@ -418,13 +418,14 @@ export function scrubListingDescription(description: string | null, brokerName: 
     .join("\n\n");
 }
 
-// Listings confirmed on the official Hedgerow site, with the price and status
-// shown there. Checked 30 November 2026 against
+// Listings confirmed on the official Hedgerow site, with the status shown
+// there. Checked 30 November 2026 against
 // https://hedgerowexclusive.com/portfolio/public-listings/
 //
-// A listing in the database is shown on this site only if its street address
-// is in this list, and it is shown at the price below, not the database price.
-// When Hedgerow adds, removes or reprices a listing, update this list.
+// Prices are NOT taken from this list. The site shows the price in the
+// database (featured_listings), the same price the app shows. This list only
+// marks in contract status, and marks a shared listing page as confirmed so
+// search engines index it. It no longer decides which listings appear.
 const HEDGEROW_CURRENT: Record<string, { price: number; inContract?: boolean }> = {
   "70 & 71 cobb lane": { price: 82500000 },
   "70 cobb lane": { price: 42500000 },
@@ -480,8 +481,9 @@ function toListing(record: SupabaseListingRecord): Listing {
     address: record.address,
     village: record.village,
     marketId: inferMarketFromVillage(record.village),
-    price: current ? current.price : record.price,
-    inContract: !!current?.inContract,
+    price: record.price,
+    // The confirmed list is keyed by address, so only a sale can be in contract from it.
+    inContract: record.listing_type !== "rental" && !!current?.inContract,
     listingType: record.listing_type === "rental" ? "rental" : "sale",
     beds: record.beds ?? undefined,
     baths: record.baths ?? undefined,
@@ -552,8 +554,10 @@ export async function fetchListings(options?: {
   limit?: number;
 }): Promise<Listing[]> {
   try {
+    // Hedgerow rows carry the name in broker_name; broker_company is blank on
+    // all of them, so match either column.
     const filter = LISTING_BROKERAGE_FILTER
-      ? `&broker_company=ilike.*${encodeURIComponent(LISTING_BROKERAGE_FILTER)}*`
+      ? `&or=(broker_company.ilike.*${encodeURIComponent(LISTING_BROKERAGE_FILTER)}*,broker_name.ilike.*${encodeURIComponent(LISTING_BROKERAGE_FILTER)}*)`
       : "";
     const response = await fetch(
       `${SUPABASE_URL}/rest/v1/featured_listings?select=${LISTING_COLUMNS}${filter}&order=price.desc`,
@@ -578,10 +582,8 @@ export async function fetchListings(options?: {
       .filter(
         (record) =>
           !LISTING_BROKERAGE_FILTER ||
-          (record.broker_company || "").toLowerCase().includes(LISTING_BROKERAGE_FILTER)
+          `${record.broker_company ?? ""} ${record.broker_name ?? ""}`.toLowerCase().includes(LISTING_BROKERAGE_FILTER)
       )
-      // Only listings still on the official Hedgerow site.
-      .filter((record) => listingKey(record.address) in HEDGEROW_CURRENT)
       .map(toListing)
       .sort((a, b) => b.price - a.price);
 
