@@ -15,17 +15,11 @@ export const HOMEPAGE_PROOF = {
   body: `Barry is a Licensed Real Estate Salesperson with ${BOUTIQUE_FIRM}. ${LOCKED_FIRM_SENTENCE}`,
   primaryCta: "View selected sales",
   primaryHref: "/sales",
-  secondaryCta: "Editorial profile on Hamptons Coastal",
-  secondaryHref: "https://hamptonscoastal.com/about/barry-mcgovern",
 } as const;
 
 export const ALSO_ON = {
   label: "Also on",
   links: [
-    {
-      href: "https://hamptonscoastal.com/about/barry-mcgovern",
-      label: "Hamptons Coastal",
-    },
     {
       href: "https://hedgerowexclusive.com/members/barry-mcgovern/",
       label: "Hedgerow bio",

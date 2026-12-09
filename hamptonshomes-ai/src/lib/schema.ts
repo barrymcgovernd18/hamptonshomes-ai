@@ -8,7 +8,6 @@ import { OG_ALT } from "@/lib/seo-copy";
 
 export const SITE_URL = "https://hamptonshomes.ai";
 export const SITE_NAME = "HamptonsHomes.ai";
-export const COASTAL_ABOUT_URL = "https://hamptonscoastal.com/about/barry-mcgovern";
 export const PERSON_CANONICAL_URL = `${SITE_URL}/about`;
 
 export const HEDGEROW = {
@@ -68,7 +67,6 @@ export const BARRY_SAME_AS = [
   "https://www.linkedin.com/in/barry-mcgovern-9346133b",
   "https://www.instagram.com/barrymcgovern_/",
   "https://outeast.com/agents/9187/barry-mcgovern/bridgehampton",
-  COASTAL_ABOUT_URL,
 ] as const;
 
 export const PERSON_ID = `${SITE_URL}/about#person`;

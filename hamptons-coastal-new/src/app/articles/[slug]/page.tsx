@@ -12,6 +12,7 @@ import { ArticlePaywall, FreeArticleCounter } from "@/components/ArticlePaywall"
 import ReadingProgress from "@/components/ReadingProgress";
 import SectionHeading from "@/components/SectionHeading";
 import { displayPhoto } from "@/lib/photos";
+import { articleAuthorNode, publicArticleAuthor } from "@/lib/schema";
 
 interface ArticlePageProps {
   params: { slug: string };
@@ -49,12 +50,13 @@ export async function generateMetadata({
   }
 
   const url = `https://hamptonscoastal.com/articles/${article.slug}`;
+  const author = publicArticleAuthor(article.author);
 
   return {
     title: article.title,
     description: article.excerpt,
-    keywords: [article.category.name, article.location, "Hamptons real estate", "luxury homes", article.author],
-    authors: [{ name: article.author }],
+    keywords: [article.category.name, article.location, "Hamptons real estate", "luxury homes", author],
+    authors: [{ name: author }],
     openGraph: {
       type: "article",
       title: article.title,
@@ -63,7 +65,7 @@ export async function generateMetadata({
       siteName: "Hamptons Coastal",
       images: [{ url: article.imageUrl, width: 1200, height: 630, alt: article.title }],
       publishedTime: article.publishedAt,
-      authors: [article.author],
+      authors: [author],
       section: article.category.name,
       tags: [article.category.name, article.location, "Hamptons"],
     },
@@ -110,7 +112,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
     image: article.imageUrl,
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
-    author: { "@type": "Person", name: article.author },
+    author: articleAuthorNode(article.author),
     publisher: {
       "@type": "Organization",
       name: "Hamptons Coastal",
@@ -155,7 +157,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
           )}
 
           <p className="meta mt-9">
-            By {article.author}, <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>,{" "}
+            By {publicArticleAuthor(article.author)}, <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>,{" "}
             {article.readingTime} minute read
           </p>
         </header>
