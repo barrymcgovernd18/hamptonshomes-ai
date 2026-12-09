@@ -165,6 +165,8 @@ export interface Listing {
   brokerage: string;
   description: string;
   featured: boolean;
+  /** Seasonal rental rates, when the listing is a rental. */
+  rentalPricing?: { period: string; price: number }[];
   /** True when the official site marks the listing as in contract. */
   inContract: boolean;
   createdAt: string;
@@ -354,7 +356,7 @@ export const LISTING_BROKERAGE_NAME = "Hedgerow Exclusive Properties";
 // deliberately left out. broker_name is read only so it can be removed from
 // the description text, and is dropped before the listing leaves this file.
 const LISTING_COLUMNS =
-  "id,address,village,price,listing_type,beds,baths,sqft,acres,year_built,image_url,image_urls,broker_name,broker_company,description,featured,created_at";
+  "id,address,village,price,listing_type,beds,baths,sqft,acres,year_built,image_url,image_urls,broker_name,broker_company,description,featured,created_at,rental_pricing";
 
 interface SupabaseListingRecord {
   id: string;
@@ -374,6 +376,7 @@ interface SupabaseListingRecord {
   description: string | null;
   featured: boolean | null;
   created_at: string;
+  rental_pricing?: string | { period?: string; price?: number }[] | null;
 }
 
 // Infer marketId from village name
@@ -490,8 +493,58 @@ function toListing(record: SupabaseListingRecord): Listing {
     brokerage: LISTING_BROKERAGE_NAME,
     description: scrubListingDescription(record.description, record.broker_name),
     featured: !!record.featured,
+    rentalPricing: parseRentalPricing(record.rental_pricing),
     createdAt: record.created_at,
   };
+}
+
+function parseRentalPricing(raw: SupabaseListingRecord["rental_pricing"]): { period: string; price: number }[] | undefined {
+  let value: unknown = raw;
+  if (typeof value === "string") {
+    try {
+      value = JSON.parse(value);
+    } catch {
+      return undefined;
+    }
+  }
+  if (!Array.isArray(value)) return undefined;
+  const rows = value
+    .filter((r): r is { period: string; price: number } => !!r && typeof r.period === "string" && typeof r.price === "number")
+    .map((r) => ({ period: r.period, price: r.price }));
+  return rows.length ? rows : undefined;
+}
+
+// One listing by id, for the page a shared link opens. Unlike the Listings
+// page, this does not hide a listing that is missing from HEDGEROW_CURRENT:
+// a link someone texted must still open (the page marks those noindex).
+// Returns the listing plus whether it is a Hedgerow listing and whether the
+// official site confirms it today.
+export async function fetchListingById(
+  id: string
+): Promise<{ listing: Listing; hedgerow: boolean; confirmed: boolean } | null> {
+  if (!/^[A-Za-z0-9_-]{1,160}$/.test(id)) return null;
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/featured_listings?select=${LISTING_COLUMNS}&id=eq.${encodeURIComponent(id)}&limit=1`,
+      {
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+        next: { revalidate: 300 },
+      }
+    );
+    if (!response.ok) return null;
+    const records: SupabaseListingRecord[] = await response.json();
+    const record = records[0];
+    if (!record) return null;
+    const hedgerow = /hedgerow/i.test(`${record.broker_company ?? ""} ${record.broker_name ?? ""}`);
+    const confirmed = listingKey(record.address) in HEDGEROW_CURRENT;
+    const listing = toListing(record);
+    // Another brokerage's listing is credited to that company, never to Hedgerow.
+    if (!hedgerow) listing.brokerage = (record.broker_company || "").trim();
+    return { listing, hedgerow, confirmed };
+  } catch (error) {
+    console.error("[API] Error fetching listing:", error);
+    return null;
+  }
 }
 
 export async function fetchListings(options?: {
