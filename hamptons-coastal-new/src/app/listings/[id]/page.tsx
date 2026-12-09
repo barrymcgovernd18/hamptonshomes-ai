@@ -146,6 +146,18 @@ export default async function ListingPage({ params }: Props) {
               <p className="display-2 mt-8">{headlinePrice(listing)}</p>
               {facts(listing).length > 0 && <p className="lede mt-4 text-snow/70">{facts(listing).join(', ')}</p>}
 
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:hidden">
+                <a href={APP_STORE_URL} className="button text-center">
+                  Get the free app
+                </a>
+                <a
+                  href={`mailto:info@hamptonscoastal.com?subject=${subject}`}
+                  className="border border-rule px-9 py-[1.125rem] text-center text-[0.75rem] uppercase tracking-[0.2em] text-snow transition-colors hover:bg-ink"
+                >
+                  Ask about this property
+                </a>
+              </div>
+
               {rental && listing.rentalPricing && (
                 <dl className="mt-10 border-t border-rule">
                   {listing.rentalPricing.map((r) => (
@@ -164,6 +176,11 @@ export default async function ListingPage({ params }: Props) {
                   ))}
                 </div>
               )}
+
+              <div className="mt-10 border-t border-rule pt-5 text-sm italic text-snow/60 lg:hidden">
+                {listing.brokerage && <p>Listed by {listing.brokerage}</p>}
+                <p className="mt-2 text-snow/45">Details come from the listing brokerage and should be verified independently.</p>
+              </div>
 
               {photos.length > 1 && (
                 <div className="mt-16">
@@ -185,7 +202,7 @@ export default async function ListingPage({ params }: Props) {
             </div>
 
             <aside className="lg:sticky lg:top-28 lg:self-start">
-              <div className="border border-rule bg-panel p-8">
+              <div className="hidden border border-rule bg-panel p-8 lg:block">
                 <p className="label text-snow/55">Hamptons Coastal app</p>
                 <p className="title-2 mt-4">See every photo, save it, and get alerts.</p>
                 <p className="mt-3 text-snow/65">The free app has the full listing, maps and market intelligence for the East End.</p>
@@ -200,7 +217,7 @@ export default async function ListingPage({ params }: Props) {
                 </a>
                 {listing.brokerage && <p className="mt-7 border-t border-rule pt-5 text-sm italic text-snow/60">Listed by {listing.brokerage}</p>}
               </div>
-              <p className="mt-5 text-sm italic text-snow/45">Details come from the listing brokerage and should be verified independently.</p>
+              <p className="mt-5 hidden text-sm italic text-snow/45 lg:block">Details come from the listing brokerage and should be verified independently.</p>
             </aside>
           </div>
         </div>
