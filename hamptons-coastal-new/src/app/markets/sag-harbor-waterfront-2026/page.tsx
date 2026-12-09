@@ -24,9 +24,8 @@ const jsonLd = {
   description:
     'Hamlet market brief with comparable sales for Sag Harbor waterfront and village trades between $5M and $15M.',
   author: {
-    '@type': 'Person',
-    name: 'Barry McGovern',
-    url: 'https://hamptonscoastal.com/about/barry-mcgovern',
+    '@type': 'Organization',
+    name: 'Hamptons Coastal Editorial',
   },
   publisher: {
     '@type': 'Organization',
@@ -156,20 +155,8 @@ export default function SagHarborWaterfront2026Page() {
             traded into early 2026.
           </p>
 
-          <div className="flex items-center gap-4 mb-12 pb-8 border-b border-rule">
-            <div>
-              <p className="text-snow/70 text-sm">
-                Expert:{' '}
-                <Link
-                  href="/about/barry-mcgovern"
-                  className="link text-snow"
-                >
-                  Barry McGovern
-                </Link>
-                , Hedgerow Exclusive Properties
-              </p>
-              <p className="text-snow/45 text-xs mt-1">Updated Sep 6, 2026 · ~6 min read</p>
-            </div>
+          <div className="mb-12 pb-8 border-b border-rule">
+            <p className="text-snow/45 text-xs">Updated Sep 6, 2026 · ~6 min read</p>
           </div>
 
           <div className="article-content text-snow/85 text-lg leading-relaxed space-y-6">
@@ -243,11 +230,7 @@ export default function SagHarborWaterfront2026Page() {
             <p>
               In Sag Harbor’s $5M–$15M lane, dollar amount alone is a weak comparator. Pair price
               with frontage type, street, lot, and condition — then sanity-check against the latest
-              same-micro-market closes. For a property-specific read, talk to{' '}
-              <Link href="/about/barry-mcgovern" className="text-tide ">
-                Barry McGovern
-              </Link>
-              .
+              same-micro-market closes.
             </p>
           </div>
 

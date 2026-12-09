@@ -22,7 +22,6 @@ import { REPORT_NEIGHBORS, REPORT_SOURCE_LINE } from "@/lib/report-meta";
 import { OG_POSTS } from "@/lib/og-images";
 import {
   BARRY_BLURB,
-  COASTAL_ABOUT_URL,
   DEFAULT_OG_IMAGE,
   PLACE_SLUGS,
   absoluteUrl,
@@ -604,10 +603,6 @@ export default async function BlogPostPage({ params }: Props) {
                 </ul>
               </div>
             ) : null}
-            <p className="mt-10 text-[13px] text-ink-faint">
-              Also on{" "}
-              <a href={COASTAL_ABOUT_URL} className="link-line text-ink-muted">Hamptons Coastal</a>
-            </p>
           </nav>
         </div>
       </article>

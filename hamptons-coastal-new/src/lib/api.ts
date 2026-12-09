@@ -1,6 +1,8 @@
 // API client for fetching data from the backend
 // Uses Server-Side Rendering with ISR (Incremental Static Regeneration)
 
+import { publicArticleAuthor } from "@/lib/schema";
+
 const API_BASE_URL = process.env.BACKEND_URL || process.env.EXPO_PUBLIC_VIBECODE_BACKEND_URL || "http://localhost:3000";
 
 // Supabase config - publicly accessible from Vercel
@@ -100,7 +102,7 @@ async function fetchSupabaseArticles(): Promise<Article[]> {
             slug: record.category_slug,
             name: record.category_name,
           },
-          author: record.author,
+          author: publicArticleAuthor(record.author),
           location: record.location,
           marketId: inferMarketFromLocation(record.location),
           imageUrl: record.image_url,
@@ -271,7 +273,7 @@ async function fetchArticleByIdDirect(id: string): Promise<Article | null> {
         slug: record.category_slug,
         name: record.category_name,
       },
-      author: record.author,
+      author: publicArticleAuthor(record.author),
       location: record.location,
       marketId: inferMarketFromLocation(record.location),
       imageUrl: record.image_url,
