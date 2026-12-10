@@ -45,6 +45,8 @@ export type Head = {
   noscript?: string
   /** Runs before the web app starts: for an address the app screen lives at under a different path. */
   bootPath?: string
+  /** Address the Smart App Banner hands to the app (defaults to the canonical). */
+  appArgument?: string
 }
 
 export function injectHead(html: string, canonical: string, h: Head): string {
@@ -72,7 +74,7 @@ export function injectHead(html: string, canonical: string, h: Head): string {
     `<meta name="twitter:title" content="${esc(h.title)}" />`,
     `<meta name="twitter:description" content="${esc(h.description)}" />`,
     `<meta name="twitter:image" content="${esc(h.image)}" />`,
-    `<meta name="apple-itunes-app" content="app-id=${APP_ID}, app-argument=${esc(canonical)}" />`,
+    `<meta name="apple-itunes-app" content="app-id=${APP_ID}, app-argument=${esc(h.appArgument || canonical)}" />`,
     h.jsonLd ? `<script type="application/ld+json">${JSON.stringify(h.jsonLd).replace(/</g, '\\u003c')}</script>` : '',
     h.bootPath ? `<script>try{history.replaceState(null,'',${JSON.stringify(h.bootPath).replace(/</g, '\\u003c')}+location.search+location.hash)}catch(e){}</script>` : '',
   ].filter(Boolean)

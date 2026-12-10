@@ -1,4 +1,5 @@
 import { fetchListingById, formatPrice, type Listing } from '@/lib/api'
+import { supabase } from '@/lib/supabase'
 import { APP_ID, BRAND_IMAGE, HTML_HEADERS, SITE, esc, escText, fallbackRedirect, fetchWebAppHtml, injectHead, realPhoto } from '@/lib/webShell'
 
 function photosOf(listing: Listing): string[] {
@@ -25,9 +26,24 @@ function headlinePrice(l: Listing): string {
 // House style: no em dashes.
 const cleanCopy = (t: string) => t.replace(/\s*[\u2014\u2013]\s*/g, ', ')
 
-/** /listings/<id> and /listing/<id>: the web app's listing screen with this listing's own link preview. */
-export async function listingResponse(id: string, strict: boolean): Promise<Response> {
-  const [html, found] = await Promise.all([fetchWebAppHtml(), fetchListingById(id)])
+export type AgentCard = { ref: string; name: string; brokerage: string; phone: string | null; headshot_url: string | null }
+
+/** The sharing agent's public card for ?a=<ref>. Null for a missing, unknown or inactive ref (the normal page then shows). */
+export async function fetchAgentCard(ref: string | null): Promise<AgentCard | null> {
+  if (!ref || !/^[a-z0-9]{4,12}$/i.test(ref)) return null
+  try {
+    const { data, error } = await supabase.rpc('agent_card', { p_ref: ref })
+    if (error || !data || typeof data !== 'object' || !(data as AgentCard).ref) return null
+    return data as AgentCard
+  } catch {
+    return null
+  }
+}
+
+/** /listings/<id> and /listing/<id>: the web app's listing screen with this listing's own link preview.
+ *  With an agent ref (?a=<ref>) the preview and the no-script text also carry that agent's name and brokerage. */
+export async function listingResponse(id: string, strict: boolean, agentRef: string | null = null): Promise<Response> {
+  const [html, found, agent] = await Promise.all([fetchWebAppHtml(), fetchListingById(id), fetchAgentCard(agentRef)])
   if (!html) return fallbackRedirect(`/listing/${encodeURIComponent(id)}`)
   const canonical = `${SITE}/listings/${id}`
 
@@ -49,7 +65,9 @@ export async function listingResponse(id: string, strict: boolean): Promise<Resp
   const title = `${street}, ${listing.village} | ${price} | Hamptons Coastal`
   const credit = listing.brokerage ? ` Listed by ${listing.brokerage}.` : ''
   const f = facts(listing)
-  const description = `${f.slice(0, 3).join(', ')}${f.length ? ' in ' : ''}${listing.village}.${credit}`
+  // Shared by an agent: their name and brokerage lead, the listing brokerage stays as the credit
+  const sharedBy = agent ? `Shared by ${agent.name}, ${agent.brokerage}. ` : ''
+  const description = `${sharedBy}${f.slice(0, 3).join(', ')}${f.length ? ' in ' : ''}${listing.village}.${credit}`
   // No Sotheby's photos (house rule); no photo at all means the Hamptons Coastal share image.
   const photos = /sotheby/i.test(listing.brokerage || '') ? [] : photosOf(listing)
   const paragraphs = cleanCopy(listing.description || '').split(/\n+/).filter(Boolean)
@@ -78,6 +96,7 @@ export async function listingResponse(id: string, strict: boolean): Promise<Resp
     `<p>${escText(price)}</p>` +
     (f.length ? `<p>${escText(f.join(', '))}</p>` : '') +
     paragraphs.map((p) => `<p>${escText(p)}</p>`).join('') +
+    (agent ? `<p>Shared by ${escText(agent.name)}, ${escText(agent.brokerage)}${agent.phone ? `, ${escText(agent.phone)}` : ''}</p>` : '') +
     (listing.brokerage ? `<p>Listed by ${escText(listing.brokerage)}</p>` : '') +
     photos.slice(0, 12).map((src, i) => `<img src="${esc(src)}" alt="${esc(`${street}, photograph ${i + 1}`)}" width="640" />`).join('') +
     `<p><a href="https://apps.apple.com/us/app/hamptons-coastal/id${APP_ID}">Get the free Hamptons Coastal app</a></p></main>`
@@ -88,7 +107,8 @@ export async function listingResponse(id: string, strict: boolean): Promise<Resp
     image: photos[0] || BRAND_IMAGE,
     imageAlt: photos[0] ? `${street}, ${listing.village}` : undefined,
     // Only listings the official Hedgerow site confirms are indexed; any other link still opens.
-    robots: hedgerow && confirmed ? 'index, follow' : 'noindex, follow',
+    robots: !agent && hedgerow && confirmed ? 'index, follow' : 'noindex, follow',
+    appArgument: agent ? `${canonical}?a=${encodeURIComponent(agent.ref)}` : undefined,
     jsonLd,
     noscript,
   })
