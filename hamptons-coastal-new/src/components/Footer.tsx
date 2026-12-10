@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { MARKETS } from '@/lib/supabase'
+import AppStoreQrBlock from '@/components/app-promo/AppStoreQrBlock'
 
 const item = 'text-[1.0625rem] text-snow/70 transition-colors hover:text-snow'
 
@@ -10,13 +11,13 @@ export default function Footer({ showListings = false }: { showListings?: boolea
         <div className="border-b border-rule py-16 text-center lg:py-20">
           <p className="text-xl uppercase tracking-[0.34em] sm:text-3xl">Hamptons Coastal</p>
           <p className="mx-auto mt-6 max-w-md text-lg italic leading-relaxed text-snow/65">
-            Luxury real estate news and market intelligence for the Hamptons, Palm Beach, Miami and Aspen.
+            Luxury real estate news and market intelligence for the Hamptons.
           </p>
         </div>
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-14 md:grid-cols-4">
           <div className="min-w-0">
-            <h2 className="label text-tide">Markets</h2>
+            <h2 className="label text-tide">{MARKETS.length === 1 ? 'Market' : 'Markets'}</h2>
             <ul className="mt-6 space-y-3.5">
               {MARKETS.map((market) => (
                 <li key={market.id}>
@@ -41,6 +42,9 @@ export default function Footer({ showListings = false }: { showListings?: boolea
               <li><Link href="/download" className={item}>Get the app</Link></li>
               <li><Link href="/support" className={item}>Support</Link></li>
             </ul>
+            <div className="mt-7">
+              <AppStoreQrBlock />
+            </div>
           </div>
 
           <div className="min-w-0">

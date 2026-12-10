@@ -53,6 +53,8 @@ export async function getArticles(options?: {
   if (options?.market) {
     const location = MARKET_TO_LOCATION[options.market] || options.market
     query = query.eq('location', location)
+  } else if (HAMPTONS_ONLY) {
+    query = query.in('location', VISIBLE_LOCATIONS)
   }
   if (options?.category) query = query.eq('category_slug', options.category)
   if (options?.featured) query = query.eq('is_featured', true)
@@ -95,12 +97,32 @@ export function slugify(title: string): string {
     .replace(/(^-|-$)/g, '')
 }
 
-export const MARKETS = [
+// Every market the site has ever covered. Nothing is deleted: markets that are
+// switched off below are hidden from navigation, lists and the sitemap, and
+// their pages redirect to the Hamptons page.
+export const ALL_MARKETS = [
   { id: 'hamptons', name: 'The Hamptons', slug: 'hamptons' },
   { id: 'palm-beach', name: 'Palm Beach', slug: 'palm-beach' },
   { id: 'miami', name: 'Miami', slug: 'miami' },
   { id: 'aspen', name: 'Aspen', slug: 'aspen' },
 ]
+
+// Hamptons only for now. Set to false to bring the other markets back.
+export const HAMPTONS_ONLY = true
+
+export const MARKETS = HAMPTONS_ONLY ? ALL_MARKETS.filter((m) => m.slug === 'hamptons') : ALL_MARKETS
+
+/** Database `location` values for the markets that are shown. */
+export const VISIBLE_LOCATIONS = MARKETS.map((m) => MARKET_TO_LOCATION[m.slug])
+
+export function isVisibleLocation(location?: string | null): boolean {
+  if (!HAMPTONS_ONLY) return true
+  return !!location && VISIBLE_LOCATIONS.includes(location)
+}
+
+export function isHiddenMarket(slug: string): boolean {
+  return ALL_MARKETS.some((m) => m.slug === slug) && !MARKETS.some((m) => m.slug === slug)
+}
 
 export const CATEGORIES = [
   { id: 'market-analysis', name: 'Market Analysis', slug: 'market-analysis' },

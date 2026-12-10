@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const supportFaqs = [
             {
               q: 'What is Hamptons Coastal?',
-              a: 'Hamptons Coastal is a luxury real estate intelligence platform covering the Hamptons, Palm Beach, Miami, and Aspen. We provide editorial news coverage, market reports, AI-powered property valuations, and interactive parcel maps.',
+              a: 'Hamptons Coastal is a luxury real estate intelligence platform covering the Hamptons. We provide editorial news coverage, market reports, AI-powered property valuations, and interactive parcel maps.',
             },
             {
               q: 'Is the app free to download?',

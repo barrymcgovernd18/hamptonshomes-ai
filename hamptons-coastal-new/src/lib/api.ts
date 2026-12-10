@@ -2,6 +2,7 @@
 // Uses Server-Side Rendering with ISR (Incremental Static Regeneration)
 
 import { publicArticleAuthor } from "@/lib/schema";
+import { isStockPhoto } from "@/lib/photos";
 
 const API_BASE_URL = process.env.BACKEND_URL || process.env.EXPO_PUBLIC_VIBECODE_BACKEND_URL || "http://localhost:3000";
 
@@ -85,7 +86,7 @@ async function fetchSupabaseArticles(): Promise<Article[]> {
         let photos: ArticlePhoto[] | undefined;
         if (record.photos) {
           try {
-            photos = JSON.parse(record.photos);
+            photos = (JSON.parse(record.photos) as ArticlePhoto[]).filter((ph) => ph && !isStockPhoto(ph.url));
           } catch {
             photos = undefined;
           }
@@ -258,7 +259,7 @@ async function fetchArticleByIdDirect(id: string): Promise<Article | null> {
     let photos: ArticlePhoto[] | undefined;
     if (record.photos) {
       try {
-        photos = JSON.parse(record.photos);
+        photos = (JSON.parse(record.photos) as ArticlePhoto[]).filter((ph) => ph && !isStockPhoto(ph.url));
       } catch {
         photos = undefined;
       }
@@ -470,7 +471,7 @@ function toListing(record: SupabaseListingRecord): Listing {
   if (record.image_urls) {
     try {
       const parsed = JSON.parse(record.image_urls);
-      if (Array.isArray(parsed)) imageUrls = parsed.filter((u) => typeof u === "string");
+      if (Array.isArray(parsed)) imageUrls = parsed.filter((u) => typeof u === "string" && !isStockPhoto(u));
     } catch {
       imageUrls = [];
     }
@@ -490,7 +491,8 @@ function toListing(record: SupabaseListingRecord): Listing {
     sqft: record.sqft ?? undefined,
     acres: record.acres ?? undefined,
     yearBuilt: record.year_built ?? undefined,
-    imageUrl: record.image_url || imageUrls[0] || "",
+    // Never a stock photo: no real photo means a plain blank tile.
+    imageUrl: (record.image_url && !isStockPhoto(record.image_url) ? record.image_url : "") || imageUrls[0] || "",
     imageUrls,
     brokerage: LISTING_BROKERAGE_NAME,
     description: scrubListingDescription(record.description, record.broker_name),

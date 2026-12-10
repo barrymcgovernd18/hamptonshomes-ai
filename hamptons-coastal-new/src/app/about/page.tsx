@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import PageHeader from '@/components/PageHeader'
+import { MARKETS } from '@/lib/supabase'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -15,8 +16,7 @@ export default function AboutPage() {
 
         <div className="space-y-6 text-snow/80 text-lg leading-relaxed">
           <p>
-            Hamptons Coastal is a luxury real estate intelligence platform covering four of 
-            America&apos;s most exclusive markets: the Hamptons, Palm Beach, Miami, and Aspen.
+            Hamptons Coastal is a luxury real estate intelligence platform covering the Hamptons.
           </p>
 
           <p>
@@ -39,15 +39,15 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <h2 className="font-serif text-2xl text-snow mt-12 mb-4">Our Markets</h2>
+          <h2 className="font-serif text-2xl text-snow mt-12 mb-4">{MARKETS.length === 1 ? 'Our Market' : 'Our Markets'}</h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className={`grid grid-cols-1 gap-6 ${MARKETS.length > 1 ? 'md:grid-cols-2' : ''}`}>
             {[
               { name: 'The Hamptons', desc: 'The epicenter of East Coast luxury. From oceanfront estates in Sagaponack to historic villages in Sag Harbor, we cover the full spectrum of Hamptons real estate.' },
               { name: 'Palm Beach', desc: 'Where old money meets new development. From Palm Beach Island estates to West Palm Beach\'s booming waterfront condo market.' },
               { name: 'Miami', desc: 'South Florida\'s dynamic luxury market. Waterfront condos, single-family estates, and the development pipeline reshaping the skyline.' },
               { name: 'Aspen', desc: 'The mountain market with coastal-level pricing. Ski-in properties, ranch estates, and the transactions that define Rocky Mountain luxury.' },
-            ].map((market) => (
+            ].filter((market) => MARKETS.some((m) => m.name === market.name)).map((market) => (
               <div key={market.name} className="bg-panel p-6 border border-rule">
                 <h3 className="font-serif text-xl text-snow mb-2">{market.name}</h3>
                 <p className="text-snow/70 text-sm leading-relaxed">{market.desc}</p>

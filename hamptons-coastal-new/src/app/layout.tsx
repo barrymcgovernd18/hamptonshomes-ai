@@ -5,6 +5,8 @@ import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import { siteGraphJsonLd } from '@/lib/schema'
 import { fetchListings } from '@/lib/api'
+import AppStoreBottomBar from '@/components/app-promo/AppStoreBottomBar'
+import SmartAppBannerArgument from '@/components/app-promo/SmartAppBannerArgument'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hamptonscoastal.com'),
@@ -12,16 +14,16 @@ export const metadata: Metadata = {
     default: 'Hamptons Coastal | Luxury Real Estate Intelligence',
     template: '%s | Hamptons Coastal',
   },
-  description: 'Luxury real estate news and market intelligence across the Hamptons, Palm Beach, Miami, and Aspen.',
+  description: 'Luxury real estate news and market intelligence across the Hamptons.',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://hamptonscoastal.com',
     siteName: 'Hamptons Coastal',
     title: 'Hamptons Coastal | Luxury Real Estate Intelligence',
-    description: 'Luxury real estate news and market intelligence across the Hamptons, Palm Beach, Miami, and Aspen.',
+    description: 'Luxury real estate news and market intelligence across the Hamptons.',
     images: [{
-      url: 'https://tfzkenrmzoxrkdntkada.supabase.co/storage/v1/object/public/listing-images/articles/og-hamptons-coastal.jpg',
+      url: 'https://hamptonscoastal.com/og-share.png',
       width: 1200,
       height: 630,
     }],
@@ -29,12 +31,15 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     site: '@hamptonscoastal',
-    images: ['https://tfzkenrmzoxrkdntkada.supabase.co/storage/v1/object/public/listing-images/articles/og-hamptons-coastal.jpg'],
+    images: ['https://hamptonscoastal.com/og-share.png'],
   },
   robots: {
     index: true,
     follow: true,
   },
+  // iOS Safari Smart App Banner for the Hamptons Coastal app. Shared listing pages set their own
+  // tag with the listing address as app-argument; SmartAppBannerArgument drops this one there.
+  itunes: { appId: '6759401604' },
 }
 
 export default async function RootLayout({
@@ -60,6 +65,8 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer showListings={showListings} />
+        <AppStoreBottomBar />
+        <SmartAppBannerArgument />
       </body>
     </html>
   )

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import PageHeader from '@/components/PageHeader'
+import AppStoreQrBlock from '@/components/app-promo/AppStoreQrBlock'
 
 export const metadata: Metadata = {
   title: 'Download the App',
@@ -14,19 +15,12 @@ export default function DownloadPage() {
       <div className="max-w-4xl mx-auto text-center">
         <p className="text-snow/70 text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
           AI-powered property valuations, interactive parcel maps, market reports, and breaking 
-          news across the Hamptons, Palm Beach, Miami, and Aspen. All in one app.
+          news across the Hamptons. All in one app.
         </p>
 
-        {/* App Store Button */}
-        <div className="mb-16">
-          <a 
-            href="https://apps.apple.com/us/app/hamptons-coastal/id6759401604"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block button"
-          >
-            Download on the App Store
-          </a>
+        {/* App Store badge, with a QR code on desktop */}
+        <div className="mb-16 flex justify-center">
+          <AppStoreQrBlock align="center" />
         </div>
 
         {/* Feature Grid */}
@@ -34,7 +28,7 @@ export default function DownloadPage() {
           {[
             {
               title: 'Breaking News',
-              desc: 'Daily editorial coverage of notable transactions, market shifts, and development news across all four markets.',
+              desc: 'Daily editorial coverage of notable transactions, market shifts, and development news across the Hamptons.',
             },
             {
               title: 'Market Reports',
@@ -50,7 +44,7 @@ export default function DownloadPage() {
             },
             {
               title: 'Featured Listings',
-              desc: 'Curated luxury listings submitted by verified agents across all four markets.',
+              desc: 'Curated luxury listings submitted by verified agents across the Hamptons.',
             },
             {
               title: 'Agent Tools',

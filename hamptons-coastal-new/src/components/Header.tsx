@@ -105,7 +105,7 @@ export default function Header({ showListings = false }: { showListings?: boolea
       {menuOpen && (
         <div id="site-menu" className="fixed inset-0 z-40 overflow-y-auto bg-night pt-[4.75rem] text-snow lg:hidden">
           <nav className="mx-auto flex min-h-full max-w-page flex-col px-6 pb-10 pt-10" aria-label="Main">
-            <p className="label text-tide">Markets</p>
+            <p className="label text-tide">{MARKETS.length === 1 ? 'Market' : 'Markets'}</p>
             <ul className="mt-5">
               {MARKETS.map((market) => (
                 <li key={market.id} className="border-b border-rule">

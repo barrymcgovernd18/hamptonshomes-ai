@@ -1,4 +1,4 @@
-import { getArticles, MARKETS } from '@/lib/supabase'
+import { getArticles, MARKETS, isHiddenMarket } from '@/lib/supabase'
 import { HeroStory, ArticleCard } from '@/components/ArticleCard'
 import PageHeader from '@/components/PageHeader'
 import SectionHeading from '@/components/SectionHeading'
@@ -6,7 +6,7 @@ import FigureLedger from '@/components/FigureLedger'
 import Ticker from '@/components/Ticker'
 import { articleHref } from '@/components/ArticleCard'
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 
 export const revalidate = 300
 
@@ -20,7 +20,7 @@ export async function generateMetadata({
   params: { market: string }
 }): Promise<Metadata> {
   const market = MARKETS.find((m) => m.slug === params.market)
-  if (!market) return { title: 'Market Not Found' }
+  if (!market) return { title: 'Market Not Found', robots: { index: false, follow: true } }
 
   return {
     title: `${market.name} Real Estate News`,
@@ -33,6 +33,7 @@ export default async function MarketPage({
 }: {
   params: { market: string }
 }) {
+  if (isHiddenMarket(params.market)) redirect('/markets/hamptons')
   const market = MARKETS.find((m) => m.slug === params.market)
   if (!market) notFound()
 
