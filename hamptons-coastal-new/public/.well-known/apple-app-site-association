@@ -2,9 +2,18 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["BJC6NHLMRQ.com.hamptons-coastal.llc"],
+        "appIDs": [
+          "BJC6NHLMRQ.com.hamptons-coastal.llc"
+        ],
         "components": [
-          { "/": "/listings/*", "comment": "A shared listing opens in the Hamptons Coastal app when it is installed" }
+          {
+            "/": "/listings/*",
+            "comment": "A shared listing opens in the Hamptons Coastal app when it is installed"
+          },
+          {
+            "/": "/cart/*",
+            "comment": "A shared agent cart opens in the Hamptons Coastal app when it is installed"
+          }
         ]
       }
     ]

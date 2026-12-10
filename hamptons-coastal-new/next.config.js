@@ -16,6 +16,8 @@ const WEB_APP_ROUTES = [
   '/more',
   '/categories',
   '/agent/:path*',
+  // A shared agent cart (hamptonscoastal.com/cart/<id>) is a web app screen
+  '/cart/:path*',
   '/agent-tiers',
   '/agent-dashboard',
   '/agent-license-form',
