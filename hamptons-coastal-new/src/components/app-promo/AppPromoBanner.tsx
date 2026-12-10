@@ -65,7 +65,7 @@ export default function AppPromoBanner() {
         />
         <div className="min-w-0 flex-1 leading-tight">
           <p className="truncate text-[0.875rem] text-[#E4E5E9]">Hamptons Coastal</p>
-          <p className="mt-0.5 text-[0.6875rem] leading-tight text-[#C9CBD1]/80">Luxury listings and market intelligence</p>
+          <p className="mt-0.5 text-[0.6875rem] leading-tight text-[#C9CBD1]/80">Listings and market intelligence</p>
         </div>
         <a href={APP_STORE_URL} className="hc-app-pill shrink-0" target="_blank" rel="noopener noreferrer">
           Get the app
