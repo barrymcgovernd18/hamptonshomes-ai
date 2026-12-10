@@ -87,8 +87,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: photo ? [photo] : undefined,
     },
-    // Launch switch (src/lib/app-store.ts): only once the app is on the App Store does iOS Safari
-    // get the Smart App Banner. Before launch APP_STORE_ID is empty and no tag is added.
+    // iOS Safari Smart App Banner. appArgument lets the app open this same listing.
     ...(APP_STORE_ID ? { itunes: { appId: APP_STORE_ID, appArgument: url } } : {}),
   }
 }

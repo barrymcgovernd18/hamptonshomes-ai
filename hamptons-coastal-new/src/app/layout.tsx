@@ -5,9 +5,8 @@ import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import { siteGraphJsonLd } from '@/lib/schema'
 import { fetchListings } from '@/lib/api'
-import AppPromoProvider from '@/components/app-promo/AppPromoProvider'
 import AppPromoBanner from '@/components/app-promo/AppPromoBanner'
-import { APP_STORE_URL } from '@/lib/app-store'
+import { APP_STORE_ID } from '@/lib/app-store'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hamptonscoastal.com'),
@@ -38,6 +37,8 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  // iOS Safari Smart App Banner for the Hamptons Coastal app.
+  ...(APP_STORE_ID ? { itunes: { appId: APP_STORE_ID } } : {}),
 }
 
 export default async function RootLayout({
@@ -58,14 +59,12 @@ export default async function RootLayout({
         >
           Skip to content
         </a>
-        <AppPromoProvider appStoreUrl={APP_STORE_URL}>
         <AppPromoBanner />
         <Header showListings={showListings} />
         <main id="content" className="min-h-screen">
           {children}
         </main>
         <Footer showListings={showListings} />
-        </AppPromoProvider>
       </body>
     </html>
   )

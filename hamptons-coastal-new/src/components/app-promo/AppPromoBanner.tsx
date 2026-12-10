@@ -1,14 +1,13 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useAppPromo } from './AppPromoProvider'
+import { APP_STORE_URL } from '@/lib/app-store'
 
 const DISMISS_KEY = 'hc_app_banner_dismissed_v1'
 
 // Slim top banner in the app's flat dark theme, phones and tablets only.
 // Dismissing it is remembered in localStorage.
 export default function AppPromoBanner() {
-  const { isLive, appStoreUrl, openNotify } = useAppPromo()
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -66,19 +65,11 @@ export default function AppPromoBanner() {
         />
         <div className="min-w-0 flex-1 leading-tight">
           <p className="truncate text-[0.875rem] text-[#E4E5E9]">Hamptons Coastal</p>
-          <p className="mt-0.5 text-[0.6875rem] leading-tight text-[#C9CBD1]/80">
-            {isLive ? 'Luxury listings and market intelligence' : 'Coming soon to the App Store'}
-          </p>
+          <p className="mt-0.5 text-[0.6875rem] leading-tight text-[#C9CBD1]/80">Luxury listings and market intelligence</p>
         </div>
-        {isLive ? (
-          <a href={appStoreUrl} className="hc-app-pill shrink-0" target="_blank" rel="noopener noreferrer">
-            Get the app
-          </a>
-        ) : (
-          <button type="button" onClick={() => openNotify('banner')} className="hc-app-pill shrink-0">
-            Get notified
-          </button>
-        )}
+        <a href={APP_STORE_URL} className="hc-app-pill shrink-0" target="_blank" rel="noopener noreferrer">
+          Get the app
+        </a>
       </div>
     </div>
   )
