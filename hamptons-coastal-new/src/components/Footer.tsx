@@ -16,7 +16,7 @@ export default function Footer({ showListings = false }: { showListings?: boolea
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-14 md:grid-cols-4">
           <div className="min-w-0">
-            <h2 className="label text-tide">Markets</h2>
+            <h2 className="label text-tide">{MARKETS.length === 1 ? 'Market' : 'Markets'}</h2>
             <ul className="mt-6 space-y-3.5">
               {MARKETS.map((market) => (
                 <li key={market.id}>
