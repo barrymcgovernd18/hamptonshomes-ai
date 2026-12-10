@@ -5,6 +5,8 @@ import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import { siteGraphJsonLd } from '@/lib/schema'
 import { fetchListings } from '@/lib/api'
+import AppStoreBottomBar from '@/components/app-promo/AppStoreBottomBar'
+import SmartAppBannerArgument from '@/components/app-promo/SmartAppBannerArgument'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hamptonscoastal.com'),
@@ -35,6 +37,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  // iOS Safari Smart App Banner for the Hamptons Coastal app. Shared listing pages set their own
+  // tag with the listing address as app-argument; SmartAppBannerArgument drops this one there.
+  itunes: { appId: '6759401604' },
 }
 
 export default async function RootLayout({
@@ -60,6 +65,8 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer showListings={showListings} />
+        <AppStoreBottomBar />
+        <SmartAppBannerArgument />
       </body>
     </html>
   )

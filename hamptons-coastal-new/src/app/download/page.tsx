@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import PageHeader from '@/components/PageHeader'
+import AppStoreQrBlock from '@/components/app-promo/AppStoreQrBlock'
 
 export const metadata: Metadata = {
   title: 'Download the App',
@@ -17,16 +18,9 @@ export default function DownloadPage() {
           news across the Hamptons. All in one app.
         </p>
 
-        {/* App Store Button */}
-        <div className="mb-16">
-          <a 
-            href="https://apps.apple.com/us/app/hamptons-coastal/id6759401604"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block button"
-          >
-            Download on the App Store
-          </a>
+        {/* App Store badge, with a QR code on desktop */}
+        <div className="mb-16 flex justify-center">
+          <AppStoreQrBlock align="center" />
         </div>
 
         {/* Feature Grid */}

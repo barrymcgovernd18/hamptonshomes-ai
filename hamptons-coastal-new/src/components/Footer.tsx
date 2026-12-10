@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { MARKETS } from '@/lib/supabase'
+import AppStoreQrBlock from '@/components/app-promo/AppStoreQrBlock'
 
 const item = 'text-[1.0625rem] text-snow/70 transition-colors hover:text-snow'
 
@@ -41,6 +42,9 @@ export default function Footer({ showListings = false }: { showListings?: boolea
               <li><Link href="/download" className={item}>Get the app</Link></li>
               <li><Link href="/support" className={item}>Support</Link></li>
             </ul>
+            <div className="mt-7">
+              <AppStoreQrBlock />
+            </div>
           </div>
 
           <div className="min-w-0">
