@@ -41,7 +41,7 @@ export async function fetchAgentCard(ref: string | null): Promise<AgentCard | nu
 }
 
 /** /listings/<id> and /listing/<id>: the web app's listing screen with this listing's own link preview.
- *  With an agent ref (?a=<ref>) the preview and the no-script text also carry that agent's name and brokerage. */
+ *  With a valid agent ref (?a=<ref>) the preview and the no-script text carry that agent's name and brokerage, and nothing about the listing brokerage. */
 export async function listingResponse(id: string, strict: boolean, agentRef: string | null = null): Promise<Response> {
   const [html, found, agent] = await Promise.all([fetchWebAppHtml(), fetchListingById(id), fetchAgentCard(agentRef)])
   if (!html) return fallbackRedirect(`/listing/${encodeURIComponent(id)}`)
@@ -63,11 +63,11 @@ export async function listingResponse(id: string, strict: boolean, agentRef: str
   const place = rest.join(',').trim()
   const price = headlinePrice(listing)
   const title = `${street}, ${listing.village} | ${price} | Hamptons Coastal`
-  // With an agent ref the listing brokerage is a fine-print "Listing courtesy of" line; otherwise it stays "Listed by"
-  const credit = listing.brokerage ? (agent ? ` Listing courtesy of ${listing.brokerage}.` : ` Listed by ${listing.brokerage}.`) : ''
+  // With a valid agent ref nothing about the listing brokerage is shown; otherwise the listing brokerage is credited
+  const credit = listing.brokerage && !agent ? ` Listed by ${listing.brokerage}.` : ''
   const f = facts(listing)
-  // Shared by an agent: their name and brokerage lead, the listing brokerage stays as the credit
-  const sharedBy = agent ? `Shared by ${agent.name}, ${agent.brokerage}. ` : ''
+  // Presented by an agent: the sharing agent's name and their own brokerage
+  const sharedBy = agent ? `Presented by ${agent.name}, ${agent.brokerage}. ` : ''
   const description = `${sharedBy}${f.slice(0, 3).join(', ')}${f.length ? ' in ' : ''}${listing.village}.${credit}`
   // No Sotheby's photos (house rule); no photo at all means the Hamptons Coastal share image.
   const photos = /sotheby/i.test(listing.brokerage || '') ? [] : photosOf(listing)
@@ -97,8 +97,8 @@ export async function listingResponse(id: string, strict: boolean, agentRef: str
     `<p>${escText(price)}</p>` +
     (f.length ? `<p>${escText(f.join(', '))}</p>` : '') +
     paragraphs.map((p) => `<p>${escText(p)}</p>`).join('') +
-    (agent ? `<p>Shared by ${escText(agent.name)}, ${escText(agent.brokerage)}${agent.phone ? `, ${escText(agent.phone)}` : ''}</p>` : '') +
-    (listing.brokerage ? `<p${agent ? ' style="font-size:11px;color:#C9CBD1;opacity:.6"' : ''}>${agent ? 'Listing courtesy of' : 'Listed by'} ${escText(listing.brokerage)}</p>` : '') +
+    (agent ? `<p>Presented by ${escText(agent.name)}, ${escText(agent.brokerage)}${agent.phone ? `, ${escText(agent.phone)}` : ''}</p>` : '') +
+    (listing.brokerage && !agent ? `<p>Listed by ${escText(listing.brokerage)}</p>` : '') +
     photos.slice(0, 12).map((src, i) => `<img src="${esc(src)}" alt="${esc(`${street}, photograph ${i + 1}`)}" width="640" />`).join('') +
     `<p><a href="https://apps.apple.com/us/app/hamptons-coastal/id${APP_ID}">Get the free Hamptons Coastal app</a></p></main>`
 
