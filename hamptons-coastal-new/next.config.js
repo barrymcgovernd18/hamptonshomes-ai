@@ -5,6 +5,7 @@ const WEB_APP_ROUTES = [
   '/_expo/:path*',
   '/assets/:path*',
   '/metadata.json',
+  '/favicon.ico',
   '/saved',
   '/insights',
   '/insights/:path*',
