@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { APP_STORE_URL } from '@/lib/app-store'
 import PageHeader from '@/components/PageHeader'
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export default function DownloadPage() {
         {/* App Store Button */}
         <div className="mb-16">
           <a 
-            href="https://apps.apple.com/us/app/hamptons-coastal/id6759401604"
+            href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block button"

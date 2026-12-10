@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { APP_STORE_URL } from '@/lib/app-store'
 import { getArticles, MARKETS, type Article } from '@/lib/supabase'
 import { fetchListings, LISTING_BROKERAGE_NAME } from '@/lib/api'
 import { displayPhoto } from '@/lib/photos'
@@ -145,7 +146,7 @@ export default async function HomePage() {
               Property valuations, interactive parcel maps and market data for all four markets, on your iPhone.
             </p>
             <a
-              href="https://apps.apple.com/us/app/hamptons-coastal/id6759401604"
+              href={APP_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="button mt-10"

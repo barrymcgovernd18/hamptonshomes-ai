@@ -3,14 +3,14 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
 import { fetchListingById, formatPrice, type Listing } from '@/lib/api'
+import ListingAppCta from '@/components/app-promo/ListingAppCta'
+import { APP_STORE_ID } from '@/lib/app-store'
 
 // A shared listing link lands here. People who have the iOS app are taken
 // straight into it by the universal link (see public/.well-known). Everyone
 // else reads this page and can install the free app.
 export const revalidate = 300
 
-const APP_ID = '6759401604'
-const APP_STORE_URL = `https://apps.apple.com/us/app/hamptons-coastal/id${APP_ID}`
 const SITE = 'https://hamptonscoastal.com'
 
 type Props = { params: { id: string } }
@@ -87,8 +87,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: photo ? [photo] : undefined,
     },
-    // iOS Safari shows an "Open" banner when the app is installed, and an install banner when it is not.
-    itunes: { appId: APP_ID, appArgument: url },
+    // iOS Safari Smart App Banner. appArgument lets the app open this same listing.
+    ...(APP_STORE_ID ? { itunes: { appId: APP_STORE_ID, appArgument: url } } : {}),
   }
 }
 
@@ -146,16 +146,8 @@ export default async function ListingPage({ params }: Props) {
               <p className="display-2 mt-8">{headlinePrice(listing)}</p>
               {facts(listing).length > 0 && <p className="lede mt-4 text-snow/70">{facts(listing).join(', ')}</p>}
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:hidden">
-                <a href={APP_STORE_URL} className="button text-center">
-                  Get the free app
-                </a>
-                <a
-                  href={`mailto:info@hamptonscoastal.com?subject=${subject}`}
-                  className="border border-rule px-9 py-[1.125rem] text-center text-[0.75rem] uppercase tracking-[0.2em] text-snow transition-colors hover:bg-ink"
-                >
-                  Ask about this property
-                </a>
+              <div className="mt-10 lg:hidden">
+                <ListingAppCta subject={subject} variant="mobile" />
               </div>
 
               {rental && listing.rentalPricing && (
@@ -202,20 +194,9 @@ export default async function ListingPage({ params }: Props) {
             </div>
 
             <aside className="lg:sticky lg:top-28 lg:self-start">
-              <div className="hidden border border-rule bg-panel p-8 lg:block">
-                <p className="label text-snow/55">Hamptons Coastal app</p>
-                <p className="title-2 mt-4">See every photo, save it, and get alerts.</p>
-                <p className="mt-3 text-snow/65">The free app has the full listing, maps and market intelligence for the East End.</p>
-                <a href={APP_STORE_URL} className="button mt-7 block text-center">
-                  Get the free app
-                </a>
-                <a
-                  href={`mailto:info@hamptonscoastal.com?subject=${subject}`}
-                  className="mt-4 block border border-rule px-9 py-[1.125rem] text-center text-[0.75rem] uppercase tracking-[0.2em] text-snow transition-colors hover:bg-ink"
-                >
-                  Ask about this property
-                </a>
-                {listing.brokerage && <p className="mt-7 border-t border-rule pt-5 text-sm italic text-snow/60">Listed by {listing.brokerage}</p>}
+              <div className="hidden lg:block">
+                <ListingAppCta subject={subject} variant="sidebar" />
+                {listing.brokerage && <p className="mt-5 text-sm italic text-snow/60">Listed by {listing.brokerage}</p>}
               </div>
               <p className="mt-5 hidden text-sm italic text-snow/45 lg:block">Details come from the listing brokerage and should be verified independently.</p>
             </aside>

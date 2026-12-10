@@ -190,3 +190,86 @@
   .photo, .cta::after { transition: none; }
   .group:hover .photo { transform: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   App promo (top banner, listing page CTA, Get notified form).
+   Uses the app's flat dark theme: #141414 / #1C1C1C, silver #C9CBD1, highlight #E4E5E9.
+   --------------------------------------------------------------------------- */
+:root {
+  --hc-banner-h: 0px;
+}
+@media (max-width: 1023.98px) {
+  html[data-app-banner='on'] {
+    --hc-banner-h: 3.5rem;
+  }
+}
+.hc-app-offset-top {
+  top: var(--hc-banner-h);
+}
+.hc-app-offset-header {
+  min-height: 4.75rem;
+  height: calc(4.75rem + var(--hc-banner-h));
+}
+.hc-app-offset-pt {
+  padding-top: var(--hc-banner-h);
+}
+.hc-app-theme {
+  font-family: Georgia, Gelasio, 'Times New Roman', Times, serif;
+}
+.hc-app-pill {
+  display: inline-block;
+  border: 1px solid #c9cbd1;
+  background: #c9cbd1;
+  color: #141414;
+  padding: 0.5625rem 0.75rem;
+  font-size: 0.625rem;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.hc-app-pill:hover {
+  background: #e4e5e9;
+  border-color: #e4e5e9;
+}
+.hc-app-button {
+  display: block;
+  border: 1px solid #c9cbd1;
+  background: #c9cbd1;
+  color: #141414;
+  padding: 1.0625rem 1.5rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.hc-app-button:hover {
+  background: #e4e5e9;
+  border-color: #e4e5e9;
+}
+.hc-app-input {
+  display: block;
+  width: 100%;
+  border: 1px solid rgba(201, 203, 209, 0.3);
+  background: #141414;
+  color: #e4e5e9;
+  padding: 0.875rem 1rem;
+  font-size: 1rem;
+  outline: none;
+}
+.hc-app-input::placeholder {
+  color: rgba(201, 203, 209, 0.4);
+}
+.hc-app-input:focus {
+  border-color: #e4e5e9;
+}
+.hc-app-theme a:focus-visible,
+.hc-app-theme button:focus-visible {
+  outline: 2px solid #e4e5e9;
+  outline-offset: 3px;
+}
+.hc-app-offset-top-header {
+  top: calc(4.75rem + var(--hc-banner-h));
+}
