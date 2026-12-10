@@ -1,6 +1,8 @@
 const WEB_APP_ENABLED = true
 const WEB_APP_ORIGIN = 'https://hc-webapp-preview.vercel.app'
 // App screens and the app's static files. Admin screens are not exposed on the web.
+// /listing/<id>, /listings/<id>, /article/<id> and /articles/<slug> are route handlers in this project: they serve the
+// web app with that item's own link preview tags (src/lib/webShell.ts).
 const WEB_APP_ROUTES = [
   '/_expo/:path*',
   '/assets/:path*',
@@ -13,8 +15,6 @@ const WEB_APP_ROUTES = [
   '/parcels',
   '/more',
   '/categories',
-  '/listing/:path*',
-  '/article/:path*',
   '/agent/:path*',
   '/agent-tiers',
   '/agent-dashboard',
@@ -78,6 +78,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Old app link used in shared PDFs: the web app is the home page
+      { source: '/app', destination: '/', statusCode: 308 },
       {
         source: '/about/barry-mcgovern',
         destination: '/about',
