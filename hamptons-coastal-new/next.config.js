@@ -1,3 +1,45 @@
+const WEB_APP_ENABLED = true
+const WEB_APP_ORIGIN = 'https://hc-webapp-preview.vercel.app'
+// App screens and the app's static files. Admin screens are not exposed on the web.
+const WEB_APP_ROUTES = [
+  '/_expo/:path*',
+  '/assets/:path*',
+  '/metadata.json',
+  '/saved',
+  '/insights',
+  '/insights/:path*',
+  '/comps',
+  '/parcels',
+  '/more',
+  '/categories',
+  '/listing/:path*',
+  '/article/:path*',
+  '/agent/:path*',
+  '/agent-tiers',
+  '/agent-dashboard',
+  '/agent-license-form',
+  '/agent-onboarding',
+  '/alerts',
+  '/bookmarks',
+  '/daily-brief-all',
+  '/feedback',
+  '/find-vendors',
+  '/hotsheet',
+  '/market-alerts',
+  '/market-by-hamlet',
+  '/notable-transactions',
+  '/notification-settings',
+  '/oceanfront-analysis',
+  '/referrals',
+  '/saved-items',
+  '/submit-listing',
+  '/zoning',
+  '/zoning/:path*',
+  '/preview/:path*',
+  '/featured-article-request',
+  '/personal-article-request',
+]
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -17,6 +59,21 @@ const nextConfig = {
         ],
       },
     ]
+  },
+  async rewrites() {
+    // The web app (the Expo app exported for the browser, Vercel project hc-webapp-preview) serves the
+    // app screens on hamptonscoastal.com. This project keeps the pages search engines already know:
+    // /articles, /articles/<slug>, /listings, /listings/<id>, /markets/*, /about, /download, /support,
+    // /privacy, /terms, robots.txt, sitemap.xml and the apple-app-site-association file.
+    // Set WEB_APP_ENABLED to false to bring back the old homepage.
+    if (!WEB_APP_ENABLED) return []
+    const app = (source) => ({ source, destination: `${WEB_APP_ORIGIN}${source}` })
+    return {
+      beforeFiles: [
+        { source: '/', destination: `${WEB_APP_ORIGIN}/` },
+        ...WEB_APP_ROUTES.map(app),
+      ],
+    }
   },
   async redirects() {
     return [

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Hamptons Coastal | Luxury Real Estate Intelligence',
     description: 'Luxury real estate news and market intelligence across the Hamptons.',
     images: [{
-      url: 'https://tfzkenrmzoxrkdntkada.supabase.co/storage/v1/object/public/listing-images/articles/og-hamptons-coastal.jpg',
+      url: 'https://hamptonscoastal.com/og-share.png',
       width: 1200,
       height: 630,
     }],
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     site: '@hamptonscoastal',
-    images: ['https://tfzkenrmzoxrkdntkada.supabase.co/storage/v1/object/public/listing-images/articles/og-hamptons-coastal.jpg'],
+    images: ['https://hamptonscoastal.com/og-share.png'],
   },
   robots: {
     index: true,

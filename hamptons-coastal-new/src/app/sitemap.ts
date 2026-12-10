@@ -37,6 +37,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 0.8,
     },
+    // App screens served by the web app
+    ...['/saved', '/insights', '/comps', '/parcels'].map((path) => ({
+      url: `https://hamptonscoastal.com${path}`,
+      lastModified: new Date(),
+      changeFrequency: 'daily' as const,
+      priority: 0.8,
+    })),
     ...marketUrls,
     ...articleUrls,
     {
