@@ -63,7 +63,8 @@ export async function listingResponse(id: string, strict: boolean, agentRef: str
   const place = rest.join(',').trim()
   const price = headlinePrice(listing)
   const title = `${street}, ${listing.village} | ${price} | Hamptons Coastal`
-  const credit = listing.brokerage ? ` Listed by ${listing.brokerage}.` : ''
+  // With an agent ref the listing brokerage is a fine-print "Listing courtesy of" line; otherwise it stays "Listed by"
+  const credit = listing.brokerage ? (agent ? ` Listing courtesy of ${listing.brokerage}.` : ` Listed by ${listing.brokerage}.`) : ''
   const f = facts(listing)
   // Shared by an agent: their name and brokerage lead, the listing brokerage stays as the credit
   const sharedBy = agent ? `Shared by ${agent.name}, ${agent.brokerage}. ` : ''
@@ -97,7 +98,7 @@ export async function listingResponse(id: string, strict: boolean, agentRef: str
     (f.length ? `<p>${escText(f.join(', '))}</p>` : '') +
     paragraphs.map((p) => `<p>${escText(p)}</p>`).join('') +
     (agent ? `<p>Shared by ${escText(agent.name)}, ${escText(agent.brokerage)}${agent.phone ? `, ${escText(agent.phone)}` : ''}</p>` : '') +
-    (listing.brokerage ? `<p>Listed by ${escText(listing.brokerage)}</p>` : '') +
+    (listing.brokerage ? `<p${agent ? ' style="font-size:11px;color:#C9CBD1;opacity:.6"' : ''}>${agent ? 'Listing courtesy of' : 'Listed by'} ${escText(listing.brokerage)}</p>` : '') +
     photos.slice(0, 12).map((src, i) => `<img src="${esc(src)}" alt="${esc(`${street}, photograph ${i + 1}`)}" width="640" />`).join('') +
     `<p><a href="https://apps.apple.com/us/app/hamptons-coastal/id${APP_ID}">Get the free Hamptons Coastal app</a></p></main>`
 
