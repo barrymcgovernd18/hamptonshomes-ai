@@ -21,7 +21,7 @@ export default function ReadingProgress() {
   }, [])
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-[4.75rem] z-40 h-0.5" aria-hidden="true">
+    <div className="pointer-events-none hc-app-offset-top-header fixed inset-x-0 z-40 h-0.5" aria-hidden="true">
       <div className="h-full origin-left bg-snow" style={{ transform: `scaleX(${progress})` }} />
     </div>
   )

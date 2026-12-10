@@ -44,7 +44,7 @@ export default function Header({ showListings = false }: { showListings?: boolea
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+        className={`hc-app-offset-top fixed inset-x-0 z-50 transition-colors duration-500 ${
           overPhoto
             ? 'border-b border-transparent bg-transparent'
             : menuOpen
@@ -103,7 +103,7 @@ export default function Header({ showListings = false }: { showListings?: boolea
 
       {/* Full-screen menu for phones and tablets */}
       {menuOpen && (
-        <div id="site-menu" className="fixed inset-0 z-40 overflow-y-auto bg-night pt-[4.75rem] text-snow lg:hidden">
+        <div id="site-menu" className="hc-app-offset-top hc-app-offset-pt fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-night pt-[4.75rem] text-snow lg:hidden">
           <nav className="mx-auto flex min-h-full max-w-page flex-col px-6 pb-10 pt-10" aria-label="Main">
             <p className="label text-tide">Markets</p>
             <ul className="mt-5">
@@ -132,7 +132,7 @@ export default function Header({ showListings = false }: { showListings?: boolea
       )}
 
       {/* Pages without a hero photograph start below the fixed header */}
-      {!hasHero && <div className="h-[4.75rem]" aria-hidden="true" />}
+      {!hasHero && <div className="hc-app-offset-header" aria-hidden="true" />}
     </>
   )
 }
