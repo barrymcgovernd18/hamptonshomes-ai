@@ -39,7 +39,7 @@ export function coastalOrganization() {
     name: SITE_NAME,
     url: `${SITE_URL}/`,
     description:
-      "Luxury real estate intelligence platform covering the Hamptons, Palm Beach, Miami, and Aspen. Editorial and market intelligence, not a brokerage.",
+      "Luxury real estate intelligence platform covering the Hamptons. Editorial and market intelligence, not a brokerage.",
     email: "info@hamptonscoastal.com",
     sameAs: [
       "https://instagram.com/hamptons.coastal",

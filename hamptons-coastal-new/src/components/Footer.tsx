@@ -10,7 +10,7 @@ export default function Footer({ showListings = false }: { showListings?: boolea
         <div className="border-b border-rule py-16 text-center lg:py-20">
           <p className="text-xl uppercase tracking-[0.34em] sm:text-3xl">Hamptons Coastal</p>
           <p className="mx-auto mt-6 max-w-md text-lg italic leading-relaxed text-snow/65">
-            Luxury real estate news and market intelligence for the Hamptons, Palm Beach, Miami and Aspen.
+            Luxury real estate news and market intelligence for the Hamptons.
           </p>
         </div>
 

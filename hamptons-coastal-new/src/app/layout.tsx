@@ -12,14 +12,14 @@ export const metadata: Metadata = {
     default: 'Hamptons Coastal | Luxury Real Estate Intelligence',
     template: '%s | Hamptons Coastal',
   },
-  description: 'Luxury real estate news and market intelligence across the Hamptons, Palm Beach, Miami, and Aspen.',
+  description: 'Luxury real estate news and market intelligence across the Hamptons.',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://hamptonscoastal.com',
     siteName: 'Hamptons Coastal',
     title: 'Hamptons Coastal | Luxury Real Estate Intelligence',
-    description: 'Luxury real estate news and market intelligence across the Hamptons, Palm Beach, Miami, and Aspen.',
+    description: 'Luxury real estate news and market intelligence across the Hamptons.',
     images: [{
       url: 'https://tfzkenrmzoxrkdntkada.supabase.co/storage/v1/object/public/listing-images/articles/og-hamptons-coastal.jpg',
       width: 1200,

@@ -12,6 +12,7 @@ import { ArticlePaywall, FreeArticleCounter } from "@/components/ArticlePaywall"
 import ReadingProgress from "@/components/ReadingProgress";
 import SectionHeading from "@/components/SectionHeading";
 import { displayPhoto } from "@/lib/photos";
+import { isVisibleLocation } from "@/lib/supabase";
 import { articleAuthorNode, publicArticleAuthor } from "@/lib/schema";
 
 interface ArticlePageProps {
@@ -51,6 +52,8 @@ export async function generateMetadata({
 
   const url = `https://hamptonscoastal.com/articles/${article.slug}`;
   const author = publicArticleAuthor(article.author);
+  // Never a stock photo as the share image.
+  const sharePhoto = displayPhoto(article.imageUrl);
 
   return {
     title: article.title,
@@ -63,7 +66,7 @@ export async function generateMetadata({
       description: article.excerpt,
       url,
       siteName: "Hamptons Coastal",
-      images: [{ url: article.imageUrl, width: 1200, height: 630, alt: article.title }],
+      images: sharePhoto ? [{ url: sharePhoto, width: 1200, height: 630, alt: article.title }] : undefined,
       publishedTime: article.publishedAt,
       authors: [author],
       section: article.category.name,
@@ -73,9 +76,11 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: article.title,
       description: article.excerpt,
-      images: [article.imageUrl],
+      images: sharePhoto ? [sharePhoto] : undefined,
     },
     alternates: { canonical: url },
+    // Stories from markets that are switched off stay readable but are not indexed.
+    ...(isVisibleLocation(article.location) ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -93,7 +98,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
 
   const allArticles = await fetchAllArticles();
   const relatedArticles = allArticles
-    .filter((a) => a.category.slug === article.category.slug && a.id !== article.id)
+    .filter((a) => a.category.slug === article.category.slug && a.id !== article.id && isVisibleLocation(a.location))
     .slice(0, 3);
 
   const heroPhoto = displayPhoto(article.imageUrl);
@@ -109,7 +114,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
     "@type": "Article",
     headline: article.title,
     description: article.excerpt,
-    image: article.imageUrl,
+    ...(heroPhoto ? { image: heroPhoto } : {}),
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
     author: articleAuthorNode(article.author),
@@ -216,7 +221,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
             <div className="mt-16 border border-rule bg-ink-deep p-9 text-snow sm:p-12">
               <h2 className="text-[1.875rem] leading-tight tracking-tight">Read more in the app</h2>
               <p className="mt-4 max-w-md leading-relaxed text-snow/70">
-                Every article, plus property valuations, market reports and parcel maps for all four markets.
+                Every article, plus property valuations, market reports and parcel maps for the Hamptons.
               </p>
               <Link href="/download" className="button-light mt-8">
                 Get the app

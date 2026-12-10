@@ -111,7 +111,7 @@ export default async function HomePage() {
       {/* Markets */}
       <section className="on-stone bg-stone text-night">
         <div className="mx-auto max-w-page px-6 py-16 lg:px-12 lg:py-32">
-          <p className="label text-night/55">Four markets</p>
+          <p className="label text-night/55">{MARKETS.length === 1 ? 'The market' : `${MARKETS.length} markets`}</p>
           <div className="mt-8 border-t border-night/20 lg:mt-10">
             <MarketsIndex markets={markets} />
           </div>
@@ -142,7 +142,7 @@ export default async function HomePage() {
             <p className="label text-tide">The Hamptons Coastal app</p>
             <h2 className="display-2 mt-7 text-snow">Market intelligence, anywhere.</h2>
             <p className="lede mt-7 max-w-lg text-snow/65">
-              Property valuations, interactive parcel maps and market data for all four markets, on your iPhone.
+              Property valuations, interactive parcel maps and market data for the Hamptons, on your iPhone.
             </p>
             <a
               href="https://apps.apple.com/us/app/hamptons-coastal/id6759401604"

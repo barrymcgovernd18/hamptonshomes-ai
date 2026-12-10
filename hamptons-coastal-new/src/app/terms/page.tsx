@@ -28,7 +28,7 @@ export default function TermsPage() {
             <h2 className="font-serif text-xl text-snow mb-3">Description of Service</h2>
             <p>
               Hamptons Coastal provides luxury real estate news, market intelligence, and analytical 
-              tools covering the Hamptons, Palm Beach, Miami, and Aspen markets. Our services include 
+              tools covering the Hamptons market. Our services include 
               editorial content, market reports, AI-powered property analysis, interactive parcel maps, 
               and featured real estate listings.
             </p>

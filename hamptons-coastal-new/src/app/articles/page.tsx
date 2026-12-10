@@ -8,7 +8,7 @@ export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Articles',
-  description: 'Luxury real estate news and analysis across the Hamptons, Palm Beach, Miami, and Aspen.',
+  description: 'Luxury real estate news and analysis across the Hamptons.',
 }
 
 function href(market?: string, category?: string) {

@@ -14,7 +14,7 @@ export default function DownloadPage() {
       <div className="max-w-4xl mx-auto text-center">
         <p className="text-snow/70 text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
           AI-powered property valuations, interactive parcel maps, market reports, and breaking 
-          news across the Hamptons, Palm Beach, Miami, and Aspen. All in one app.
+          news across the Hamptons. All in one app.
         </p>
 
         {/* App Store Button */}
@@ -34,7 +34,7 @@ export default function DownloadPage() {
           {[
             {
               title: 'Breaking News',
-              desc: 'Daily editorial coverage of notable transactions, market shifts, and development news across all four markets.',
+              desc: 'Daily editorial coverage of notable transactions, market shifts, and development news across the Hamptons.',
             },
             {
               title: 'Market Reports',
@@ -50,7 +50,7 @@ export default function DownloadPage() {
             },
             {
               title: 'Featured Listings',
-              desc: 'Curated luxury listings submitted by verified agents across all four markets.',
+              desc: 'Curated luxury listings submitted by verified agents across the Hamptons.',
             },
             {
               title: 'Agent Tools',
