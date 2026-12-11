@@ -108,7 +108,7 @@ export const TERMS: LegalDoc = {
     {
       title: '10. Our content and your feedback',
       paras: [
-        'The Services, including our text, estimates, design, software and data compilations, belong to Hamptons Coastal or its licensors and are protected by law. Third-party content belongs to its owners. You may use the Services for your own personal, non-commercial use. We do not give you any other right.',
+        `The Services, including our text, estimates, design, software and data compilations, belong to ${LEGAL_ENTITY} or its licensors and are protected by law. Third-party content belongs to its owners. You may use the Services for your own personal, non-commercial use. We do not give you any other right.`,
         'If you send us feedback, such as a note on an estimate, you allow us to use it to run and improve the Services without payment or credit to you.',
       ],
     },
@@ -121,14 +121,14 @@ export const TERMS: LegalDoc = {
     {
       title: '12. Limit of liability',
       paras: [
-        'To the fullest extent the law allows, Hamptons Coastal, its owners, officers, employees and licensors will not be liable for any indirect, incidental, special, consequential, exemplary or punitive damages, or for lost profits, lost savings, lost opportunity or loss of data, arising from or related to the Services, including any estimate, listing, record or decision made using them.',
+        `To the fullest extent the law allows, ${LEGAL_ENTITY}, its owners, officers, employees and licensors will not be liable for any indirect, incidental, special, consequential, exemplary or punitive damages, or for lost profits, lost savings, lost opportunity or loss of data, arising from or related to the Services, including any estimate, listing, record or decision made using them.`,
         'Our total liability for any claim related to the Services will not be more than one hundred US dollars ($100). Some places do not allow these limits, so they may not apply to you in full.',
       ],
     },
     {
       title: '13. Your responsibility',
       paras: [
-        'You agree to defend and hold harmless Hamptons Coastal and its owners, officers and employees from claims, losses and costs that come from your misuse of the Services, your content, or your breach of these Terms.',
+        `You agree to defend and hold harmless ${LEGAL_ENTITY} and its owners, officers and employees from claims, losses and costs that come from your misuse of the Services, your content, or your breach of these Terms.`,
       ],
     },
     {
@@ -147,10 +147,10 @@ export const TERMS: LegalDoc = {
       title: '16. Arbitration, class action waiver and jury waiver',
       paras: [
         'Please read this section carefully. It affects your legal rights.',
-        'You and Hamptons Coastal agree to resolve any dispute, claim or controversy that arises out of or relates to these Terms or the Services (a "Dispute") by final and binding individual arbitration, and not in court, except as set out below. This includes claims about estimates, listings, accounts, privacy and these Terms, and it includes the question of whether a Dispute can be arbitrated.',
+        `You and ${LEGAL_ENTITY} agree to resolve any dispute, claim or controversy that arises out of or relates to these Terms or the Services (a "Dispute") by final and binding individual arbitration, and not in court, except as set out below. This includes claims about estimates, listings, accounts, privacy and these Terms, and it includes the question of whether a Dispute can be arbitrated.`,
         'The arbitration will be run by the American Arbitration Association (AAA) under its Consumer Arbitration Rules in effect when the claim is filed. You can find the rules and how to file at adr.org. The seat of the arbitration is Suffolk County, New York. Hearings, if there are any, may be held by phone or video, or in Suffolk County. The arbitrator will apply New York law and the Federal Arbitration Act, and may award the same individual relief a court could. Any court with jurisdiction may enter judgment on the award. AAA fees are paid as its Consumer Arbitration Rules and fee schedule require.',
-        'Class action waiver. To the fullest extent the law allows, you and Hamptons Coastal may bring Disputes only in an individual capacity, and not as a plaintiff or class member in any class, collective, consolidated or representative action. The arbitrator may not combine more than one person\'s claims and may not preside over any class or representative proceeding. If this waiver is found to be unenforceable for a particular claim, that claim (and only that claim) will be heard in court, and the rest of this section still applies.',
-        'Jury trial waiver. If a Dispute ends up in court for any reason, you and Hamptons Coastal each waive the right to a trial by jury, to the fullest extent the law allows.',
+        `Class action waiver. To the fullest extent the law allows, you and ${LEGAL_ENTITY} may bring Disputes only in an individual capacity, and not as a plaintiff or class member in any class, collective, consolidated or representative action. The arbitrator may not combine more than one person\'s claims and may not preside over any class or representative proceeding. If this waiver is found to be unenforceable for a particular claim, that claim (and only that claim) will be heard in court, and the rest of this section still applies.`,
+        `Jury trial waiver. If a Dispute ends up in court for any reason, you and ${LEGAL_ENTITY} each waive the right to a trial by jury, to the fullest extent the law allows.`,
         'Exceptions. Either of us may bring an individual claim in small claims court if it qualifies. Either of us may go to court to stop the misuse or infringement of intellectual property, or the misuse of the Services.',
         `30-day opt-out. You can opt out of arbitration. To do so, email ${LEGAL_EMAIL} within 30 days after you first accept these Terms. Use the subject line "Arbitration opt-out," and include your name and the email address or device you use with the Services. If you opt out, the rest of these Terms still apply, and Disputes will go to the courts described in section 15.`,
       ],
@@ -164,13 +164,13 @@ export const TERMS: LegalDoc = {
     {
       title: '18. Apple',
       paras: [
-        'If you use the iPhone app, Apple\'s standard Licensed Application End User License Agreement also applies. Apple is not responsible for the app or for any claim about it. These Terms are between you and Hamptons Coastal, not Apple.',
+        `If you use the iPhone app, Apple\'s standard Licensed Application End User License Agreement also applies. Apple is not responsible for the app or for any claim about it. These Terms are between you and ${LEGAL_ENTITY}, not Apple.`,
       ],
     },
     {
       title: '19. General terms',
       paras: [
-        'These Terms and the Privacy Policy are the entire agreement between you and Hamptons Coastal about the Services and replace any earlier understanding. If a part of these Terms cannot be enforced, that part will be limited to the least extent needed, and the rest stays in effect. If we do not enforce a part of these Terms, that is not a waiver of it, and a waiver is only valid if we give it in writing. You may not assign or transfer these Terms or your account to anyone else without our written consent, and an attempt to do so is void. We may assign these Terms, in whole or in part, including to a company that buys or takes over the Services.',
+        `These Terms and the Privacy Policy are the entire agreement between you and ${LEGAL_ENTITY} about the Services and replace any earlier understanding. If a part of these Terms cannot be enforced, that part will be limited to the least extent needed, and the rest stays in effect. If we do not enforce a part of these Terms, that is not a waiver of it, and a waiver is only valid if we give it in writing. You may not assign or transfer these Terms or your account to anyone else without our written consent, and an attempt to do so is void. We may assign these Terms, in whole or in part, including to a company that buys or takes over the Services.`,
       ],
     },
     {
