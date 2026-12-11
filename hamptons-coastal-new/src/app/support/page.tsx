@@ -11,23 +11,23 @@ export const metadata: Metadata = {
 const supportFaqs = [
             {
               q: 'What is Hamptons Coastal?',
-              a: 'Hamptons Coastal is a luxury real estate intelligence platform covering the Hamptons. We provide editorial news coverage, market reports, AI-powered property valuations, and interactive parcel maps.',
+              a: 'Hamptons Coastal is a free real estate information app and publication for the Hamptons. It has editorial news coverage, market reports, AI Comps value estimates and interactive parcel maps.',
             },
             {
-              q: 'Is the app free to download?',
-              a: 'Yes. The app is free to download and includes basic features like browsing listings and reading headlines. Premium features including full article access, market reports, AI comps, and parcel maps require a subscription.',
+              q: 'Is the app free?',
+              a: 'Yes. The app is free to download and free to use. You can browse reports and parcels without an account. After a few comps and parcel taps the app asks for a free account, which also lets you save items and set street alerts.',
             },
             {
-              q: 'What subscription plans are available?',
-              a: 'We offer Premium Reader ($19.99/month) for full content access, and agent tiers (Basic, Pro, and Elite) with additional features like featured listings and article credits. All paid plans include a free trial.',
+              q: 'How accurate are the value estimates?',
+              a: 'They are estimates from public sales records and our own model. They are not appraisals, and they should not be used for a sale, purchase, loan or tax decision. If an estimate looks wrong, tap Seem off? on the estimate card and tell us. For a value you can rely on, ask a licensed appraiser or broker.',
             },
             {
-              q: 'How do I cancel my subscription?',
-              a: 'Subscriptions are managed through your Apple ID. Go to Settings > your name > Subscriptions on your iPhone to manage or cancel your Hamptons Coastal subscription.',
+              q: 'How do I delete my account?',
+              a: 'Open the More tab in the app and tap Delete account. It removes your account, sign-in sessions, agent profile, street alerts and notification link. You can also email info@hamptonscoastal.com.',
             },
             {
-              q: 'How do I submit a listing?',
-              a: 'Featured listings are available to Pro and Elite agent subscribers. Once subscribed, you can submit listings directly through the app. Contact us for more details.',
+              q: 'I am an agent. How do I share listings?',
+              a: 'Go to More, then Agent login, and sign up with your name, brokerage and work email. Once you are in, you can build shareable pages with your name and brokerage on the card.',
             },
             {
               q: 'I found an error in an article. How do I report it?',
@@ -35,7 +35,7 @@ const supportFaqs = [
             },
             {
               q: 'Where does your data come from?',
-              a: 'Our editorial content is researched using public records, brokerage reports, and verified industry sources. Market data and property intelligence features use a combination of public records and proprietary analysis.',
+              a: 'Our editorial content is researched using public records, brokerage reports, and verified industry sources. Market data and estimates use public records and our own analysis. Read our Terms of Use and Privacy Policy for details.',
             },
 ]
 

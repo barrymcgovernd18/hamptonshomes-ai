@@ -1,0 +1,270 @@
+// One shared set of Terms of Use and Privacy Policy text for the iPhone app, the web app and hamptonscoastal.com.
+// The app screens (app/terms.tsx, app/privacy.tsx) and the website pages render from this file. Keep the copies in sync:
+// the website keeps a byte-identical copy at src/lib/legal-content.ts. This is plain business text, not legal advice, and
+// it should get a one-time review by a New York attorney.
+
+export interface LegalSection {
+  title: string;
+  /** Paragraphs, shown in order */
+  paras?: string[];
+  /** Bullet list shown after the paragraphs */
+  bullets?: string[];
+  /** A closing paragraph shown after the bullets */
+  after?: string;
+}
+
+export interface LegalDoc {
+  title: string;
+  updated: string;
+  intro: string;
+  sections: LegalSection[];
+}
+
+export const LEGAL_UPDATED = 'December 11, 2026';
+export const LEGAL_EMAIL = 'info@hamptonscoastal.com';
+
+export const TERMS: LegalDoc = {
+  title: 'Terms of Use',
+  updated: LEGAL_UPDATED,
+  intro:
+    'These Terms of Use apply to the Hamptons Coastal iPhone app, the Hamptons Coastal web app and hamptonscoastal.com (together, the "Services"), which are run by Hamptons Coastal LLC ("Hamptons Coastal," "we," "us"). By using the Services you agree to these Terms and to our Privacy Policy. If you do not agree, please do not use the Services.',
+  sections: [
+    {
+      title: '1. What Hamptons Coastal is',
+      paras: [
+        'Hamptons Coastal is a media and technology service about Hamptons real estate. It offers news and market reporting, listings shown with credit to the listing brokerage, recorded sales, parcel and property records, street alerts, saved homes, and AI Comps, our estimate tool.',
+        'The Services are free to use. If we ever charge for a feature, we will show the price before you pay and update these Terms.',
+      ],
+    },
+    {
+      title: '2. We are not a brokerage and do not give advice',
+      paras: [
+        'Hamptons Coastal is not a real estate brokerage and does not act as an agent, broker or representative of any buyer, seller, landlord or tenant. We do not negotiate or take part in any transaction.',
+        'Everything in the Services is for general information. It is not legal, tax, financial, investment, appraisal or real estate advice. Talk to a licensed professional before you make a decision about a property.',
+      ],
+    },
+    {
+      title: '3. AI Comps and property estimates',
+      paras: [
+        'AI Comps and the other values shown in the Services, including Land value, As it stands and Built new, are estimates only. A computer model produces them from public records, recorded sales, listing data and the assumptions we describe on screen. AI Comps is in beta and will change over time.',
+        'An estimate is not an appraisal. It is not prepared by a licensed or certified appraiser and does not follow the Uniform Standards of Professional Appraisal Practice. It is not a broker price opinion, a comparative market analysis, an offer, or a statement of what a property will sell or rent for.',
+        'An estimate does not know the condition, finishes, layout, renovations, defects, title matters, easements, zoning approvals, flood or environmental status, or the terms of a particular sale. It can be wrong, incomplete or out of date. A range is a guide, not a promise that a sale will land inside it.',
+      ],
+      bullets: [
+        'Do not use an estimate for a loan, mortgage, refinance, insurance, tax appeal, estate, legal, court or any other formal purpose.',
+        'Do not rely on an estimate to buy, sell, price, list, offer on, finance or insure a property. If you do, you do so at your own risk.',
+        'For a value you can rely on, hire a licensed appraiser, or ask a licensed real estate broker for a price opinion.',
+      ],
+      after:
+        'We make no promise that any estimate, listing, record or other data is accurate, complete or current, and we are not responsible for decisions made using it.',
+    },
+    {
+      title: '4. Listings, records and credits',
+      paras: [
+        'Listings come from the listing brokerages and are credited to them. Parcel, ownership, assessment and sales information comes from public records. Photos and articles carry credit to their source where one applies. We do not check this information ourselves and it can change or be wrong. Please confirm anything that matters with the listing brokerage or the public record.',
+        'Hamptons Coastal supports fair housing. All listings are subject to the Federal Fair Housing Act and equivalent New York law.',
+      ],
+    },
+    {
+      title: '5. Accounts',
+      paras: [
+        'You can browse the Services without an account. A free account uses your email and a 6 digit code, or Sign in with Apple. Give us accurate information, keep your sign-in secure, and tell us if you think someone else has used it. You are responsible for activity on your account.',
+        'You can delete your account at any time in the app under More, Delete account.',
+      ],
+    },
+    {
+      title: '6. Agent accounts and shared pages',
+      paras: [
+        'Agent login is for licensed real estate agents. When you sign up you give your name, brokerage, work email and a verification code, and you confirm that you hold a valid license and are allowed to share listings under your brokerage. We may review, pause or end an agent account at any time.',
+        'When you share a listing, cart or page from the app, the page can show your name, brokerage, photo and contact details as the presenting agent. You are responsible for what you share and for following the license, advertising, fair housing and privacy laws that apply to you. Hamptons Coastal is not a party to your dealings with a client.',
+      ],
+    },
+    {
+      title: '7. Requests and inquiries',
+      paras: [
+        'If you send a valuation request, a listing inquiry, a request for a local specialist or a similar form, you ask us to pass it on. We may share your name, contact details, property address and message with the agent or brokerage presenting the page you used, or with a local broker we work with, and they may contact you by email, phone or text. We do not choose a professional for you and we do not promise a reply. Any relationship you form with them is between you and them.',
+      ],
+    },
+    {
+      title: '8. Email, alerts and notifications',
+      paras: [
+        'Street alerts, the Daily Brief, market updates and push notifications are optional. You can unsubscribe from any email with the link in it, and you can turn off push in your phone settings or in the app.',
+      ],
+    },
+    {
+      title: '9. Using the Services',
+      paras: ['You agree not to:'],
+      bullets: [
+        'use the Services for anything unlawful, or to harass, mislead or harm others',
+        'scrape, copy, harvest or resell data from the Services, or build a competing database from it, without our written permission',
+        'try to break, probe or bypass the Services, or put a heavy load on them',
+        'use the Services to contact people for marketing in a way the law does not allow',
+        'pretend to be another person, or claim a license or brokerage you do not have',
+      ],
+    },
+    {
+      title: '10. Our content and your feedback',
+      paras: [
+        'The Services, including our text, estimates, design, software and data compilations, belong to Hamptons Coastal or its licensors and are protected by law. Third-party content belongs to its owners. You may use the Services for your own personal, non-commercial use. We do not give you any other right.',
+        'If you send us feedback, such as a note on an estimate, you allow us to use it to run and improve the Services without payment or credit to you.',
+      ],
+    },
+    {
+      title: '11. Disclaimer',
+      paras: [
+        'The Services are provided "as is" and "as available." To the fullest extent the law allows, we disclaim all warranties, express or implied, including warranties of accuracy, merchantability, fitness for a particular purpose and non-infringement. We do not promise that the Services will be uninterrupted, secure or error free.',
+      ],
+    },
+    {
+      title: '12. Limit of liability',
+      paras: [
+        'To the fullest extent the law allows, Hamptons Coastal, its owners, officers, employees and licensors will not be liable for any indirect, incidental, special, consequential, exemplary or punitive damages, or for lost profits, lost savings, lost opportunity or loss of data, arising from or related to the Services, including any estimate, listing, record or decision made using them.',
+        'Our total liability for any claim related to the Services will not be more than one hundred US dollars ($100). Some places do not allow these limits, so they may not apply to you in full.',
+      ],
+    },
+    {
+      title: '13. Your responsibility',
+      paras: [
+        'You agree to defend and hold harmless Hamptons Coastal and its owners, officers and employees from claims, losses and costs that come from your misuse of the Services, your content, or your breach of these Terms.',
+      ],
+    },
+    {
+      title: '14. Ending use',
+      paras: [
+        'You can stop using the Services at any time. We may suspend or end access if you break these Terms or if we need to protect the Services or other people. Sections that by their nature should continue, including 3, 10 to 13 and 15, continue after that.',
+      ],
+    },
+    {
+      title: '15. Governing law and disputes',
+      paras: [
+        'These Terms are governed by the laws of the State of New York, without regard to its conflict of law rules. Any dispute will be brought in the state or federal courts located in New York, and you agree to their jurisdiction.',
+      ],
+    },
+    {
+      title: '16. Apple',
+      paras: [
+        'If you use the iPhone app, Apple\'s standard Licensed Application End User License Agreement also applies. Apple is not responsible for the app or for any claim about it. These Terms are between you and Hamptons Coastal.',
+      ],
+    },
+    {
+      title: '17. Changes',
+      paras: [
+        'We may update these Terms. When we do, we will change the date at the top. If you keep using the Services after an update, you accept the new Terms.',
+      ],
+    },
+    {
+      title: '18. Contact',
+      paras: [`Questions about these Terms: ${LEGAL_EMAIL}`],
+    },
+  ],
+};
+
+export const PRIVACY: LegalDoc = {
+  title: 'Privacy Policy',
+  updated: LEGAL_UPDATED,
+  intro:
+    'This Privacy Policy explains what Hamptons Coastal LLC ("Hamptons Coastal," "we," "us") collects when you use the Hamptons Coastal iPhone app, the web app and hamptonscoastal.com, how we use it, and the choices you have. We do not sell your personal information.',
+  sections: [
+    {
+      title: '1. What we collect from you',
+      bullets: [
+        'Account: your email address, or the details you share through Sign in with Apple (a private relay address is fine). If you opt in to market updates, we record that choice.',
+        'Requests and forms: your name, email or phone, property address and message when you send a valuation request, a listing inquiry, a request for a local specialist, a street alert or a Daily Brief signup.',
+        'Agent accounts: your name, brokerage, work email, phone (optional) and a headshot (optional), plus the 6 digit code you use to verify.',
+        'Estimate feedback: the choice you make on "Seem off?", any value or note you add, and a name or contact if you give one, stored with the estimate you saw.',
+        'Support: anything you send us by email.',
+      ],
+    },
+    {
+      title: '2. What we collect automatically',
+      bullets: [
+        'Use of the app: screens viewed and features used, tied to a random identifier made on your device. It does not contain your name or email. We do not use your advertising identifier and we do not track you across other companies\' apps or sites.',
+        'Diagnostics: crash and error reports with your device model, operating system, and app version.',
+        'Push notifications: if you turn them on, your device\'s push token, so we can send the alerts you chose.',
+        'Technical data: your IP address and request details, which our hosting and database providers process to deliver the Services and keep them secure.',
+      ],
+      after:
+        'We do not collect your precise location. If you tap the locate button on the Parcels map, your phone uses your location on the device to center the map, and we do not receive it. The camera and photo library are used only if you add an agent headshot.',
+    },
+    {
+      title: '3. Where else information comes from',
+      paras: [
+        'Property and market data come from public records, such as county assessment and recorded sale records, and from listing brokerages. These records can include the names of owners of record. We show them as the public record presents them.',
+      ],
+    },
+    {
+      title: '4. How we use information',
+      bullets: [
+        'to run the Services, show you listings, records and estimates, and keep your account and saved items',
+        'to pass on your requests to the agent or brokerage presenting the page, or to a local broker we work with',
+        'to send the alerts, emails and notifications you ask for, and service messages',
+        'to understand how the Services are used, fix problems, and improve estimates and features',
+        'to keep the Services secure, prevent misuse, and meet legal duties',
+      ],
+    },
+    {
+      title: '5. Who we share it with',
+      paras: ['We share personal information only as needed:'],
+      bullets: [
+        'Agents and brokerages: when you send a request, we share what you put in it with the agent or brokerage presenting the page you used, or a local broker we work with, so they can reply. When an agent shares a page, the recipient sees the agent\'s name, brokerage, photo and contact details.',
+        'Service providers who work for us: Supabase (database, sign-in and storage), Resend (email delivery), Vercel (website hosting), Apple (Sign in with Apple, push notifications, App Store), RevenueCat (app purchase infrastructure; it receives an anonymous app identifier), and ElevenLabs (read-aloud; see below). They may use the information only to provide their service to us.',
+        'Legal and safety: when the law requires it, to protect rights and safety, or in a sale or merger of the business.',
+      ],
+      after:
+        'Read-aloud: if you tap Listen on an article and agree, the article text, which has no personal information, is sent to ElevenLabs to produce audio. We do not sell personal information and we do not share it for cross-context behavioral advertising.',
+    },
+    {
+      title: '6. How long we keep it',
+      paras: [
+        'We keep information as long as your account is active or as needed for the purposes above, and then delete or anonymize it unless the law requires us to keep it. Requests you send to an agent may also be kept by that agent under their own policies.',
+      ],
+    },
+    {
+      title: '7. Your choices',
+      bullets: [
+        'Delete your account in the app: More, Delete account. This removes your account, sign-in sessions, agent profile, street alerts and notification link. Requests you sent stay in our records without a link to your account.',
+        'Unsubscribe from any email with the link in it, or turn off a street alert in the app.',
+        'Turn off push notifications in your phone settings or in the app.',
+        'Ask us to access, correct or delete your information by emailing ' + LEGAL_EMAIL + '. We will answer within 45 days.',
+      ],
+    },
+    {
+      title: '8. California residents',
+      paras: [
+        'If you live in California you have the right to know what personal information we collect, use and disclose, to ask us to delete or correct it, and not to be treated worse for using these rights. In the last 12 months we collected the categories listed in sections 1 and 2 (identifiers, contact details, internet or app activity, and content you submitted) for the purposes in section 4, and disclosed them to the recipients in section 5. We do not sell or share personal information for advertising. To use your rights, email ' + LEGAL_EMAIL + ', or have an authorized agent do so for you. We may ask you to confirm it is you.',
+      ],
+    },
+    {
+      title: '9. New York and other states',
+      paras: [
+        'We use reasonable administrative, technical and physical safeguards to protect personal information, in line with the New York SHIELD Act, and we will notify you and the authorities of a breach as the law requires. If your state gives you privacy rights, you can use them by emailing ' + LEGAL_EMAIL + '.',
+      ],
+    },
+    {
+      title: '10. Security',
+      paras: [
+        'We protect information with access controls and encryption in transit. No system is perfectly secure, so we cannot promise absolute security.',
+      ],
+    },
+    {
+      title: '11. Children',
+      paras: [
+        'The Services are not for anyone under 18. We do not knowingly collect information from children. If you think a child has given us information, email us and we will delete it.',
+      ],
+    },
+    {
+      title: '12. Where we operate',
+      paras: ['The Services are run from the United States, and your information is processed and stored in the United States.'],
+    },
+    {
+      title: '13. Changes',
+      paras: [
+        'We may update this policy. When we do, we will change the date at the top, and for a material change we will also tell you in the app or by email.',
+      ],
+    },
+    {
+      title: '14. Contact',
+      paras: [`Hamptons Coastal LLC, ${LEGAL_EMAIL}`],
+    },
+  ],
+};

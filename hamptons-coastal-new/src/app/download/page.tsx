@@ -48,7 +48,7 @@ export default function DownloadPage() {
             },
             {
               title: 'Agent Tools',
-              desc: 'Pro and Elite tiers give agents featured listing placements, article credits, and priority support.',
+              desc: 'Agents can sign in to share listings and market pages with their name and brokerage on the card.',
             },
           ].map((feature, i) => (
             <div key={i} className="bg-panel border border-rule p-6">
@@ -58,50 +58,13 @@ export default function DownloadPage() {
           ))}
         </div>
 
-        {/* Pricing */}
+        {/* Price */}
         <div className="mt-24">
-          <h2 className="font-serif text-3xl text-snow mb-4">Simple pricing</h2>
-          <p className="text-snow/60 mb-12">Free to browse. Subscribe for the full experience.</p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            <div className="bg-panel border border-rule p-8 text-left">
-              <h3 className="text-snow/70 text-base italic mb-2">Free</h3>
-              <p className="text-snow font-serif text-3xl mb-4">$0</p>
-              <ul className="space-y-3 text-snow/60 text-sm">
-                <li>Browse listings</li>
-                <li>Read headlines</li>
-                <li>Basic market overview</li>
-              </ul>
-            </div>
-
-            <div className="bg-panel border border-snow p-8 text-left relative">
-              <div className="absolute -top-3 left-8 bg-snow text-night text-xs px-3 py-1">
-                Popular
-              </div>
-              <h3 className="text-snow text-base italic mb-2">Premium</h3>
-              <p className="text-snow font-serif text-3xl mb-1">$19.99</p>
-              <p className="text-snow/60 text-xs mb-4">per month</p>
-              <ul className="space-y-3 text-snow/70 text-sm">
-                <li>Full article access</li>
-                <li>Market reports</li>
-                <li>AI property valuations</li>
-                <li>Parcel maps</li>
-                <li>7-day free trial</li>
-              </ul>
-            </div>
-
-            <div className="bg-panel border border-rule p-8 text-left">
-              <h3 className="text-snow/70 text-base italic mb-2">Agent Tiers</h3>
-              <p className="text-snow font-serif text-3xl mb-1">$19.99+</p>
-              <p className="text-snow/60 text-xs mb-4">per month</p>
-              <ul className="space-y-3 text-snow/60 text-sm">
-                <li>Everything in Premium</li>
-                <li>Featured listings</li>
-                <li>Article credits</li>
-                <li>Priority support</li>
-              </ul>
-            </div>
-          </div>
+          <h2 className="font-serif text-3xl text-snow mb-4">Free</h2>
+          <p className="text-snow/60 max-w-xl mx-auto leading-relaxed">
+            The app is free to download and free to use. Browse reports and parcels without an account,
+            or make a free account to save items and set street alerts.
+          </p>
         </div>
       </div>
     </div>
