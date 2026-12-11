@@ -22,12 +22,15 @@ export interface LegalDoc {
 
 export const LEGAL_UPDATED = 'December 11, 2026';
 export const LEGAL_EMAIL = 'info@hamptonscoastal.com';
+// SINGLE EDIT POINT: the legal operator name used throughout the Terms and the Privacy Policy.
+// To be confirmed with the owner (which LLC owns Hamptons Coastal). Change it here, then copy this file to the website.
+export const LEGAL_ENTITY = 'Hamptons Coastal LLC';
 
 export const TERMS: LegalDoc = {
   title: 'Terms of Use',
   updated: LEGAL_UPDATED,
   intro:
-    'These Terms of Use apply to the Hamptons Coastal iPhone app, the Hamptons Coastal web app and hamptonscoastal.com (together, the "Services"), which are run by Hamptons Coastal LLC ("Hamptons Coastal," "we," "us"). By using the Services you agree to these Terms and to our Privacy Policy. If you do not agree, please do not use the Services.',
+    `These Terms of Use apply to the Hamptons Coastal iPhone app, the Hamptons Coastal web app and hamptonscoastal.com (together, the "Services"), which are run by ${LEGAL_ENTITY} ("Hamptons Coastal," "we," "us"). By using the Services you agree to these Terms and to our Privacy Policy. If you do not agree, please do not use the Services. Please read section 16: it has a binding arbitration clause and a class action waiver.`,
   sections: [
     {
       title: '1. What Hamptons Coastal is',
@@ -131,29 +134,53 @@ export const TERMS: LegalDoc = {
     {
       title: '14. Ending use',
       paras: [
-        'You can stop using the Services at any time. We may suspend or end access if you break these Terms or if we need to protect the Services or other people. Sections that by their nature should continue, including 3, 10 to 13 and 15, continue after that.',
+        'You can stop using the Services at any time. We may suspend or end access if you break these Terms or if we need to protect the Services or other people. Sections that by their nature should continue, including 3, 10 to 13, 15 to 17 and 19, continue after that.',
       ],
     },
     {
-      title: '15. Governing law and disputes',
+      title: '15. Governing law',
       paras: [
-        'These Terms are governed by the laws of the State of New York, without regard to its conflict of law rules. Any dispute will be brought in the state or federal courts located in New York, and you agree to their jurisdiction.',
+        'These Terms, and any dispute about them or the Services, are governed by the laws of the State of New York and by the Federal Arbitration Act, without regard to conflict of law rules. For any claim that is not sent to arbitration under section 16, you agree to the exclusive jurisdiction of the state and federal courts located in New York, and you waive any objection to that venue.',
       ],
     },
     {
-      title: '16. Apple',
+      title: '16. Arbitration, class action waiver and jury waiver',
       paras: [
-        'If you use the iPhone app, Apple\'s standard Licensed Application End User License Agreement also applies. Apple is not responsible for the app or for any claim about it. These Terms are between you and Hamptons Coastal.',
+        'Please read this section carefully. It affects your legal rights.',
+        'You and Hamptons Coastal agree to resolve any dispute, claim or controversy that arises out of or relates to these Terms or the Services (a "Dispute") by final and binding individual arbitration, and not in court, except as set out below. This includes claims about estimates, listings, accounts, privacy and these Terms, and it includes the question of whether a Dispute can be arbitrated.',
+        'The arbitration will be run by the American Arbitration Association (AAA) under its Consumer Arbitration Rules in effect when the claim is filed. You can find the rules and how to file at adr.org. The seat of the arbitration is Suffolk County, New York. Hearings, if there are any, may be held by phone or video, or in Suffolk County. The arbitrator will apply New York law and the Federal Arbitration Act, and may award the same individual relief a court could. Any court with jurisdiction may enter judgment on the award. AAA fees are paid as its Consumer Arbitration Rules and fee schedule require.',
+        'Class action waiver. To the fullest extent the law allows, you and Hamptons Coastal may bring Disputes only in an individual capacity, and not as a plaintiff or class member in any class, collective, consolidated or representative action. The arbitrator may not combine more than one person\'s claims and may not preside over any class or representative proceeding. If this waiver is found to be unenforceable for a particular claim, that claim (and only that claim) will be heard in court, and the rest of this section still applies.',
+        'Jury trial waiver. If a Dispute ends up in court for any reason, you and Hamptons Coastal each waive the right to a trial by jury, to the fullest extent the law allows.',
+        'Exceptions. Either of us may bring an individual claim in small claims court if it qualifies. Either of us may go to court to stop the misuse or infringement of intellectual property, or the misuse of the Services.',
+        `30-day opt-out. You can opt out of arbitration. To do so, email ${LEGAL_EMAIL} within 30 days after you first accept these Terms. Use the subject line "Arbitration opt-out," and include your name and the email address or device you use with the Services. If you opt out, the rest of these Terms still apply, and Disputes will go to the courts described in section 15.`,
       ],
     },
     {
-      title: '17. Changes',
+      title: '17. Time limit for claims',
+      paras: [
+        'To the fullest extent the law allows, any Dispute must be started within one year after the claim arose. A claim that is not started within one year is permanently barred.',
+      ],
+    },
+    {
+      title: '18. Apple',
+      paras: [
+        'If you use the iPhone app, Apple\'s standard Licensed Application End User License Agreement also applies. Apple is not responsible for the app or for any claim about it. These Terms are between you and Hamptons Coastal, not Apple.',
+      ],
+    },
+    {
+      title: '19. General terms',
+      paras: [
+        'These Terms and the Privacy Policy are the entire agreement between you and Hamptons Coastal about the Services and replace any earlier understanding. If a part of these Terms cannot be enforced, that part will be limited to the least extent needed, and the rest stays in effect. If we do not enforce a part of these Terms, that is not a waiver of it, and a waiver is only valid if we give it in writing. You may not assign or transfer these Terms or your account to anyone else without our written consent, and an attempt to do so is void. We may assign these Terms, in whole or in part, including to a company that buys or takes over the Services.',
+      ],
+    },
+    {
+      title: '20. Changes',
       paras: [
         'We may update these Terms. When we do, we will change the date at the top. If you keep using the Services after an update, you accept the new Terms.',
       ],
     },
     {
-      title: '18. Contact',
+      title: '21. Contact',
       paras: [`Questions about these Terms: ${LEGAL_EMAIL}`],
     },
   ],
@@ -163,7 +190,7 @@ export const PRIVACY: LegalDoc = {
   title: 'Privacy Policy',
   updated: LEGAL_UPDATED,
   intro:
-    'This Privacy Policy explains what Hamptons Coastal LLC ("Hamptons Coastal," "we," "us") collects when you use the Hamptons Coastal iPhone app, the web app and hamptonscoastal.com, how we use it, and the choices you have. We do not sell your personal information.',
+    `This Privacy Policy explains what ${LEGAL_ENTITY} ("Hamptons Coastal," "we," "us") collects when you use the Hamptons Coastal iPhone app, the web app and hamptonscoastal.com, how we use it, and the choices you have. We do not sell your personal information.`,
   sections: [
     {
       title: '1. What we collect from you',
@@ -264,7 +291,7 @@ export const PRIVACY: LegalDoc = {
     },
     {
       title: '14. Contact',
-      paras: [`Hamptons Coastal LLC, ${LEGAL_EMAIL}`],
+      paras: [`${LEGAL_ENTITY}, ${LEGAL_EMAIL}`],
     },
   ],
 };
