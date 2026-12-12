@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     title: 'Hamptons Coastal',
     description: 'Download the Hamptons Coastal app for iPhone. Listings, the Daily Brief, market news, reports, comps and parcels.',
     images: [{
-      url: 'https://hamptonscoastal.com/og-hc-logo.png',
-      width: 1200,
-      height: 630,
+      url: 'https://hamptonscoastal.com/og-hc-logo-v2.png',
+      width: 2400,
+      height: 1260,
       alt: 'Hamptons Coastal',
     }],
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     site: '@hamptonscoastal',
     title: 'Hamptons Coastal',
     description: 'Download the Hamptons Coastal app for iPhone. Listings, the Daily Brief, market news, reports, comps and parcels.',
-    images: ['https://hamptonscoastal.com/og-hc-logo.png'],
+    images: ['https://hamptonscoastal.com/og-hc-logo-v2.png'],
   },
 }
 
