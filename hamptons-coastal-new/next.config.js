@@ -9,6 +9,13 @@ const WEB_APP_ROUTES = [
   '/metadata.json',
   '/favicon.ico',
   '/saved',
+  // The Morning Brief: past editions and one edition by date
+  '/morning-brief',
+  '/morning-brief/:path*',
+  // App screens linked from More, the cart and recorded sales
+  '/agent-login',
+  '/owner-analytics',
+  '/sold/:path*',
   '/insights',
   '/insights/:path*',
   '/comps',
