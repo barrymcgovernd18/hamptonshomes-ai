@@ -465,6 +465,11 @@ export function listingKey(address: string): string {
     .trim();
 }
 
+/** True when the official Hedgerow list confirms this address: the same test the listing page uses to allow indexing. */
+export function isConfirmedListing(address: string): boolean {
+  return listingKey(address) in HEDGEROW_CURRENT;
+}
+
 function toListing(record: SupabaseListingRecord): Listing {
   const current = HEDGEROW_CURRENT[listingKey(record.address)];
   let imageUrls: string[] = [];

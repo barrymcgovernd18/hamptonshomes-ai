@@ -5,7 +5,7 @@
 export const SITE = 'https://hamptonscoastal.com'
 export const WEB_APP_ORIGIN = 'https://hc-webapp-preview.vercel.app'
 export const APP_ID = '6759401604'
-export const BRAND_IMAGE = `${SITE}/og-share.png`
+export const BRAND_IMAGE = `${SITE}/og-hc-logo-v2.png`
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 export const escText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -69,8 +69,8 @@ export function injectHead(html: string, canonical: string, h: Head): string {
     `<meta property="og:description" content="${esc(h.description)}" />`,
     `<meta property="og:image" content="${esc(h.image)}" />`,
     h.imageAlt ? `<meta property="og:image:alt" content="${esc(h.imageAlt)}" />` : '',
-    brand ? `<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />` : '',
-    `<meta name="twitter:card" content="${brand ? 'summary' : 'summary_large_image'}" />`,
+    brand ? `<meta property="og:image:width" content="2400" /><meta property="og:image:height" content="1260" />` : '',
+    `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(h.title)}" />`,
     `<meta name="twitter:description" content="${esc(h.description)}" />`,
     `<meta name="twitter:image" content="${esc(h.image)}" />`,

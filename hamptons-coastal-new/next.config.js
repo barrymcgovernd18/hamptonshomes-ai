@@ -1,7 +1,7 @@
 const WEB_APP_ENABLED = true
 const WEB_APP_ORIGIN = 'https://hc-webapp-preview.vercel.app'
 // App screens and the app's static files. Admin screens are not exposed on the web.
-// /listing/<id>, /listings/<id>, /article/<id> and /articles/<slug> are route handlers in this project: they serve the
+// /morning-brief, /morning-brief/<date>, /listing/<id>, /listings/<id>, /article/<id> and /articles/<slug> are route handlers in this project: they serve the
 // web app with that item's own link preview tags (src/lib/webShell.ts).
 const WEB_APP_ROUTES = [
   '/_expo/:path*',
@@ -9,9 +9,6 @@ const WEB_APP_ROUTES = [
   '/metadata.json',
   '/favicon.ico',
   '/saved',
-  // The Morning Brief: past editions and one edition by date
-  '/morning-brief',
-  '/morning-brief/:path*',
   // App screens linked from More, the cart and recorded sales
   '/agent-login',
   '/owner-analytics',

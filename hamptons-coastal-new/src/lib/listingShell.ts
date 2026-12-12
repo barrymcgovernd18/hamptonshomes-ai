@@ -1,5 +1,6 @@
 import { fetchListingById, formatPrice, type Listing } from '@/lib/api'
 import { supabase } from '@/lib/supabase'
+import { briefListingResponse, fetchBriefRow } from '@/lib/briefShell'
 import { APP_ID, BRAND_IMAGE, HTML_HEADERS, SITE, esc, escText, fallbackRedirect, fetchWebAppHtml, injectHead, realPhoto } from '@/lib/webShell'
 
 function photosOf(listing: Listing): string[] {
@@ -48,7 +49,10 @@ export async function listingResponse(id: string, strict: boolean, agentRef: str
   const canonical = `${SITE}/listings/${id}`
 
   if (!found) {
-    // The app shows its own screen. A Daily Brief item has an id this table does not know, so /listing/<id> stays 200.
+    // A Daily Brief home: its id is a Brief row's listing id or row id, read through the public brief_listing_page function.
+    const brief = await fetchBriefRow(id)
+    if (brief) return briefListingResponse(html, id, brief, strict)
+    // Not a listing and not a Brief home: the app shows its own not-found screen. /listing/<id> stays 200 for old shared links.
     const body = injectHead(html, canonical, {
       title: 'Hamptons Coastal',
       description: 'Hamptons real estate: listings, the Daily Brief, market news, reports, comps and parcels.',

@@ -6,6 +6,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
+        // Private or per-person screens: shared agent carts, article previews, API routes
+        disallow: ['/api/', '/cart/', '/preview/'],
       },
       {
         userAgent: 'GPTBot',
