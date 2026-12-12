@@ -5,7 +5,28 @@ import AppStoreQrBlock from '@/components/app-promo/AppStoreQrBlock'
 export const metadata: Metadata = {
   alternates: { canonical: '/download' },
   title: 'Download the App',
-  description: 'Download the Hamptons Coastal app for iOS. Market intelligence, anywhere.',
+  description: 'Download the Hamptons Coastal app for iPhone. Listings, the Daily Brief, market news, reports, comps and parcels.',
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://hamptonscoastal.com/download',
+    siteName: 'Hamptons Coastal',
+    title: 'Hamptons Coastal',
+    description: 'Download the Hamptons Coastal app for iPhone. Listings, the Daily Brief, market news, reports, comps and parcels.',
+    images: [{
+      url: 'https://hamptonscoastal.com/og-hc-logo.png',
+      width: 1200,
+      height: 630,
+      alt: 'Hamptons Coastal',
+    }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@hamptonscoastal',
+    title: 'Hamptons Coastal',
+    description: 'Download the Hamptons Coastal app for iPhone. Listings, the Daily Brief, market news, reports, comps and parcels.',
+    images: ['https://hamptonscoastal.com/og-hc-logo.png'],
+  },
 }
 
 export default function DownloadPage() {
