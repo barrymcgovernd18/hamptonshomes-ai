@@ -1,6 +1,6 @@
 import { fetchArticleBySlug } from '@/lib/api'
 import { displayPhoto } from '@/lib/photos'
-import { isVisibleLocation } from '@/lib/supabase'
+import { isVisibleLocation, slugify } from '@/lib/supabase'
 import { articleAuthorNode, publicArticleAuthor } from '@/lib/schema'
 import { BRAND_IMAGE, HTML_HEADERS, SITE, escText, fallbackRedirect, fetchWebAppHtml, injectHead, realPhoto } from '@/lib/webShell'
 
@@ -26,7 +26,8 @@ export async function articleResponse(slug: string, id: string | undefined, stri
     return new Response(body, { status: strict ? 404 : 200, headers: HTML_HEADERS })
   }
 
-  const canonical = `${SITE}/articles/${article.slug}`
+  // Same address the sitemap lists: title slug plus ?id=
+  const canonical = `${SITE}/articles/${slugify(article.title)}?id=${article.id}`
   const author = publicArticleAuthor(article.author)
   // The real hero photo only: never a stock image, never EELI. No photo means the Hamptons Coastal share image.
   const photo = realPhoto(displayPhoto(article.imageUrl))

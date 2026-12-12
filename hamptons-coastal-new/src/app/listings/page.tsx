@@ -7,6 +7,7 @@ import PageHeader from '@/components/PageHeader'
 export const revalidate = 300
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/listings' },
   title: 'Listings',
   description: `Properties listed by ${LISTING_BROKERAGE_NAME}.`,
 }

@@ -3,6 +3,7 @@ import LegalDocPage from '@/components/LegalDocPage'
 import { PRIVACY } from '@/lib/legal-content'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy' },
   title: 'Privacy Policy',
   description: 'Privacy Policy for Hamptons Coastal.',
 }

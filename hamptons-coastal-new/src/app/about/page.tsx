@@ -3,6 +3,7 @@ import PageHeader from '@/components/PageHeader'
 import { MARKETS } from '@/lib/supabase'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: 'About',
   description: 'About Hamptons Coastal, the luxury real estate intelligence platform.',
 }

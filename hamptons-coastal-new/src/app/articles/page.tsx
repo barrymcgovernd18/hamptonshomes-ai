@@ -7,6 +7,7 @@ import type { Metadata } from 'next'
 export const revalidate = 300
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/articles' },
   title: 'Articles',
   description: 'Luxury real estate news and analysis across the Hamptons.',
 }

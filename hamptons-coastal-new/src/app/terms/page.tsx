@@ -3,6 +3,7 @@ import LegalDocPage from '@/components/LegalDocPage'
 import { TERMS } from '@/lib/legal-content'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms' },
   title: 'Terms of Use',
   description: 'Terms of Use for Hamptons Coastal.',
 }

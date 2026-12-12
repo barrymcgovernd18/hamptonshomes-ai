@@ -4,6 +4,7 @@ import JsonLd from '@/components/JsonLd'
 import { faqPageJsonLd } from '@/lib/schema'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/support' },
   title: 'Support',
   description: 'Get help with Hamptons Coastal. Contact our team for support.',
 }

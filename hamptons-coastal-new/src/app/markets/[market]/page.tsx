@@ -24,6 +24,7 @@ export async function generateMetadata({
 
   return {
     title: `${market.name} Real Estate News`,
+    alternates: { canonical: `/markets/${params.market}` },
     description: `Luxury real estate news, market analysis, and notable transactions in ${market.name}.`,
   }
 }

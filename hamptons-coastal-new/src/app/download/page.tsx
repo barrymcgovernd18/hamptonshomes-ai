@@ -3,6 +3,7 @@ import PageHeader from '@/components/PageHeader'
 import AppStoreQrBlock from '@/components/app-promo/AppStoreQrBlock'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/download' },
   title: 'Download the App',
   description: 'Download the Hamptons Coastal app for iOS. Market intelligence, anywhere.',
 }
