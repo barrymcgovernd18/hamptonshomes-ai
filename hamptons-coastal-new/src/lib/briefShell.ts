@@ -1,5 +1,6 @@
 import { formatPrice } from '@/lib/api'
 import { supabase } from '@/lib/supabase'
+import { LOGO_URL, SITE_ORG_ID } from '@/lib/schema'
 import { APP_ID, BRAND_IMAGE, HTML_HEADERS, SITE, esc, escText, injectHead } from '@/lib/webShell'
 
 // Daily Brief listing pages (/listings/<id> and /listing/<id> where <id> is a Brief row's listing id or row id) and
@@ -172,12 +173,16 @@ export function morningBriefEditionResponse(html: string, date: string, e: Editi
     '@type': 'NewsArticle',
     headline: name,
     description,
-    ...(hero ? { image: hero } : {}),
+    image: [hero || BRAND_IMAGE],
     datePublished: e.publish_at ?? undefined,
     dateModified: e.publish_at ?? undefined,
     author: { '@type': 'Organization', name: 'Hamptons Coastal Editorial' },
-    publisher: { '@type': 'Organization', name: 'Hamptons Coastal', logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` } },
+    publisher: { '@type': 'Organization', '@id': SITE_ORG_ID, name: 'Hamptons Coastal', url: SITE, logo: { '@type': 'ImageObject', url: LOGO_URL } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    url: canonical,
+    inLanguage: 'en-US',
+    isAccessibleForFree: true,
+    articleSection: 'Morning Brief',
   }
   const paragraphs = cleanCopy(e.body_text || '').split(/\n+/).map((p) => p.trim()).filter(Boolean).slice(0, 60)
   const noscript = `<main><h1>${escText(name)}</h1>${paragraphs.map((p) => `<p>${escText(p)}</p>`).join('')}</main>`

@@ -77,7 +77,12 @@ const nextConfig = {
     const app = (source) => ({ source, destination: `${WEB_APP_ORIGIN}${source}` })
     return {
       beforeFiles: [
-        { source: '/', destination: `${WEB_APP_ORIGIN}/` },
+        // Home, Reports, AI Comps and Parcels are drawn by the web app. These go through a route here that writes a
+        // descriptive title, description, structured data and a no-script summary into the web app's own page first.
+        { source: '/', destination: '/api/shell/home' },
+        { source: '/insights', destination: '/api/shell/insights' },
+        { source: '/comps', destination: '/api/shell/comps' },
+        { source: '/parcels', destination: '/api/shell/parcels' },
         ...WEB_APP_ROUTES.map(app),
       ],
     }

@@ -4,8 +4,8 @@ import { MARKETS } from '@/lib/supabase'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/about' },
-  title: 'About',
-  description: 'About Hamptons Coastal, the luxury real estate intelligence platform.',
+  title: 'About the Free Hamptons Real Estate App',
+  description: 'About Hamptons Coastal: a free Hamptons real estate app and website with a Daily Brief of new listings, news, the Morning Brief, market reports, AI comps and parcels. Editorial and market intelligence, not a brokerage.',
 }
 
 export default function AboutPage() {

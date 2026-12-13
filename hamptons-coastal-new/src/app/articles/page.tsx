@@ -8,8 +8,8 @@ export const revalidate = 300
 
 export const metadata: Metadata = {
   alternates: { canonical: '/articles' },
-  title: 'Articles',
-  description: 'Luxury real estate news and analysis across the Hamptons.',
+  title: 'Hamptons Real Estate News',
+  description: 'Original Hamptons real estate news, notable sales and market analysis for Southampton to Montauk, published through the day. Free from Hamptons Coastal.',
 }
 
 function href(market?: string, category?: string) {

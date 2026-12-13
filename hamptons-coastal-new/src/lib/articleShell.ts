@@ -1,8 +1,8 @@
 import { fetchArticleBySlug } from '@/lib/api'
 import { displayPhoto } from '@/lib/photos'
 import { isVisibleLocation, slugify } from '@/lib/supabase'
-import { articleAuthorNode, publicArticleAuthor } from '@/lib/schema'
-import { BRAND_IMAGE, HTML_HEADERS, SITE, escText, fallbackRedirect, fetchWebAppHtml, injectHead, realPhoto } from '@/lib/webShell'
+import { LOGO_URL, SITE_ORG_ID, articleAuthorNode, publicArticleAuthor } from '@/lib/schema'
+import { APP_ID, BRAND_IMAGE, HTML_HEADERS, SITE, escText, fallbackRedirect, fetchWebAppHtml, injectHead, realPhoto } from '@/lib/webShell'
 
 /** /articles/<slug or id> and /article/<id>: the web app's article screen with this story's own link preview. */
 export async function articleResponse(slug: string, id: string | undefined, strict: boolean): Promise<Response> {
@@ -30,7 +30,11 @@ export async function articleResponse(slug: string, id: string | undefined, stri
   const canonical = `${SITE}/articles/${slugify(article.title)}?id=${article.id}`
   const author = publicArticleAuthor(article.author)
   // The real hero photo only: never a stock image, never EELI. No photo means the Hamptons Coastal share image.
-  const photo = realPhoto(displayPhoto(article.imageUrl))
+  // The hero first; if it is stock or the share card, the first real photo attached to the story.
+  const photo =
+    realPhoto(displayPhoto(article.imageUrl)) ||
+    (article.photos || []).map((p) => realPhoto(displayPhoto(p.url))).find((u): u is string => !!u) ||
+    null
   const isPreview = !!article.approvalStatus && article.approvalStatus !== 'approved'
   // Stories from markets that are switched off, and unapproved previews, stay readable but are not indexed.
   const indexable = isVisibleLocation(article.location) && !isPreview
@@ -38,24 +42,28 @@ export async function articleResponse(slug: string, id: string | undefined, stri
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'NewsArticle',
     headline: article.title,
     description: article.excerpt,
-    ...(photo ? { image: photo } : {}),
+    ...(photo ? { image: [photo] } : { image: [BRAND_IMAGE] }),
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
     author: articleAuthorNode(article.author),
-    publisher: { '@type': 'Organization', name: 'Hamptons Coastal', logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` } },
+    publisher: { '@type': 'Organization', '@id': SITE_ORG_ID, name: 'Hamptons Coastal', url: SITE, logo: { '@type': 'ImageObject', url: LOGO_URL } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    url: canonical,
+    inLanguage: 'en-US',
+    isAccessibleForFree: true,
     articleSection: article.category.name,
     keywords: [article.category.name, article.location, 'Hamptons real estate'],
+    wordCount: article.content.split(/\s+/).filter(Boolean).length,
   }
 
   const paragraphs = article.content.split(/\n\n+/).filter((p) => p.trim() && !/^photo(:| by| courtesy)/i.test(p.trim()))
   const noscript =
     `<main><p>${escText(article.category.name)}</p><h1>${escText(article.title)}</h1><p>${escText(author)}</p>` +
     paragraphs.map((p) => `<p>${escText(p)}</p>`).join('') +
-    '</main>'
+    `<p><a href="${SITE}/articles">More Hamptons real estate news</a> | <a href="https://apps.apple.com/us/app/hamptons-coastal/id${APP_ID}">Get the free Hamptons Coastal app</a></p></main>`
 
   const body = injectHead(html, canonical, {
     title,

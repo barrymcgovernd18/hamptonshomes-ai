@@ -8,8 +8,8 @@ export const revalidate = 300
 
 export const metadata: Metadata = {
   alternates: { canonical: '/listings' },
-  title: 'Listings',
-  description: `Properties listed by ${LISTING_BROKERAGE_NAME}.`,
+  title: 'Hamptons Homes for Sale and Rent',
+  description: 'Hamptons homes with price, beds, baths, square footage, photos and listing agent, across Southampton to Montauk. Free on Hamptons Coastal, in the app and on the web.',
 }
 
 export default async function ListingsPage() {

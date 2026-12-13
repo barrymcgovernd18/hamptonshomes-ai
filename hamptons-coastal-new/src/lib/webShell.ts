@@ -2,6 +2,8 @@
 // Google) reads the page head, so these routes fetch the web app's own index.html and write the shared item's
 // title, description, photo and canonical into it before sending it. Everyone gets the same document.
 // There is no user-agent switching.
+import { siteGraphJsonLd } from '@/lib/schema'
+
 export const SITE = 'https://hamptonscoastal.com'
 export const WEB_APP_ORIGIN = 'https://hc-webapp-preview.vercel.app'
 export const APP_ID = '6759401604'
@@ -42,6 +44,8 @@ export type Head = {
   ogType?: string
   robots?: string
   jsonLd?: object
+  /** Share-card title when it should differ from the page title. */
+  ogTitle?: string
   noscript?: string
   /** Runs before the web app starts: for an address the app screen lives at under a different path. */
   bootPath?: string
@@ -65,21 +69,30 @@ export function injectHead(html: string, canonical: string, h: Head): string {
     `<meta property="og:type" content="${h.ogType || 'website'}" />`,
     `<meta property="og:site_name" content="Hamptons Coastal" />`,
     `<meta property="og:url" content="${esc(canonical)}" />`,
-    `<meta property="og:title" content="${esc(h.title)}" />`,
+    `<meta property="og:title" content="${esc(h.ogTitle || h.title)}" />`,
     `<meta property="og:description" content="${esc(h.description)}" />`,
     `<meta property="og:image" content="${esc(h.image)}" />`,
     h.imageAlt ? `<meta property="og:image:alt" content="${esc(h.imageAlt)}" />` : '',
     brand ? `<meta property="og:image:width" content="2400" /><meta property="og:image:height" content="1260" />` : '',
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(h.title)}" />`,
+    `<meta name="twitter:title" content="${esc(h.ogTitle || h.title)}" />`,
     `<meta name="twitter:description" content="${esc(h.description)}" />`,
     `<meta name="twitter:image" content="${esc(h.image)}" />`,
     `<meta name="apple-itunes-app" content="app-id=${APP_ID}, app-argument=${esc(h.appArgument || canonical)}" />`,
     h.jsonLd ? `<script type="application/ld+json">${JSON.stringify(h.jsonLd).replace(/</g, '\\u003c')}</script>` : '',
+    // Who and what Hamptons Coastal is (organization, website, iOS app), on every page. Not shown to visitors.
+    `<script type="application/ld+json">${JSON.stringify(siteGraphJsonLd()).replace(/</g, '\\u003c')}</script>`,
+    `<link rel="alternate" type="text/plain" href="${SITE}/llms.txt" title="Hamptons Coastal for AI assistants" />`,
     h.bootPath ? `<script>try{history.replaceState(null,'',${JSON.stringify(h.bootPath).replace(/</g, '\\u003c')}+location.search+location.hash)}catch(e){}</script>` : '',
   ].filter(Boolean)
   out = out.replace('<head>', `<head>\n    ${tags.join('\n    ')}`)
-  if (h.noscript) out = out.replace(/<body[^>]*>/i, (m) => `${m}\n<noscript>${h.noscript}</noscript>`)
+  if (h.noscript) {
+    // The real <body> tag, after </head>: the early error reporter's comment in the head also contains the text "<body>".
+    const headEnd = out.indexOf('</head>')
+    const head = headEnd >= 0 ? out.slice(0, headEnd) : ''
+    const rest = headEnd >= 0 ? out.slice(headEnd) : out
+    out = head + rest.replace(/<body[^>]*>/i, (m) => `${m}\n<noscript>${h.noscript}</noscript>`)
+  }
   return out
 }
 
