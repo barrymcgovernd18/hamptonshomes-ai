@@ -13,6 +13,8 @@ const WEB_APP_ROUTES = [
   '/agent-login',
   '/owner-analytics',
   '/sold/:path*',
+  // Open Houses (More > Your homes > Open Houses), Dec 14
+  '/open-houses',
   '/insights',
   '/insights/:path*',
   '/comps',
