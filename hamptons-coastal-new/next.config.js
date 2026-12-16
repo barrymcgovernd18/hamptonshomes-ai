@@ -15,6 +15,11 @@ const WEB_APP_ROUTES = [
   '/sold/:path*',
   // Open Houses (More > Your homes > Open Houses), Dec 14
   '/open-houses',
+  // Brokerage and agent listing portal (sign in, first-login password setup, listing editor, password reset), Dec 16
+  '/brokerage',
+  '/brokerage-setup',
+  '/brokerage-edit',
+  '/brokerage-reset',
   '/insights',
   '/insights/:path*',
   '/comps',
