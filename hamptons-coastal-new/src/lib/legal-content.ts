@@ -20,7 +20,7 @@ export interface LegalDoc {
   sections: LegalSection[];
 }
 
-export const LEGAL_UPDATED = 'December 11, 2026';
+export const LEGAL_UPDATED = 'December 17, 2026';
 export const LEGAL_EMAIL = 'info@hamptonscoastal.com';
 // SINGLE EDIT POINT: the legal operator name used throughout the Terms and the Privacy Policy.
 // To be confirmed with the owner (which LLC owns Hamptons Coastal). Change it here, then copy this file to the website.
@@ -50,12 +50,12 @@ export const TERMS: LegalDoc = {
       title: '3. AI Comps and property estimates',
       paras: [
         'AI Comps and the other values shown in the Services, including Land value, As it stands and Built new, are estimates only. A computer model produces them from public records, recorded sales, listing data and the assumptions we describe on screen. AI Comps is in beta and will change over time.',
-        'An estimate is not an appraisal. It is not prepared by a licensed or certified appraiser and does not follow the Uniform Standards of Professional Appraisal Practice. It is not a broker price opinion, a comparative market analysis, an offer, or a statement of what a property will sell or rent for.',
+        'An estimate is not an appraisal. It is not prepared by a licensed or certified appraiser and does not follow the Uniform Standards of Professional Appraisal Practice. It is not a broker price opinion, a comparative market analysis, an offer, or a statement of the price a property will bring or rent for.',
         'An estimate does not know the condition, finishes, layout, renovations, defects, title matters, easements, zoning approvals, flood or environmental status, or the terms of a particular sale. It can be wrong, incomplete or out of date. A range is a guide, not a promise that a sale will land inside it.',
       ],
       bullets: [
         'Do not use an estimate for a loan, mortgage, refinance, insurance, tax appeal, estate, legal, court or any other formal purpose.',
-        'Do not rely on an estimate to buy, sell, price, list, offer on, finance or insure a property. If you do, you do so at your own risk.',
+        'Do not rely on an estimate to buy, price, list, offer on, finance or insure a property, or to decide on putting it on the market. If you do, you do so at your own risk.',
         'For a value you can rely on, hire a licensed appraiser, or ask a licensed real estate broker for a price opinion.',
       ],
       after:
@@ -85,7 +85,10 @@ export const TERMS: LegalDoc = {
     {
       title: '7. Requests and inquiries',
       paras: [
-        'If you send a valuation request, a listing inquiry, a request for a local specialist or a similar form, you ask us to pass it on. We may share your name, contact details, property address and message with the agent or brokerage presenting the page you used, or with a local broker we work with, and they may contact you by email, phone or text. We do not choose a professional for you and we do not promise a reply. Any relationship you form with them is between you and them.',
+        'Inquiries about a listing. If you want to ask about a listing, use the Contact button on that listing. It shows the listing agent\'s phone number and email, and you contact the agent yourself by calling, texting or emailing. Your message goes straight to the agent. We do not receive it and we do not pass it on. We do record that the Contact button was used, as described in our Privacy Policy. If we do not have a confirmed phone number or email for the listing agent, the listing shows no Contact button. If you open a listing from a link that an agent shared with you, the Contact button goes to the agent who shared it.',
+        'AI Comps and parcel pages. If the address you look up in AI Comps, or the parcel you open, is a home that is currently listed on Hamptons Coastal, we do not show a valuation or lead form. Instead, a View active listing button takes you to that listing\'s page, where the Contact button reaches the listing agent directly. Any other home is treated as not listed on Hamptons Coastal, and the section below applies.',
+        'General inquiries and valuation requests. If you send us a general inquiry, or a valuation request about a home that is not listed on Hamptons Coastal, it comes to Hamptons Coastal. The form asks for your consent with a checkbox. If you give consent, we share your request, including your name, contact details, property address and message, with a partner real estate professional so they can help you, and the partner may contact you by email, phone or text. The partner may pay Hamptons Coastal a fee for the request. Any such fee is a flat fee for the request. It does not depend on whether a sale, purchase or rental happens, and Hamptons Coastal does not take a commission or a share of any commission or referral fee from any transaction. We do not promise a reply. Any relationship you form with the partner is between you and them.',
+        'Withdrawing consent. You can withdraw your consent, or ask us to stop sharing your requests, at any time by emailing info@hamptonscoastal.com. A partner who already received your request handles it under their own privacy policy.',
       ],
     },
     {
@@ -190,13 +193,14 @@ export const PRIVACY: LegalDoc = {
   title: 'Privacy Policy',
   updated: LEGAL_UPDATED,
   intro:
-    `This Privacy Policy explains what ${LEGAL_ENTITY} ("Hamptons Coastal," "we," "us") collects when you use the Hamptons Coastal iPhone app, the web app and hamptonscoastal.com, how we use it, and the choices you have. We do not sell your personal information.`,
+    `This Privacy Policy explains what ${LEGAL_ENTITY} ("Hamptons Coastal," "we," "us") collects when you use the Hamptons Coastal iPhone app, the web app and hamptonscoastal.com, how we use it, and the choices you have.`,
   sections: [
     {
       title: '1. What we collect from you',
       bullets: [
         'Account: your email address, or the details you share through Sign in with Apple (a private relay address is fine). If you opt in to market updates, we record that choice.',
-        'Requests and forms: your name, email or phone, property address and message when you send a valuation request, a listing inquiry, a request for a local specialist, a street alert or a Daily Brief signup.',
+        'Requests and forms: your name, email or phone, property address and message when you send a valuation request or a general inquiry, and whether you gave consent for us to share it with a partner real estate professional. Also your email address when you sign up for a street alert or the Daily Brief.',
+        'Contacting a listing agent: when you use a Contact button to call, text or email a listing agent, you contact the agent yourself from your own phone or email, and we do not receive your message. We do record that the Contact button was used, which listing it was for, and which agent or brokerage it went to. This record does not include your name, phone number or email.',
         'Agent accounts: your name, brokerage, work email, phone (optional) and a headshot (optional), plus the 6 digit code you use to verify.',
         'Estimate feedback: the choice you make on "Seem off?", any value or note you add, and a name or contact if you give one, stored with the estimate you saw.',
         'Support: anything you send us by email.',
@@ -223,7 +227,8 @@ export const PRIVACY: LegalDoc = {
       title: '4. How we use information',
       bullets: [
         'to run the Services, show you listings, records and estimates, and keep your account and saved items',
-        'to pass on your requests to the agent or brokerage presenting the page, or to a local broker we work with',
+        'to respond to general inquiries and valuation requests for homes that are not listed on Hamptons Coastal, and, with your consent, to share them with a partner real estate professional so they can help you',
+        'to understand how listings are used, including when a Contact button is used to reach a listing agent',
         'to send the alerts, emails and notifications you ask for, and service messages',
         'to understand how the Services are used, fix problems, and improve estimates and features',
         'to keep the Services secure, prevent misuse, and meet legal duties',
@@ -233,12 +238,12 @@ export const PRIVACY: LegalDoc = {
       title: '5. Who we share it with',
       paras: ['We share personal information only as needed:'],
       bullets: [
-        'Agents and brokerages: when you send a request, we share what you put in it with the agent or brokerage presenting the page you used, or a local broker we work with, so they can reply. When an agent shares a page, the recipient sees the agent\'s name, brokerage, photo and contact details.',
-        'Service providers who work for us: Supabase (database, sign-in and storage), Resend (email delivery), Vercel (website hosting), Apple (Sign in with Apple, push notifications, App Store), RevenueCat (app purchase infrastructure; it receives an anonymous app identifier), and ElevenLabs (read-aloud; see below). They may use the information only to provide their service to us.',
+        'Agents and brokerages: inquiries about a listing go directly from you to the listing agent, or to the agent who shared the page with you, when you call, text or email them from the Contact button. We do not receive those messages. The same applies to the Contact button on AI Comps and parcel pages for a home that is currently listed on Hamptons Coastal. General inquiries, and valuation requests for homes that are not listed on Hamptons Coastal, come to us. If you consent by checking the box on the form, we share your request with a partner real estate professional so they can help you, and the partner may contact you by email, phone or text. The partner may pay Hamptons Coastal a fee for the request. Any such fee is a flat fee for the request. It does not depend on whether a sale, purchase or rental happens, and Hamptons Coastal does not take a commission or a share of any commission or referral fee from any transaction. When an agent shares a page, the recipient sees the agent\'s name, brokerage, photo and contact details.',
+        'Service providers who work for us: Supabase (database, sign-in and storage), Resend (email delivery), Vercel (website hosting), Apple (Sign in with Apple, push notifications, App Store), RevenueCat (app purchase infrastructure; it receives an anonymous app identifier), ElevenLabs (read-aloud; see below), and AI service providers that help us prepare content such as articles and Morning Brief stories. They may use the information only to provide their service to us.',
         'Legal and safety: when the law requires it, to protect rights and safety, or in a sale or merger of the business.',
       ],
       after:
-        'Read-aloud: if you tap Listen on an article and agree, the article text, which has no personal information, is sent to ElevenLabs to produce audio. We do not sell personal information and we do not share it for cross-context behavioral advertising.',
+        'Read-aloud: if you tap Listen on an article and agree, the article text, which has no personal information, is sent to ElevenLabs to produce audio. We do not share personal information for cross-context behavioral advertising.',
     },
     {
       title: '6. How long we keep it',
@@ -253,12 +258,13 @@ export const PRIVACY: LegalDoc = {
         'Unsubscribe from any email with the link in it, or turn off a street alert in the app.',
         'Turn off push notifications in your phone settings or in the app.',
         'Ask us to access, correct or delete your information by emailing ' + LEGAL_EMAIL + '. We will answer within 45 days.',
+        'Withdraw your consent to sharing, or ask us to stop sharing your requests with partner real estate professionals, by emailing info@hamptonscoastal.com. A partner who already received your request handles it under their own privacy policy.',
       ],
     },
     {
       title: '8. California residents',
       paras: [
-        'If you live in California you have the right to know what personal information we collect, use and disclose, to ask us to delete or correct it, and not to be treated worse for using these rights. In the last 12 months we collected the categories listed in sections 1 and 2 (identifiers, contact details, internet or app activity, and content you submitted) for the purposes in section 4, and disclosed them to the recipients in section 5. We do not sell or share personal information for advertising. To use your rights, email ' + LEGAL_EMAIL + ', or have an authorized agent do so for you. We may ask you to confirm it is you.',
+        'If you live in California you have the right to know what personal information we collect, use and disclose, to ask us to delete or correct it, and not to be treated worse for using these rights. In the last 12 months we collected the categories listed in sections 1 and 2 (identifiers, contact details, internet or app activity, and content you submitted) for the purposes in section 4, and disclosed them to the recipients in section 5. We do not share personal information for cross-context behavioral advertising. To use your rights, email ' + LEGAL_EMAIL + ', or have an authorized agent do so for you. We may ask you to confirm it is you.',
       ],
     },
     {
