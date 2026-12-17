@@ -19,7 +19,6 @@ export function ListingCard({
   showDescription?: boolean
   onInk?: boolean
 }) {
-  const subject = encodeURIComponent(`Listing inquiry: ${listing.address}, ${listing.village}`)
   const strong = onInk ? 'text-snow' : 'text-snow'
   const soft = onInk ? 'text-snow/65' : 'text-snow/65'
   const line = onInk ? 'border-rule' : 'border-rule'
@@ -52,9 +51,6 @@ export function ListingCard({
       )}
       <p className={`mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t pt-4 text-sm ${line} ${soft}`}>
         <span>Listed by {listing.brokerage}</span>
-        <a href={`mailto:info@hamptonscoastal.com?subject=${subject}`} className={`cta ${strong}`}>
-          Ask about this property
-        </a>
       </p>
     </article>
   )
