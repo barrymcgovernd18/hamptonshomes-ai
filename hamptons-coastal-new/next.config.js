@@ -10,6 +10,8 @@ const WEB_APP_ROUTES = [
   '/favicon.ico',
   '/saved',
   // App screens linked from More, the cart and recorded sales
+  // Log in or create an account chooser (Agents & Brokerages or Personal), Dec 17
+  '/login',
   '/agent-login',
   '/owner-analytics',
   '/sold/:path*',
