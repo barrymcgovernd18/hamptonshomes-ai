@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const supportFaqs = [
             {
               q: 'What is Hamptons Coastal?',
-              a: 'Hamptons Coastal is a free real estate information app and publication for the Hamptons. It has editorial news coverage, market reports, AI Comps value estimates and interactive parcel maps.',
+              a: 'Hamptons Coastal is a free luxury real estate platform and publication covering The Hamptons and other premier markets across the United States. It has editorial news coverage, market reports, AI Comps value estimates and interactive parcel maps.',
             },
             {
               q: 'Is the app free?',

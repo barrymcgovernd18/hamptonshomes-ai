@@ -20,7 +20,7 @@ export interface LegalDoc {
   sections: LegalSection[];
 }
 
-export const LEGAL_UPDATED = 'December 17, 2026';
+export const LEGAL_UPDATED = 'December 19, 2026';
 export const LEGAL_EMAIL = 'info@hamptonscoastal.com';
 // SINGLE EDIT POINT: the legal operator name used throughout the Terms and the Privacy Policy.
 // To be confirmed with the owner (which LLC owns Hamptons Coastal). Change it here, then copy this file to the website.
@@ -35,22 +35,22 @@ export const TERMS: LegalDoc = {
     {
       title: '1. What Hamptons Coastal is',
       paras: [
-        'Hamptons Coastal is a media and technology service about Hamptons real estate. It offers news and market reporting, listings shown with credit to the listing brokerage, recorded sales, parcel and property records, street alerts, saved homes, and AI Comps, our estimate tool.',
+        'Hamptons Coastal LLC operates a luxury real estate editorial, market intelligence, parcel data, and property discovery platform. The Services cover The Hamptons and premier luxury markets across the United States, including markets in New York, Florida, Colorado, Massachusetts, Connecticut, California and Wyoming, with additional markets added over time. They offer news and market reporting, including the daily Morning Brief, listings shown with credit to the listing brokerage, recorded sales, parcel and property records, alerts, saved homes, and AI Comps, our estimate tool.',
         'The Services are free to use. If we ever charge for a feature, we will show the price before you pay and update these Terms.',
       ],
     },
     {
-      title: '2. We are not a brokerage and do not give advice',
+      title: '2. Brokerage services, licensed entities and advice',
       paras: [
-        'Hamptons Coastal is not a real estate brokerage and does not act as an agent, broker or representative of any buyer, seller, landlord or tenant. We do not negotiate or take part in any transaction.',
+        'Real estate brokerage services, MLS and IDX listing feeds, and licensed broker-to-broker referrals are offered only through duly licensed real estate brokerage entities and managing brokers, in the states where they are licensed and authorized. Hamptons Coastal LLC does not negotiate or take part in any transaction on behalf of a buyer, seller, landlord or tenant. Any agent or brokerage you are introduced to acts independently under its own license and is responsible for its own services.',
         'Everything in the Services is for general information. It is not legal, tax, financial, investment, appraisal or real estate advice. Talk to a licensed professional before you make a decision about a property.',
       ],
     },
     {
       title: '3. AI Comps and property estimates',
       paras: [
-        'AI Comps and the other values shown in the Services, including Land value, As it stands and Built new, are estimates only. A computer model produces them from public records, recorded sales, listing data and the assumptions we describe on screen. AI Comps is in beta and will change over time.',
-        'An estimate is not an appraisal. It is not prepared by a licensed or certified appraiser and does not follow the Uniform Standards of Professional Appraisal Practice. It is not a broker price opinion, a comparative market analysis, an offer, or a statement of the price a property will bring or rent for.',
+        'AI Comps, parcel intelligence and the other values shown in the Services, including Land value, As it stands and Built new where they are shown, are informational automated estimates. They are based on public county property and deed records and comparable single-family sales across the markets we cover, together with the assumptions we describe on screen. AI Comps is in beta and will change over time.',
+        'An estimate is not a formal appraisal, a Comparative Market Analysis (CMA), or legal, financial or tax advice. It is not prepared by a licensed or certified appraiser and does not follow the Uniform Standards of Professional Appraisal Practice. It is not a broker price opinion, an offer, or a statement of the price a property will bring or rent for.',
         'An estimate does not know the condition, finishes, layout, renovations, defects, title matters, easements, zoning approvals, flood or environmental status, or the terms of a particular sale. It can be wrong, incomplete or out of date. A range is a guide, not a promise that a sale will land inside it.',
       ],
       bullets: [
@@ -64,8 +64,8 @@ export const TERMS: LegalDoc = {
     {
       title: '4. Listings, records and credits',
       paras: [
-        'Listings come from the listing brokerages and are credited to them. Parcel, ownership, assessment and sales information comes from public records. Photos and articles carry credit to their source where one applies. We do not check this information ourselves and it can change or be wrong. Please confirm anything that matters with the listing brokerage or the public record.',
-        'Hamptons Coastal supports fair housing. All listings are subject to the Federal Fair Housing Act and equivalent New York law.',
+        'Listing data displayed on the platform may come from licensed MLS or IDX feeds, participating brokerages, or verified public records, and is provided for informational purposes, subject to verification and to prior sale or withdrawal. Listings are credited to the listing brokerage where a credit applies. Parcel, ownership, assessment and sales information comes from public records. Photos and articles carry credit to their source where one applies. This information can change or be wrong. Please confirm anything that matters with the listing brokerage or the public record.',
+        'Hamptons Coastal supports fair housing. All listings are subject to the Federal Fair Housing Act and equivalent state and local fair housing laws.',
       ],
     },
     {
@@ -87,14 +87,14 @@ export const TERMS: LegalDoc = {
       paras: [
         'Inquiries about a listing. If you want to ask about a listing, use the Contact button on that listing. It shows the listing agent\'s phone number and email, and you contact the agent yourself by calling, texting or emailing. Your message goes straight to the agent. We do not receive it and we do not pass it on. We do record that the Contact button was used, as described in our Privacy Policy. If we do not have a confirmed phone number or email for the listing agent, the listing shows no Contact button. If you open a listing from a link that an agent shared with you, the Contact button goes to the agent who shared it.',
         'AI Comps and parcel pages. If the address you look up in AI Comps, or the parcel you open, is a home that is currently listed on Hamptons Coastal, we do not show a valuation or lead form. Instead, a View active listing button takes you to that listing\'s page, where the Contact button reaches the listing agent directly. Any other home is treated as not listed on Hamptons Coastal, and the section below applies.',
-        'General inquiries and valuation requests. If you send us a general inquiry, or a valuation request about a home that is not listed on Hamptons Coastal, it comes to Hamptons Coastal. The form asks for your consent with a checkbox. If you give consent, we share your request, including your name, contact details, property address and message, with a partner real estate professional so they can help you, and the partner may contact you by email, phone or text. The partner may pay Hamptons Coastal a fee for the request. Any such fee is a flat fee for the request. It does not depend on whether a sale, purchase or rental happens, and Hamptons Coastal does not take a commission or a share of any commission or referral fee from any transaction. We do not promise a reply. Any relationship you form with the partner is between you and them.',
-        'Withdrawing consent. You can withdraw your consent, or ask us to stop sharing your requests, at any time by emailing info@hamptonscoastal.com. A partner who already received your request handles it under their own privacy policy.',
+        'Concierge introductions and referrals. When you voluntarily request a private introduction to a local luxury real estate agent, ask for a private valuation of a home that is not listed on Hamptons Coastal, or send us a general inquiry, your request comes to Hamptons Coastal, and we may connect you with a vetted, licensed local agent or brokerage in the relevant market. The form asks for your consent with a checkbox. If you give consent, we share your request, including your name, contact details, property address and message, only with the vetted local agent or brokerage needed to fulfill your request, and they may contact you by email, phone or text. Where permitted by applicable law, a licensed brokerage affiliate may receive a standard broker-to-broker referral fee from the receiving brokerage upon a completed transaction, at no extra cost to you. We do not promise a reply. Any relationship you form with that agent or brokerage is between you and them.',
+        'Withdrawing consent. You can withdraw your consent, or ask us to stop sharing your requests, at any time by emailing info@hamptonscoastal.com. An agent or brokerage that already received your request handles it under its own privacy policy.',
       ],
     },
     {
       title: '8. Email, alerts and notifications',
       paras: [
-        'Street alerts, the Daily Brief, market updates and push notifications are optional. You can unsubscribe from any email with the link in it, and you can turn off push in your phone settings or in the app.',
+        'Street alerts, the Daily Brief, the Morning Brief and other email subscriptions, market updates and push notifications are optional. You can unsubscribe from any email with the link in it, and you can turn off push in your phone settings or in the app.',
       ],
     },
     {
@@ -193,15 +193,16 @@ export const PRIVACY: LegalDoc = {
   title: 'Privacy Policy',
   updated: LEGAL_UPDATED,
   intro:
-    `This Privacy Policy explains what ${LEGAL_ENTITY} ("Hamptons Coastal," "we," "us") collects when you use the Hamptons Coastal iPhone app, the web app and hamptonscoastal.com, how we use it, and the choices you have.`,
+    `This Privacy Policy explains what ${LEGAL_ENTITY} ("Hamptons Coastal," "we," "us") collects when you use the Hamptons Coastal iPhone app, the web app and hamptonscoastal.com, how we use it, and the choices you have. The Services cover The Hamptons and other luxury markets across the United States.`,
   sections: [
     {
       title: '1. What we collect from you',
       bullets: [
         'Account: your email address, or the details you share through Sign in with Apple (a private relay address is fine). If you opt in to market updates, we record that choice.',
-        'Requests and forms: your name, email or phone, property address and message when you send a valuation request or a general inquiry, and whether you gave consent for us to share it with a partner real estate professional. Also your email address when you sign up for a street alert or the Daily Brief.',
+        'Requests and forms: your name, email or phone, property address and message when you ask for a private introduction to a local luxury real estate agent, request a valuation, or send a general inquiry, and whether you gave consent for us to share it with a vetted local agent or brokerage. Also your email address when you sign up for a street alert, the Daily Brief, the Morning Brief or another email subscription.',
         'Contacting a listing agent: when you use a Contact button to call, text or email a listing agent, you contact the agent yourself from your own phone or email, and we do not receive your message. We do record that the Contact button was used, which listing it was for, and which agent or brokerage it went to. This record does not include your name, phone number or email.',
         'Agent accounts: your name, brokerage, work email, phone (optional) and a headshot (optional), plus the 6 digit code you use to verify.',
+        'Your preferences: the market or markets you choose to view, the properties and items you save, and your notification settings. These are kept on your device or with your account so the Services show what you picked.',
         'Estimate feedback: the choice you make on "Seem off?", any value or note you add, and a name or contact if you give one, stored with the estimate you saw.',
         'Support: anything you send us by email.',
       ],
@@ -220,17 +221,17 @@ export const PRIVACY: LegalDoc = {
     {
       title: '3. Where else information comes from',
       paras: [
-        'Property and market data come from public records, such as county assessment and recorded sale records, and from listing brokerages. These records can include the names of owners of record. We show them as the public record presents them.',
+        'Property and market data come from public records, such as county assessment, property and recorded deed and sale records in the markets we cover, from licensed MLS or IDX feeds, and from listing brokerages. These records can include the names of owners of record. We show them as the source presents them.',
       ],
     },
     {
       title: '4. How we use information',
       bullets: [
-        'to run the Services, show you listings, records and estimates, and keep your account and saved items',
-        'to respond to general inquiries and valuation requests for homes that are not listed on Hamptons Coastal, and, with your consent, to share them with a partner real estate professional so they can help you',
+        'to run the Services, show you the markets, listings, records and estimates you choose, and keep your account, saved properties and preferences',
+        'to respond to concierge introduction requests, valuation requests and general inquiries, and, with your consent, to share them only with the vetted local agent or brokerage needed to fulfill your request',
         'to understand how listings are used, including when a Contact button is used to reach a listing agent',
         'to send the alerts, emails and notifications you ask for, and service messages',
-        'to understand how the Services are used, fix problems, and improve estimates and features',
+        'to measure and understand how the Services are used through analytics, fix problems, and improve estimates and features',
         'to keep the Services secure, prevent misuse, and meet legal duties',
       ],
     },
@@ -238,7 +239,7 @@ export const PRIVACY: LegalDoc = {
       title: '5. Who we share it with',
       paras: ['We share personal information only as needed:'],
       bullets: [
-        'Agents and brokerages: inquiries about a listing go directly from you to the listing agent, or to the agent who shared the page with you, when you call, text or email them from the Contact button. We do not receive those messages. The same applies to the Contact button on AI Comps and parcel pages for a home that is currently listed on Hamptons Coastal. General inquiries, and valuation requests for homes that are not listed on Hamptons Coastal, come to us. If you consent by checking the box on the form, we share your request with a partner real estate professional so they can help you, and the partner may contact you by email, phone or text. The partner may pay Hamptons Coastal a fee for the request. Any such fee is a flat fee for the request. It does not depend on whether a sale, purchase or rental happens, and Hamptons Coastal does not take a commission or a share of any commission or referral fee from any transaction. When an agent shares a page, the recipient sees the agent\'s name, brokerage, photo and contact details.',
+        'Agents and brokerages: inquiries about a listing go directly from you to the listing agent, or to the agent who shared the page with you, when you call, text or email them from the Contact button. We do not receive those messages. The same applies to the Contact button on AI Comps and parcel pages for a home that is currently listed on Hamptons Coastal. Concierge introduction requests, valuation requests for homes that are not listed on Hamptons Coastal, and general inquiries come to us. If you consent by checking the box on the form, we share your request, including your name, contact details, property address and message, only with the vetted local agent or brokerage needed to fulfill your request, and they may contact you by email, phone or text. Where permitted by applicable law, a licensed brokerage affiliate may receive a standard broker-to-broker referral fee from the receiving brokerage upon a completed transaction, at no extra cost to you. When an agent shares a page, the recipient sees the agent\'s name, brokerage, photo and contact details.',
         'Service providers who work for us: Supabase (database, sign-in and storage), Resend (email delivery), Vercel (website hosting), Apple (Sign in with Apple, push notifications, App Store), RevenueCat (app purchase infrastructure; it receives an anonymous app identifier), ElevenLabs (read-aloud; see below), and AI service providers that help us prepare content such as articles and Morning Brief stories. They may use the information only to provide their service to us.',
         'Legal and safety: when the law requires it, to protect rights and safety, or in a sale or merger of the business.',
       ],
@@ -255,22 +256,24 @@ export const PRIVACY: LegalDoc = {
       title: '7. Your choices',
       bullets: [
         'Delete your account in the app: More, Delete account. This removes your account, sign-in sessions, agent profile, street alerts and notification link. Requests you sent stay in our records without a link to your account.',
-        'Unsubscribe from any email with the link in it, or turn off a street alert in the app.',
+        'Unsubscribe from any email, including the Morning Brief and other email subscriptions, with the link in it, or turn off a street alert in the app.',
         'Turn off push notifications in your phone settings or in the app.',
         'Ask us to access, correct or delete your information by emailing ' + LEGAL_EMAIL + '. We will answer within 45 days.',
-        'Withdraw your consent to sharing, or ask us to stop sharing your requests with partner real estate professionals, by emailing info@hamptonscoastal.com. A partner who already received your request handles it under their own privacy policy.',
+        'Withdraw your consent to sharing, or ask us to stop sharing your requests with local agents or brokerages, by emailing info@hamptonscoastal.com. An agent or brokerage that already received your request handles it under its own privacy policy.',
       ],
     },
     {
-      title: '8. California residents',
+      title: '8. California residents (CCPA)',
       paras: [
         'If you live in California you have the right to know what personal information we collect, use and disclose, to ask us to delete or correct it, and not to be treated worse for using these rights. In the last 12 months we collected the categories listed in sections 1 and 2 (identifiers, contact details, internet or app activity, and content you submitted) for the purposes in section 4, and disclosed them to the recipients in section 5. We do not share personal information for cross-context behavioral advertising. To use your rights, email ' + LEGAL_EMAIL + ', or have an authorized agent do so for you. We may ask you to confirm it is you.',
       ],
     },
     {
-      title: '9. New York and other states',
+      title: '9. New York and other US states',
       paras: [
-        'We use reasonable administrative, technical and physical safeguards to protect personal information, in line with the New York SHIELD Act, and we will notify you and the authorities of a breach as the law requires. If your state gives you privacy rights, you can use them by emailing ' + LEGAL_EMAIL + '.',
+        'We use reasonable administrative, technical and physical safeguards to protect personal information, in line with the New York SHIELD Act, and we will notify you and the authorities of a breach as the law requires.',
+        'Residents of other states with comprehensive privacy laws, including Colorado, Connecticut and Florida, and any other state that gives its residents privacy rights, may have rights to access, correct or delete their personal information, to obtain a copy of it, to opt out of certain processing, and to appeal a decision we make about a request. Depending on your state, these rights can come from laws such as the Colorado Privacy Act, the Connecticut Data Privacy Act and the Florida Digital Bill of Rights. We do not sell personal information, and we do not share it for cross-context behavioral or targeted advertising.',
+        'To use any of these rights, email ' + LEGAL_EMAIL + ', or have an authorized agent do so for you. We may ask you to confirm it is you, and we will answer within the time the law that applies to you requires. If we decline a request, you may appeal by replying to our decision.',
       ],
     },
     {
